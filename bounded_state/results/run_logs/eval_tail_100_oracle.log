@@ -1,0 +1,59 @@
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+
+===== mode=tail m=100 N=8 ORACLE STATE =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.990      1.000  1.000      0.980    0.938       100.0       nan
+    1    50     1.000      1.000    nan        nan      nan         nan     1.000
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   1 resets: 0.980  (n=50)
+overall: 0.980
+
+outcome breakdown (first reset that went wrong):
+  correct                  49  98%
+  bad_state                 0  0%
+  good_state_bad_resume     0  0%
+  other                     1  2%
+
+===== mode=tail m=100 N=16 ORACLE STATE =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.997      1.000  1.000      0.990    0.925        96.2       nan
+    1    50     0.995      1.000  1.000      0.983    0.932       100.0     1.000
+    2    50     1.000      1.000  1.000      0.879    0.903       100.0     1.000
+    3    29     1.000      1.000    nan        nan      nan         nan     1.000
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   2 resets: 0.952  (n=21)
+   3 resets: 1.000  (n=29)
+overall: 0.980
+
+outcome breakdown (first reset that went wrong):
+  correct                  49  98%
+  bad_state                 0  0%
+  good_state_bad_resume     0  0%
+  other                     1  2%
+
+===== mode=tail m=100 N=32 ORACLE STATE =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.997      1.000  1.000      0.970    0.939        97.5       nan
+    1    50     0.996      1.000  1.000      0.933    0.939       100.0     1.000
+    2    50     0.995      1.000  1.000      0.963    0.944       100.0     1.000
+    3    50     0.990      1.000  1.000      0.945    0.929       100.0     1.000
+    4    50     0.987      1.000  1.000      0.888    0.925       100.0     1.000
+    5    50     0.961      1.000  1.000      0.940    0.912       100.0     0.960
+    6    50     0.995      1.000  1.000      0.950    0.925       100.0     1.000
+    7    10     1.000      1.000    nan        nan      nan         nan     1.000
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   6 resets: 0.975  (n=40)
+   7 resets: 1.000  (n=10)
+overall: 0.980
+
+outcome breakdown (first reset that went wrong):
+  correct                  49  98%
+  bad_state                 0  0%
+  good_state_bad_resume     0  0%
+  other                     1  2%

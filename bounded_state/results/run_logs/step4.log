@@ -1,0 +1,83 @@
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 625.83it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 709.70it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1061.52it/s]
+{"step": 10, "sft_loss": 0.0343}
+{"step": 20, "sft_loss": 0.0193}
+{"step": 30, "sft_loss": 0.0073}
+{"step": 40, "sft_loss": 0.0022}
+{"step": 50, "sft_loss": 0.0026}
+{"step": 60, "sft_loss": 0.0013}
+{"step": 70, "sft_loss": 0.0006}
+{"step": 80, "sft_loss": 0.0003}
+{"step": 90, "sft_loss": 0.0004}
+{"step": 100, "sft_loss": 0.0031}
+{"step": 110, "sft_loss": 0.0002}
+{"step": 120, "sft_loss": 0.0012}
+{"step": 130, "sft_loss": 0.001}
+{"step": 140, "sft_loss": 0.0063}
+{"step": 150, "sft_loss": 0.0001}
+{"step": 160, "sft_loss": 0.0003}
+{"step": 170, "sft_loss": 0.005}
+{"step": 180, "sft_loss": 0.0012}
+{"step": 190, "sft_loss": 0.0059}
+{"step": 200, "sft_loss": 0.0007}
+{"step": 210, "sft_loss": 0.0012}
+{"step": 220, "sft_loss": 0.0009}
+{"step": 230, "sft_loss": 0.0001}
+{"step": 240, "sft_loss": 0.0007}
+{"step": 250, "sft_loss": 0.001}
+{"step": 260, "sft_loss": 0.0005}
+{"step": 270, "sft_loss": 0.0003}
+{"step": 280, "sft_loss": 0.0003}
+{"step": 290, "sft_loss": 0.0004}
+{"step": 300, "sft_loss": 0.002}
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+
+===== mode=full m=100 N=8 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.995      1.000    nan        nan      nan         nan       nan
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   0 resets: 1.000  (n=50)
+overall: 1.000
+
+outcome breakdown (first reset that went wrong):
+  correct                  50  100%
+  bad_state                 0  0%
+  good_state_bad_resume     0  0%
+  other                     0  0%
+
+===== mode=full m=100 N=16 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     1.000      1.000    nan        nan      nan         nan       nan
+    1    50     0.920      0.920    nan        nan      nan         nan       nan
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   1 resets: 1.000  (n=50)
+overall: 1.000
+
+outcome breakdown (first reset that went wrong):
+  correct                  50  100%
+  bad_state                 0  0%
+  good_state_bad_resume     0  0%
+  other                     0  0%
+
+===== mode=full m=100 N=32 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.999      1.000    nan        nan      nan         nan       nan
+    1    50     0.992      1.000    nan        nan      nan         nan       nan
+    2    50     0.980      1.000    nan        nan      nan         nan       nan
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   2 resets: 0.980  (n=50)
+overall: 0.980
+
+outcome breakdown (first reset that went wrong):
+  correct                  49  98%
+  bad_state                 0  0%
+  good_state_bad_resume     0  0%
+  other                     1  2%
