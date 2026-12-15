@@ -203,7 +203,8 @@ for run_set, shaped in [(st, sh) for st in ("rl", "rl2gate", "rl2") for sh in (F
 
     # fig 4: held-out accuracy (greedy, fixed programs) every 25 steps, one panel per program length.
     if any(r["evals"] for r in sub):
-        fig, axes = plt.subplots(1, 3, figsize=(12.5, 3.5), sharey=True)
+        # Sized for a printed page: about 8.5 in wide, so the labels are still near 7 pt when the figure is shrunk to a text column.
+        fig, axes = plt.subplots(1, 3, figsize=(8.7, 3.4), sharey=True)
         for ax, N in zip(axes, (8, 16, 32)):
             ends, x_end = [], 1
             for md in COND:
@@ -223,8 +224,8 @@ for run_set, shaped in [(st, sh) for st in ("rl", "rl2gate", "rl2") for sh in (F
             ax.set_xlabel("RL step")
             end_labels(ax, ends, x_end * 1.04, dx=4)
         axes[0].set_ylabel("held-out accuracy")
-        fig.suptitle(f"Held-out accuracy during RL{note} ({seeds_note})", x=0.05, ha="left", fontsize=11)
-        fig.subplots_adjust(wspace=0.95, right=0.84, top=0.8)
+        fig.suptitle(f"Held-out accuracy during RL{note}\n({seeds_note})", x=0.07, y=0.99, ha="left", va="top", fontsize=10.5)
+        fig.subplots_adjust(left=0.07, right=0.843, wspace=1.1, top=0.76)    # the gaps hold the names at the line ends
         save(fig, f"fig4_rl_heldout{tag}.png")
 
         # fig 5: outcome breakdown at the first and the last held-out evaluation (mean over seeds), 16- and 32-step programs.
