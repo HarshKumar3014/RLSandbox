@@ -7,6 +7,13 @@ PY=${PY:-python}
 STEPS=$(cat "$LOG/STEPS" 2>/dev/null || echo 100)
 [ -f "$LOG/JOBS" ] || { echo "pipeline not started yet (no $LOG/JOBS)"; exit 0; }
 
+if [ -f "$LOG/sft_shared.log" ]; then
+  if [ -f ckpt/shared/adapter_config.json ]; then
+    echo "== warm-up: trained. $(grep 'warm-up check' "$LOG/pipeline.log" | tail -1 | cut -c11-)"
+  else
+    echo "== warm-up training (600 steps): $(grep sft_loss "$LOG/sft_shared.log" | tail -1)"
+  fi
+fi
 echo "== RL queue (target $STEPS steps each; priority order)"
 while IFS=: read -r name mode seed shape; do
   "$PY" - "$LOG" "$name" "$STEPS" <<'EOF'

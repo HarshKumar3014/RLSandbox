@@ -216,7 +216,15 @@ background() {
     echo "$(ts) no $ADAPTER: training the shared warm-up first (about 30 min)"
     "$PY" bounded_state_rl.py sft --mode shared --out "$ADAPTER" --steps 600 > "$LOG/sft_shared.log" 2>&1 \
       || { echo "$(ts) warm-up FAILED, see $LOG/sft_shared.log"; exit 1; }
-    echo "$(ts) warm-up done"
+    echo "$(ts) warm-up done. Sanity check before any RL: learned-100 on 20 programs of 16 steps"
+    "$PY" bounded_state_rl.py eval --adapter "$ADAPTER" --mode learned --m 100 --n 20 --Ns 16 > "$LOG/warmup_check.log" 2>&1
+    local acc
+    acc=$(grep '^overall' "$LOG/warmup_check.log" | awk '{print $2}' | tail -1)
+    echo "$(ts) warm-up check: accuracy ${acc:-none} (Mia's warm-up scored 0.96 here; required >= 0.70)"
+    if ! "$PY" -c "import sys; sys.exit(0 if float(sys.argv[1]) >= 0.7 else 1)" "${acc:-0}"; then
+      echo "$(ts) STOPPED: the new warm-up is not good enough to start RL from. See $LOG/warmup_check.log"
+      exit 1
+    fi
   fi
   cp -n results/run_logs/rl_*.log "$LOG/" 2>/dev/null   # round-1 logs, so the analysis draws both rounds
 
