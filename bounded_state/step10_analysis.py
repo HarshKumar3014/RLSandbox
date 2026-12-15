@@ -15,6 +15,9 @@ What it writes:
   fig3_rl_training_reward.png reward during RL training
   fig4_rl_heldout.png         held-out accuracy during RL, per program length
   fig5_outcomes_rl.png        outcome breakdown before and after RL
+  table_by_k.csv              accuracy (95% CI) per stage, program length and k
+  fig6_oracle_corruption.png  correct-state oracles at m=25 and the corruption test at m=100
+  fig7_state_budget.png       accuracy vs state budget m (25/50/100/200), before RL
 Figures 3-5 are skipped until step 9 logs exist.
 """
 import csv
@@ -168,9 +171,42 @@ if any(acc_ci(st, N) for _, bars in panels for _, st, _ in bars for N in (16, 32
     fig.subplots_adjust(wspace=0.1, top=0.78)
     save(fig, "fig6_oracle_corruption.png")
 
-own = [(k, v) for k, v in cells.items() if k[3] == "no" and k[4] == "-"]                # model's own memory, no corruption
+own = [(k, v) for k, v in cells.items() if k[3] == "no" and k[4] == "-" and k[5] != 64]  # own memory, no corruption
 prefix = "eval_" if any(k[0].startswith("eval_") for k, _ in own) else "eval2_"
 shared = {(k[0], k[1], k[2], k[3], k[5]): v for k, v in own if k[0].startswith(prefix)}  # shared warm-up, before RL
+
+# fig 7: accuracy vs the state budget m (shared warm-up, before RL, own memory). Full context as a reference line.
+# learned at m = 200 equals m = 100 (a complete note is at most ~78 tokens), so it is not evaluated separately.
+sweep = defaultdict(dict)
+for (stage, md, mm, orc, cor, N), eps in cells.items():
+    if stage.startswith("eval2_") and "N64" not in stage and orc == "no" and cor == "-":
+        sweep[(md, N)][mm] = eps
+if len({mm for (md, _), d in sweep.items() if md != "full" for mm in d}) >= 3:
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
+    for ax, N in zip(axes, (16, 32)):
+        for md in ("tail", "learned"):
+            pts = sorted((mm, [e["reward"] for e in eps]) for mm, eps in sweep.get((md, N), {}).items())
+            if pts:
+                xs = [p[0] for p in pts]
+                ys = [mean(p[1]) for p in pts]
+                cis = [ci95(p[1]) for p in pts]
+                ax.errorbar(xs, ys, yerr=[[y - c[0] for y, c in zip(ys, cis)], [c[1] - y for y, c in zip(ys, cis)]],
+                            color=COND[md], lw=2, marker="o", ms=5, capsize=2, label=COND_NAME[md])
+        full = sweep.get(("full", N), {}).get("-")
+        if full:
+            ax.axhline(mean([e["reward"] for e in full]), color=COND["full"], lw=1.5, ls="--", label="full context")
+        ax.set_xscale("log", base=2)
+        ax.set_xticks([25, 50, 100, 200], ["25", "50", "100", "200"])
+        ax.set_ylim(0, 1.05)
+        ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0%}")
+        ax.set_xlabel("tokens carried across a reset (m)")
+        ax.set_title(f"{N}-step programs", loc="left", fontsize=10)
+    axes[0].set_ylabel("final-answer accuracy")
+    axes[0].legend(loc="lower right", fontsize=8)
+    fig.suptitle("Before RL (shared warm-up): accuracy vs state budget. Minimal state: 20 / 40 / 72 tokens for "
+                 "k = 4 / 8 / 16", x=0.06, ha="left", fontsize=10)
+    fig.subplots_adjust(top=0.82)
+    save(fig, "fig7_state_budget.png")
 if shared:
     # fig 1: accuracy vs program length. Full context has no token limit, so it appears in both panels as the reference.
     fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.6), sharey=True)
