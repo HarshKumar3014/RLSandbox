@@ -1,0 +1,64 @@
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 805.16it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 632.15it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 858.07it/s]
+{"step": 10, "sft_loss": 0.1305}
+{"step": 20, "sft_loss": 0.0522}
+{"step": 30, "sft_loss": 0.0232}
+{"step": 40, "sft_loss": 0.0379}
+{"step": 50, "sft_loss": 0.082}
+{"step": 60, "sft_loss": 0.0848}
+{"step": 70, "sft_loss": 0.024}
+{"step": 80, "sft_loss": 0.0286}
+{"step": 90, "sft_loss": 0.0427}
+{"step": 100, "sft_loss": 0.0376}
+{"step": 110, "sft_loss": 0.0198}
+{"step": 120, "sft_loss": 0.0303}
+{"step": 130, "sft_loss": 0.0262}
+{"step": 140, "sft_loss": 0.0178}
+{"step": 150, "sft_loss": 0.066}
+{"step": 160, "sft_loss": 0.018}
+{"step": 170, "sft_loss": 0.0267}
+{"step": 180, "sft_loss": 0.0293}
+{"step": 190, "sft_loss": 0.0119}
+{"step": 200, "sft_loss": 0.0154}
+{"step": 210, "sft_loss": 0.0399}
+{"step": 220, "sft_loss": 0.0816}
+{"step": 230, "sft_loss": 0.0113}
+{"step": 240, "sft_loss": 0.0185}
+{"step": 250, "sft_loss": 0.0383}
+{"step": 260, "sft_loss": 0.0188}
+{"step": 270, "sft_loss": 0.0201}
+{"step": 280, "sft_loss": 0.0173}
+{"step": 290, "sft_loss": 0.0202}
+{"step": 300, "sft_loss": 0.0223}
+{"step": 310, "sft_loss": 0.0365}
+{"step": 320, "sft_loss": 0.0692}
+{"step": 330, "sft_loss": 0.0429}
+{"step": 340, "sft_loss": 0.0573}
+{"step": 350, "sft_loss": 0.0405}
+{"step": 360, "sft_loss": 0.0173}
+{"step": 370, "sft_loss": 0.0239}
+{"step": 380, "sft_loss": 0.026}
+{"step": 390, "sft_loss": 0.0094}
+{"step": 400, "sft_loss": 0.0131}
+{"step": 410, "sft_loss": 0.0428}
+{"step": 420, "sft_loss": 0.0498}
+{"step": 430, "sft_loss": 0.0291}
+{"step": 440, "sft_loss": 0.0097}
+{"step": 450, "sft_loss": 0.0213}
+{"step": 460, "sft_loss": 0.0094}
+{"step": 470, "sft_loss": 0.0201}
+{"step": 480, "sft_loss": 0.0234}
+{"step": 490, "sft_loss": 0.0648}
+{"step": 500, "sft_loss": 0.0385}
+{"step": 510, "sft_loss": 0.0094}
+{"step": 520, "sft_loss": 0.0324}
+{"step": 530, "sft_loss": 0.0243}
+{"step": 540, "sft_loss": 0.0249}
+{"step": 550, "sft_loss": 0.049}
+{"step": 560, "sft_loss": 0.0145}
+{"step": 570, "sft_loss": 0.0425}
+{"step": 580, "sft_loss": 0.0289}
+{"step": 590, "sft_loss": 0.0306}
+{"step": 600, "sft_loss": 0.0091}

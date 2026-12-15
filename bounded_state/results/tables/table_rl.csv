@@ -1,0 +1,7 @@
+run,mode,seed,shaped,steps,steps_skipped,train_reward_first20,train_reward_last20,heldout_N8_start,heldout_N16_start,heldout_N32_start,heldout_N8_end,heldout_N16_end,heldout_N32_end,last_eval_step,groups_with_signal,rel_update,approx_kl,share_steps_good_more_likely,seconds_per_step
+rl_full_s0,full,s0,no,200,130,0.987,0.995,1.000,1.000,0.867,1.000,1.000,0.933,200,0.05,0.00055,0.00093,0.80,61
+rl_full_s1,full,s1,no,200,140,0.980,0.999,1.000,1.000,0.867,1.000,1.000,0.967,200,0.05,0.00054,0.00105,0.80,64
+rl_learned_s0,learned,s0,no,130,14,0.699,0.773,0.700,0.633,0.567,1.000,0.000,0.000,125,0.27,0.00049,0.00038,0.72,98
+rl_learned_s1,learned,s1,no,104,10,0.714,0.782,0.700,0.633,0.567,1.000,0.000,0.000,100,0.32,0.00046,0.00023,0.72,119
+rl_tail_s0,tail,s0,no,200,52,0.529,0.820,0.700,0.433,0.433,1.000,0.533,0.200,200,0.23,0.00058,0.00211,0.76,59
+rl_tail_s1,tail,s1,no,200,24,0.559,0.817,0.700,0.433,0.433,1.000,0.533,0.033,200,0.28,0.00054,0.00097,0.80,60
