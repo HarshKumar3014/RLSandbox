@@ -12,7 +12,7 @@
 | tail-m | the last `m` tokens the model wrote |
 | learned-m | the first `m` tokens of a note the model writes itself (`<mem>...</mem>`) |
 
-**Model.** Qwen2.5-0.5B, frozen, with a trainable LoRA adapter (1.7% of parameters). Supervised warm-up (SFT) first, then RL with GRPO: 8 attempts per program, reward 1 for a correct final answer.
+**Model.** Qwen2.5-0.5B-Instruct, frozen, with a trainable LoRA adapter (1.7% of parameters). Supervised warm-up (SFT) first, then RL with GRPO: 8 attempts per program, reward 1 for a correct final answer.
 
 ## Contents
 
