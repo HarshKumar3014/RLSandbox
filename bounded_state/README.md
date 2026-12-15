@@ -79,6 +79,33 @@ The code in this folder already supports the changes; the runs above used none o
 2. Add a KL penalty towards the warm-up policy: `--kl` (0 = off, the setting used above).
 3. Guardrails, on by default: a run stops if 32-step accuracy or note length falls well below its starting value, and the best checkpoint is kept in `<out>/best`. `--no_guard` turns them off, which matches the runs above.
 
+## Final runs (round 2 + correct-state and corruption tests)
+
+One command on a GPU box (1x A100 80GB is enough; inside `bounded_state/`, with the shared warm-up in `ckpt/shared`):
+
+```bash
+bash run_final.sh      # ~10 min of checks in the foreground, then everything runs in the background
+bash status.sh         # progress, ETA, latest held-out accuracy, finished evaluations
+```
+
+| What | Detail |
+|---|---|
+| RL round 2 | learned-25, programs of 24-32 steps, 100 steps, seed 0, without and with the resumption reward (`--shape 0.1`). Guardrails on. |
+| Evals before RL (100 programs per length) | learned-25: own note / correct state cut to 25 tokens / needed registers only / complete state. learned-100: own note / one needed register corrupted / one unneeded register corrupted. tail-25, full. |
+| Evals after RL | best and last checkpoint of each run: own note and complete-state oracle |
+| Analysis | `gpu_results/analysis/`: `table_conditions.csv` (with 95% bootstrap intervals), `table_by_k.csv`, figures 1-6 |
+
+`EXTRA=1 bash run_final.sh` also queues seed-1 runs afterwards. `STEPS=75 bash run_final.sh` shortens the RL runs.
+
+Oracles: `--oracle full` hands over the complete correct state (not cut to m), so it is the clean "given a correct
+state, can it resume?" test. `--oracle needed` hands over pc and only the registers still needed later, cut to m.
+The old `--oracle` (now `--oracle budget`) cuts the correct state by the same rule and budget as the mode, which at
+m = 25 is not a complete state for k = 8 or 16.
+
+Corruption: `--corrupt needed` changes one still-needed register in the carried note at the first reset, to a value
+that provably changes the answer (a model that uses its note perfectly scores 0%). `--corrupt unneeded` changes a
+register that can no longer affect the answer (accuracy should not drop).
+
 ## Figures
 
 | File | Shows |
