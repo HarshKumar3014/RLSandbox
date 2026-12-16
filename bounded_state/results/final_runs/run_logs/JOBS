@@ -1,7 +1,7 @@
-rl2_learned_s0:learned:0:0
-rl2_learned_s0_shape:learned:0:0.1
-rl2_tail_s0:tail:0:0
-rl2_tail_s0_shape:tail:0:0.1
-rl2_learned_s1:learned:1:0
-rl2_learned_s1_shape:learned:1:0.1
-rl2_full_s0:full:0:0
+nokl_learned_s0:learned:0:0
+nokl_learned_s0_shape:learned:0:0.1
+nokl_tail_s0:tail:0:0
+nokl_tail_s0_shape:tail:0:0.1
+nokl_learned_s1:learned:1:0
+nokl_learned_s1_shape:learned:1:0.1
+nokl_full_s0:full:0:0

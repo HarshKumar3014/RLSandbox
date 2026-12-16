@@ -9,3 +9,4 @@ results/grpo/
 results/eval/
 bounded_state/ckpt/
 bounded_state/gpu_results/
+bounded_state/release_evals/
