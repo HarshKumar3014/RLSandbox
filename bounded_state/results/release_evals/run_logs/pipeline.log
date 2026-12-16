@@ -1,0 +1,36 @@
+Wed 18:28 ===== release evals started: 17 evaluations, 2 at a time, adapter ckpt/release_shared/warmup_shared, --n 50
+Wed 18:28 rel_learned_25 started
+Wed 18:28 rel_learned_25_oracle_full started
+Wed 18:30 rel_learned_25 done: overall: 0.840 overall: 0.800 overall: 0.460 
+Wed 18:30 rel_learned_25_oracle_needed started
+Wed 18:31 rel_learned_25_oracle_full done: overall: 0.980 overall: 0.980 overall: 0.980 
+Wed 18:31 rel_learned_100_corrupt_needed started
+Wed 18:32 rel_learned_25_oracle_needed done: overall: 1.000 overall: 0.980 overall: 0.980 
+Wed 18:32 rel_learned_100_corrupt_unneeded started
+Wed 18:33 rel_learned_100_corrupt_needed done: overall: 0.360 overall: 0.100 overall: 0.040 
+Wed 18:33 rel_learned_100 started
+Wed 18:35 rel_learned_100_corrupt_unneeded done: overall: 0.980 overall: 0.960 overall: 0.940 
+Wed 18:35 rel_tail_50 started
+Wed 18:36 rel_learned_100 done: overall: 0.980 overall: 0.960 overall: 0.940 
+Wed 18:36 rel_learned_50 started
+Wed 18:37 rel_tail_50 done: overall: 0.880 overall: 0.640 overall: 0.720 
+Wed 18:37 rel_tail_200 started
+Wed 18:38 rel_learned_50 done: overall: 0.920 overall: 0.860 overall: 0.820 
+Wed 18:38 rel_learned_25_oracle_budget started
+Wed 18:40 rel_tail_200 done: overall: 0.980 overall: 0.940 overall: 0.900 
+Wed 18:40 rel_tail_25 started
+Wed 18:41 rel_learned_25_oracle_budget done: overall: 0.840 overall: 0.840 overall: 0.580 
+Wed 18:41 rel_tail_100 started
+Wed 18:42 rel_tail_25 done: overall: 0.620 overall: 0.480 overall: 0.340 
+Wed 18:42 rel_full started
+Wed 18:43 rel_tail_100 done: overall: 0.980 overall: 0.960 overall: 0.900 
+Wed 18:43 rel_N64_full started
+Wed 18:45 rel_full done: overall: 1.000 overall: 0.940 overall: 0.860 
+Wed 18:45 rel_N64_tail_100 started
+Wed 18:49 rel_N64_tail_100 done: overall: 0.740 
+Wed 18:49 rel_N64_learned_25 started
+Wed 18:51 rel_N64_full done: overall: 0.340 
+Wed 18:51 rel_N64_learned_100 started
+Wed 18:53 rel_N64_learned_25 done: overall: 0.080 
+Wed 18:54 rel_N64_learned_100 done: overall: 0.500 
+Wed 18:54 ===== ALL DONE (17 of 17 finished)

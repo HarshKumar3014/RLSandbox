@@ -1,0 +1,65 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+/venv/main/lib/python3.12/site-packages/peft/config.py:165: UserWarning: Unexpected keyword arguments ['alora_invocation_tokens', 'arrow_config', 'astra_config', 'ensure_weight_tying', 'kasa_config', 'lora_ga_config', 'monteclora_config', 'peft_version', 'use_bdlora', 'velora_config'] for class LoraConfig, these are ignored. This probably means that you're loading a configuration file that was saved using a higher version of the library and additional parameters have been introduced since. It is highly recommended to upgrade the PEFT version before continuing (e.g. by running `pip install -U peft`).
+  warnings.warn(
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+
+===== mode=tail m=200 N=8 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.990      1.000  1.000      1.000    0.953       133.6       nan
+    1    50     1.000      1.000    nan        nan      nan         nan     1.000
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   1 resets: 0.980  (n=50)
+overall: 0.980
+
+outcome breakdown (first reset that went wrong):
+  correct                  49  98%
+  bad_state                 0  0%
+  good_state_bad_resume     0  0%
+  other                     1  2%
+speed: 8337 tokens in 17 s = 488 tokens/s (gen_batch=64)
+
+===== mode=tail m=200 N=16 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.997      1.000  1.000      0.980    0.935       122.1       nan
+    1    50     0.985      1.000  1.000      0.953    0.927       111.6     1.000
+    2    50     0.992      1.000  1.000      0.885    0.902       102.7     1.000
+    3    39     0.949      1.000    nan        nan      nan         nan     0.949
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   2 resets: 0.909  (n=11)
+   3 resets: 0.949  (n=39)
+overall: 0.940
+
+outcome breakdown (first reset that went wrong):
+  correct                  47  94%
+  bad_state                 1  2%
+  good_state_bad_resume     1  2%
+  other                     1  2%
+speed: 17754 tokens in 37 s = 475 tokens/s (gen_batch=64)
+
+===== mode=tail m=200 N=32 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.997      1.000  1.000      0.980    0.958       124.6       nan
+    1    50     0.988      1.000  1.000      0.923    0.935       110.8     1.000
+    2    50     0.985      1.000  1.000      0.943    0.938       105.7     1.000
+    3    50     0.971      1.000  1.000      0.905    0.912       109.0     1.000
+    4    50     0.946      1.000  1.000      0.853    0.892       113.7     0.900
+    5    50     0.876      1.000  1.000      0.850    0.828       110.6     0.860
+    6    50     0.874      1.000  1.000      0.848    0.693        99.8     0.860
+    7    11     0.758      1.000    nan        nan      nan         nan     0.818
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   6 resets: 0.923  (n=39)
+   7 resets: 0.818  (n=11)
+overall: 0.900
+
+outcome breakdown (first reset that went wrong):
+  correct                  45  90%
+  bad_state                 4  8%
+  good_state_bad_resume     0  0%
+  other                     1  2%
+speed: 37776 tokens in 94 s = 402 tokens/s (gen_batch=64)
