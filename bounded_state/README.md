@@ -71,13 +71,34 @@ What happened:
 
 **This is reward hacking:** RL improved the reward it was given, not the skill it was meant to teach.
 
-### Next round
+### 4. Final round: the hacking is gone, but RL barely improves the note
 
-The code in this folder already supports the changes; the runs above used none of them.
+Ten runs from the same shared warm-up, with three changes against the hacking above:
 
 1. Train only on programs long enough that every episode hits wipes: `--n_lo 24 --n_hi 32`.
-2. Add a KL penalty towards the warm-up policy: `--kl` (0 = off, the setting used above).
-3. Guardrails, on by default: a run stops if 32-step accuracy or note length falls well below its starting value, and the best checkpoint is kept in `<out>/best`. `--no_guard` turns them off, which matches the runs above.
+2. A KL penalty towards the warm-up policy: `--kl 0.02`.
+3. Guardrails: a run stops if 32-step accuracy or note length falls well below its starting value, and the best checkpoint is kept in `<out>/best`. No run triggered them.
+
+Six runs use the plain reward. Four more add a small reward for resuming correctly after each wipe (`--shape 0.1`), for the two memory-limited conditions. Two seeds each, 200 steps, tested on 50 unseen programs per length every 25 steps (`rl2_*.log`, figures 3-5 with suffix `_rl2` and `_rl2_shaped`). Held-out accuracy at the start and the end:
+
+| Run | 8 steps | 16 steps | 32 steps |
+|---|---|---|---|
+| full, seed 0 / 1 | 100 → 100% | 98 → 100% | 86 → **100% / 100%** |
+| tail-25, seed 0 / 1 | 62 → 80% / 82% | 42 → 66% / 66% | 46 → 48% / 44% |
+| learned-25, seed 0 / 1 | 76 → 78% / 80% | 58 → 64% / 64% | 56 → 62% / 56% |
+| tail-25 + resumption reward | 62 → 80% / 78% | 42 → 50% / 42% | 46 → 42% / 46% |
+| learned-25 + resumption reward | 76 → 80% / 78% | 58 → 58% / 64% | 56 → 56% / 64% |
+
+![Held-out accuracy during RL, final round](results/figures/fig4_rl_heldout_rl2.png)
+
+What happened:
+- **No reward hacking.** learned-25 kept writing notes of about 21-23 tokens throughout (they fell to 0 in section 3), and no run collapsed.
+- **Little learning where memory is tight.** On 32-step programs every memory-limited run ends within 6 points of where it started, about the noise level for 50 programs. Only the full-context control, which has no wipes, clearly improved.
+- **The resumption reward gave more signal, not better notes.** The share of training groups with any reward difference rose from about 0.2 to 0.77 for learned-25, but accuracy did not move.
+- **The bottleneck is writing the note.** After RL, most failures are still "state lost" (wrong values in the note before the wipe); "state fine, resumed wrong" stays small, and is zero for tail-25 (`after_rl2_*.log`, `fig5_outcomes_rl_rl2.png`).
+- **The main finding holds.** A note the model writes itself still beats keeping the last 25 tokens on long programs: about 56-64% against 42-48%.
+
+**Conclusion.** Training on long programs with a KL penalty and guardrails stops RL from gaming the wipes. With a 0.5B model and 200 steps it keeps the note-writing skill stable but does not improve it; a larger model or a longer budget would be needed to test whether RL can.
 
 ## Figures
 
@@ -88,6 +109,8 @@ The code in this folder already supports the changes; the runs above used none o
 | `fig3_rl_training_reward.png` | Training reward during RL |
 | `fig4_rl_heldout.png` | Held-out accuracy during RL, per program length |
 | `fig5_outcomes_rl.png` | Failure breakdown before and after RL |
+| `fig3/4/5_..._rl2.png` | The same three plots for the final round, plain reward |
+| `fig3/4/5_..._rl2_shaped.png` | The same three plots for the final round, with the resumption reward |
 
 ## Reproducing
 
@@ -97,8 +120,9 @@ python bounded_state_rl.py selftest                                   # CPU chec
 python bounded_state_rl.py sft  --mode shared --out ckpt/shared --steps 600
 python bounded_state_rl.py eval --mode learned --m 25 --adapter ckpt/shared --n 50
 python bounded_state_rl.py rl   --mode learned --m 25 --adapter ckpt/shared --out ckpt/rl_learned_s0 --seed 0 --steps 200 --eval_every 25 --no_guard
+python bounded_state_rl.py rl   --mode learned --m 25 --adapter ckpt/shared --out ckpt/rl2_learned_s0 --seed 0 --steps 200 --eval_every 25 --eval_n 50 --n_lo 24 --n_hi 32 --kl 0.02
 ```
 
-The RL command reproduces a step 9 run; `--no_guard` keeps it running past the collapse, as those runs did.
+The first RL command reproduces a section 3 run; `--no_guard` keeps it running past the collapse, as those runs did. The second reproduces a final-round run; add `--shape 0.1` for the resumption reward.
 
 Logs in `results/run_logs` have model-loading and download messages removed; everything else is as produced.
