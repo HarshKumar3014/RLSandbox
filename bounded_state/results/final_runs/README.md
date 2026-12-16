@@ -3,15 +3,17 @@
 Produced by `bounded_state/run_final.sh` on one A100 80GB (vast.ai), ~14 h. Every number below is in
 `run_logs/` (one log per run or evaluation) and can be recomputed from the transcripts in `eval/`.
 
-**Not the same runs as `../run_logs/rl2_*.log`.** Those are Mia's round 2 (KL penalty 0.02, 200 steps, her
+**Not the same runs as `../run_logs/rl2_*.log`** (renamed here to `nokl_*` so the names do not clash). Those are Mia's round 2 (KL penalty 0.02, 200 steps, her
 warm-up). These use a **separately trained shared warm-up** (same recipe: `sft --mode shared --steps 600`,
 check accuracy 1.00 on learned-100 / 16-step programs), **no KL penalty**, 100 RL steps, the same long training
 programs (24-32 steps), guardrails and resumption reward (0.1). Checkpoints are not included.
 
 ## Folders
-- `run_logs/`: RL training logs (`rl2_*.log`), evaluations before RL (`eval2_*.log`) and after RL (`after_rl2_*.log`), warm-up (`sft_shared.log`, `warmup_check.log`), smoke tests and `pipeline.log`.
+- `run_logs/`: RL training logs (`nokl_*.log`), evaluations before RL from the retrained warm-up (`retrained_*.log`) and after RL (`after_nokl_*.log`), warm-up (`sft_shared.log`, `warmup_check.log`), smoke tests and `pipeline.log`.
 - `eval/`: one transcript per evaluation (`.jsonl.gz`): program, gold answer, every chunk's text, prediction, failure class, per-reset log.
-- `analysis/`: `table_conditions.csv` (accuracy with 95% bootstrap intervals), `table_by_k.csv`, `table_rl.csv`, figures 1-7 from `step10_analysis.py`.
+- `analysis/`: `table_conditions.csv` (accuracy with 95% bootstrap intervals), `table_by_k.csv`, `table_rl.csv` (also lists round 1, `rl_*`), figures from `step10_analysis.py`.
+
+For the same evaluations from the **released** shared warm-up (the checkpoint of the report), see `../release_evals/`.
 
 All evaluations: 100 programs per length, greedy decoding. Accuracy in % for programs of 8 / 16 / 32 steps.
 

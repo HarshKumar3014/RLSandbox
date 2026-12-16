@@ -4,108 +4,108 @@ Wed 02:49 ===== pipeline started: 1 GPU(s), 2 RL slots, STEPS=100 NEVAL=100, no 
 Wed 02:49 no ckpt/shared: training the shared warm-up first (about 30 min)
 Wed 03:03 warm-up done. Sanity check before any RL: learned-100 on 20 programs of 16 steps
 Wed 03:04 warm-up check: accuracy 1.000 (Mia's warm-up scored 0.96 here; required >= 0.70)
-Wed 03:04 RL rl2_learned_s0 started on GPU 0: learned, seed 0, shape 0, 100 steps, from step 0
-Wed 03:05 RL rl2_learned_s0_shape started on GPU 0: learned, seed 0, shape 0.1, 100 steps, from step 0
-Wed 03:06 eval eval2_learned_25 started
-Wed 03:15 eval eval2_learned_25 done: overall: 0.870 overall: 0.570 overall: 0.440 
-Wed 03:15 eval eval2_learned_25_oracle_full started
-Wed 03:22 eval eval2_learned_25_oracle_full done: overall: 1.000 overall: 0.990 overall: 1.000 
-Wed 03:22 eval eval2_learned_25_oracle_needed started
-Wed 03:28 eval eval2_learned_25_oracle_needed done: overall: 0.990 overall: 0.990 overall: 1.000 
-Wed 03:28 eval eval2_learned_25_oracle_budget started
-Wed 03:34 eval eval2_learned_25_oracle_budget done: overall: 0.870 overall: 0.630 overall: 0.600 
-Wed 03:34 eval eval2_learned_100 started
-Wed 03:42 eval eval2_learned_100 done: overall: 1.000 overall: 0.970 overall: 0.940 
-Wed 03:42 eval eval2_learned_100_corrupt_needed started
-Wed 03:50 eval eval2_learned_100_corrupt_needed done: overall: 0.380 overall: 0.190 overall: 0.090 
-Wed 03:50 eval eval2_learned_100_corrupt_unneeded started
-Wed 03:58 eval eval2_learned_100_corrupt_unneeded done: overall: 1.000 overall: 0.970 overall: 0.940 
-Wed 03:58 eval eval2_tail_25 started
-Wed 04:01 eval eval2_tail_25 done: overall: 0.780 overall: 0.310 overall: 0.300 
-Wed 04:01 eval eval2_full started
-Wed 04:11 eval eval2_full done: overall: 1.000 overall: 0.970 overall: 0.970 
-Wed 04:11 eval eval2_tail_100 started
-Wed 04:18 eval eval2_tail_100 done: overall: 1.000 overall: 0.970 overall: 0.940 
-Wed 04:18 eval eval2_tail_50 started
-Wed 04:22 eval eval2_tail_50 done: overall: 0.920 overall: 0.640 overall: 0.610 
-Wed 04:22 eval eval2_learned_50 started
-Wed 04:30 eval eval2_learned_50 done: overall: 0.910 overall: 0.810 overall: 0.710 
-Wed 04:30 eval eval2_tail_200 started
-Wed 04:37 eval eval2_tail_200 done: overall: 1.000 overall: 0.970 overall: 0.960 
-Wed 04:37 eval eval2_N64_full started
-Wed 04:48 eval eval2_N64_full done: overall: 0.220 
-Wed 04:48 eval eval2_N64_learned_100 started
-Wed 04:58 eval eval2_N64_learned_100 done: overall: 0.580 
-Wed 04:58 eval eval2_N64_learned_25 started
-Wed 05:10 eval eval2_N64_learned_25 done: overall: 0.160 
-Wed 05:10 eval eval2_N64_tail_100 started
-Wed 05:20 eval eval2_N64_tail_100 done: overall: 0.720 
+Wed 03:04 RL nokl_learned_s0 started on GPU 0: learned, seed 0, shape 0, 100 steps, from step 0
+Wed 03:05 RL nokl_learned_s0_shape started on GPU 0: learned, seed 0, shape 0.1, 100 steps, from step 0
+Wed 03:06 eval retrained_learned_25 started
+Wed 03:15 eval retrained_learned_25 done: overall: 0.870 overall: 0.570 overall: 0.440 
+Wed 03:15 eval retrained_learned_25_oracle_full started
+Wed 03:22 eval retrained_learned_25_oracle_full done: overall: 1.000 overall: 0.990 overall: 1.000 
+Wed 03:22 eval retrained_learned_25_oracle_needed started
+Wed 03:28 eval retrained_learned_25_oracle_needed done: overall: 0.990 overall: 0.990 overall: 1.000 
+Wed 03:28 eval retrained_learned_25_oracle_budget started
+Wed 03:34 eval retrained_learned_25_oracle_budget done: overall: 0.870 overall: 0.630 overall: 0.600 
+Wed 03:34 eval retrained_learned_100 started
+Wed 03:42 eval retrained_learned_100 done: overall: 1.000 overall: 0.970 overall: 0.940 
+Wed 03:42 eval retrained_learned_100_corrupt_needed started
+Wed 03:50 eval retrained_learned_100_corrupt_needed done: overall: 0.380 overall: 0.190 overall: 0.090 
+Wed 03:50 eval retrained_learned_100_corrupt_unneeded started
+Wed 03:58 eval retrained_learned_100_corrupt_unneeded done: overall: 1.000 overall: 0.970 overall: 0.940 
+Wed 03:58 eval retrained_tail_25 started
+Wed 04:01 eval retrained_tail_25 done: overall: 0.780 overall: 0.310 overall: 0.300 
+Wed 04:01 eval retrained_full started
+Wed 04:11 eval retrained_full done: overall: 1.000 overall: 0.970 overall: 0.970 
+Wed 04:11 eval retrained_tail_100 started
+Wed 04:18 eval retrained_tail_100 done: overall: 1.000 overall: 0.970 overall: 0.940 
+Wed 04:18 eval retrained_tail_50 started
+Wed 04:22 eval retrained_tail_50 done: overall: 0.920 overall: 0.640 overall: 0.610 
+Wed 04:22 eval retrained_learned_50 started
+Wed 04:30 eval retrained_learned_50 done: overall: 0.910 overall: 0.810 overall: 0.710 
+Wed 04:30 eval retrained_tail_200 started
+Wed 04:37 eval retrained_tail_200 done: overall: 1.000 overall: 0.970 overall: 0.960 
+Wed 04:37 eval retrained_N64_full started
+Wed 04:48 eval retrained_N64_full done: overall: 0.220 
+Wed 04:48 eval retrained_N64_learned_100 started
+Wed 04:58 eval retrained_N64_learned_100 done: overall: 0.580 
+Wed 04:58 eval retrained_N64_learned_25 started
+Wed 05:10 eval retrained_N64_learned_25 done: overall: 0.160 
+Wed 05:10 eval retrained_N64_tail_100 started
+Wed 05:20 eval retrained_N64_tail_100 done: overall: 0.720 
 Wed 05:20 before-RL evaluations finished
 Wed 05:21 analysis updated in gpu_results/analysis
-Wed 07:03 RL rl2_learned_s0 stopped by its guardrail (a result, not a crash): {"step": 75, "aborted": "acc_N32 0.00 is more than 0.20 below its start 0.57 at two checks in a row"}
-Wed 07:03 RL rl2_tail_s0 started on GPU 0: tail, seed 0, shape 0, 100 steps, from step 0
-Wed 07:05 rl2_learned_s0: best checkpoint step 25, last step 75
-Wed 07:05 eval after_rl2_learned_s0_best started
-Wed 07:11 eval after_rl2_learned_s0_best done: overall: 0.870 overall: 0.540 overall: 0.460 
-Wed 07:11 eval after_rl2_learned_s0_best_oracle_full started
-Wed 07:17 eval after_rl2_learned_s0_best_oracle_full done: overall: 1.000 overall: 0.980 overall: 1.000 
-Wed 07:17 eval after_rl2_learned_s0_last started
-Wed 07:26 eval after_rl2_learned_s0_last done: overall: 0.880 overall: 0.760 overall: 0.030 
+Wed 07:03 RL nokl_learned_s0 stopped by its guardrail (a result, not a crash): {"step": 75, "aborted": "acc_N32 0.00 is more than 0.20 below its start 0.57 at two checks in a row"}
+Wed 07:03 RL nokl_tail_s0 started on GPU 0: tail, seed 0, shape 0, 100 steps, from step 0
+Wed 07:05 nokl_learned_s0: best checkpoint step 25, last step 75
+Wed 07:05 eval after_nokl_learned_s0_best started
+Wed 07:11 eval after_nokl_learned_s0_best done: overall: 0.870 overall: 0.540 overall: 0.460 
+Wed 07:11 eval after_nokl_learned_s0_best_oracle_full started
+Wed 07:17 eval after_nokl_learned_s0_best_oracle_full done: overall: 1.000 overall: 0.980 overall: 1.000 
+Wed 07:17 eval after_nokl_learned_s0_last started
+Wed 07:26 eval after_nokl_learned_s0_last done: overall: 0.880 overall: 0.760 overall: 0.030 
 Wed 07:26 analysis updated in gpu_results/analysis
-Wed 08:41 RL rl2_learned_s0_shape stopped by its guardrail (a result, not a crash): {"step": 100, "aborted": "acc_N32 0.00 is more than 0.20 below its start 0.57 at two checks in a row"}
-Wed 08:41 RL rl2_tail_s0_shape started on GPU 0: tail, seed 0, shape 0.1, 100 steps, from step 0
-Wed 08:42 rl2_learned_s0_shape: best checkpoint step 50, last step 100
-Wed 08:42 eval after_rl2_learned_s0_shape_best started
-Wed 08:50 eval after_rl2_learned_s0_shape_best done: overall: 0.880 overall: 0.530 overall: 0.430 
-Wed 08:50 eval after_rl2_learned_s0_shape_best_oracle_full started
-Wed 08:56 eval after_rl2_learned_s0_shape_best_oracle_full done: overall: 1.000 overall: 0.990 overall: 1.000 
-Wed 08:56 eval after_rl2_learned_s0_shape_last started
-Wed 09:05 eval after_rl2_learned_s0_shape_last done: overall: 0.880 overall: 0.760 overall: 0.000 
+Wed 08:41 RL nokl_learned_s0_shape stopped by its guardrail (a result, not a crash): {"step": 100, "aborted": "acc_N32 0.00 is more than 0.20 below its start 0.57 at two checks in a row"}
+Wed 08:41 RL nokl_tail_s0_shape started on GPU 0: tail, seed 0, shape 0.1, 100 steps, from step 0
+Wed 08:42 nokl_learned_s0_shape: best checkpoint step 50, last step 100
+Wed 08:42 eval after_nokl_learned_s0_shape_best started
+Wed 08:50 eval after_nokl_learned_s0_shape_best done: overall: 0.880 overall: 0.530 overall: 0.430 
+Wed 08:50 eval after_nokl_learned_s0_shape_best_oracle_full started
+Wed 08:56 eval after_nokl_learned_s0_shape_best_oracle_full done: overall: 1.000 overall: 0.990 overall: 1.000 
+Wed 08:56 eval after_nokl_learned_s0_shape_last started
+Wed 09:05 eval after_nokl_learned_s0_shape_last done: overall: 0.880 overall: 0.760 overall: 0.000 
 Wed 09:05 analysis updated in gpu_results/analysis
-Wed 09:57 RL rl2_tail_s0 finished
-Wed 09:57 RL rl2_learned_s1 started on GPU 0: learned, seed 1, shape 0, 100 steps, from step 0
-Wed 09:57 rl2_tail_s0: best checkpoint step 75, last step 100
-Wed 09:57 eval after_rl2_tail_s0_best started
-Wed 10:02 eval after_rl2_tail_s0_best done: overall: 0.810 overall: 0.310 overall: 0.340 
-Wed 10:02 eval after_rl2_tail_s0_best_oracle_full started
-Wed 10:08 eval after_rl2_tail_s0_best_oracle_full done: overall: 1.000 overall: 0.980 overall: 0.990 
-Wed 10:08 eval after_rl2_tail_s0_last started
-Wed 10:12 eval after_rl2_tail_s0_last done: overall: 0.810 overall: 0.310 overall: 0.380 
+Wed 09:57 RL nokl_tail_s0 finished
+Wed 09:57 RL nokl_learned_s1 started on GPU 0: learned, seed 1, shape 0, 100 steps, from step 0
+Wed 09:57 nokl_tail_s0: best checkpoint step 75, last step 100
+Wed 09:57 eval after_nokl_tail_s0_best started
+Wed 10:02 eval after_nokl_tail_s0_best done: overall: 0.810 overall: 0.310 overall: 0.340 
+Wed 10:02 eval after_nokl_tail_s0_best_oracle_full started
+Wed 10:08 eval after_nokl_tail_s0_best_oracle_full done: overall: 1.000 overall: 0.980 overall: 0.990 
+Wed 10:08 eval after_nokl_tail_s0_last started
+Wed 10:12 eval after_nokl_tail_s0_last done: overall: 0.810 overall: 0.310 overall: 0.380 
 Wed 10:13 analysis updated in gpu_results/analysis
-Wed 11:39 RL rl2_tail_s0_shape finished
-Wed 11:39 RL rl2_learned_s1_shape started on GPU 0: learned, seed 1, shape 0.1, 100 steps, from step 0
-Wed 11:41 rl2_tail_s0_shape: best checkpoint step 75, last step 100
-Wed 11:41 eval after_rl2_tail_s0_shape_best started
-Wed 11:44 eval after_rl2_tail_s0_shape_best done: overall: 0.780 overall: 0.320 overall: 0.350 
-Wed 11:44 eval after_rl2_tail_s0_shape_best_oracle_full started
-Wed 11:50 eval after_rl2_tail_s0_shape_best_oracle_full done: overall: 1.000 overall: 0.990 overall: 1.000 
-Wed 11:50 eval after_rl2_tail_s0_shape_last started
-Wed 11:54 eval after_rl2_tail_s0_shape_last done: overall: 0.830 overall: 0.310 overall: 0.370 
+Wed 11:39 RL nokl_tail_s0_shape finished
+Wed 11:39 RL nokl_learned_s1_shape started on GPU 0: learned, seed 1, shape 0.1, 100 steps, from step 0
+Wed 11:41 nokl_tail_s0_shape: best checkpoint step 75, last step 100
+Wed 11:41 eval after_nokl_tail_s0_shape_best started
+Wed 11:44 eval after_nokl_tail_s0_shape_best done: overall: 0.780 overall: 0.320 overall: 0.350 
+Wed 11:44 eval after_nokl_tail_s0_shape_best_oracle_full started
+Wed 11:50 eval after_nokl_tail_s0_shape_best_oracle_full done: overall: 1.000 overall: 0.990 overall: 1.000 
+Wed 11:50 eval after_nokl_tail_s0_shape_last started
+Wed 11:54 eval after_nokl_tail_s0_shape_last done: overall: 0.830 overall: 0.310 overall: 0.370 
 Wed 11:54 analysis updated in gpu_results/analysis
-Wed 13:14 RL rl2_learned_s1 stopped by its guardrail (a result, not a crash): {"step": 75, "aborted": "acc_N32 0.00 is more than 0.20 below its start 0.57 at two checks in a row"}
-Wed 13:14 RL rl2_full_s0 started on GPU 0: full, seed 0, shape 0, 100 steps, from step 0
-Wed 13:14 rl2_learned_s1: best checkpoint step 25, last step 75
-Wed 13:14 eval after_rl2_learned_s1_best started
-Wed 13:21 eval after_rl2_learned_s1_best done: overall: 0.880 overall: 0.550 overall: 0.450 
-Wed 13:21 eval after_rl2_learned_s1_best_oracle_full started
-Wed 13:27 eval after_rl2_learned_s1_best_oracle_full done: overall: 1.000 overall: 0.980 overall: 1.000 
-Wed 13:27 eval after_rl2_learned_s1_last started
-Wed 13:41 eval after_rl2_learned_s1_last done: overall: 0.870 overall: 0.730 overall: 0.000 
+Wed 13:14 RL nokl_learned_s1 stopped by its guardrail (a result, not a crash): {"step": 75, "aborted": "acc_N32 0.00 is more than 0.20 below its start 0.57 at two checks in a row"}
+Wed 13:14 RL nokl_full_s0 started on GPU 0: full, seed 0, shape 0, 100 steps, from step 0
+Wed 13:14 nokl_learned_s1: best checkpoint step 25, last step 75
+Wed 13:14 eval after_nokl_learned_s1_best started
+Wed 13:21 eval after_nokl_learned_s1_best done: overall: 0.880 overall: 0.550 overall: 0.450 
+Wed 13:21 eval after_nokl_learned_s1_best_oracle_full started
+Wed 13:27 eval after_nokl_learned_s1_best_oracle_full done: overall: 1.000 overall: 0.980 overall: 1.000 
+Wed 13:27 eval after_nokl_learned_s1_last started
+Wed 13:41 eval after_nokl_learned_s1_last done: overall: 0.870 overall: 0.730 overall: 0.000 
 Wed 13:41 analysis updated in gpu_results/analysis
-Wed 16:15 RL rl2_learned_s1_shape finished
-Wed 16:17 rl2_learned_s1_shape: best checkpoint step 75, last step 100
-Wed 16:17 eval after_rl2_learned_s1_shape_best started
-Wed 16:21 eval after_rl2_learned_s1_shape_best done: overall: 0.880 overall: 0.560 overall: 0.440 
-Wed 16:21 eval after_rl2_learned_s1_shape_best_oracle_full started
-Wed 16:25 eval after_rl2_learned_s1_shape_best_oracle_full done: overall: 1.000 overall: 0.980 overall: 0.990 
-Wed 16:25 eval after_rl2_learned_s1_shape_last started
-Wed 16:33 eval after_rl2_learned_s1_shape_last done: overall: 0.880 overall: 0.750 overall: 0.000 
+Wed 16:15 RL nokl_learned_s1_shape finished
+Wed 16:17 nokl_learned_s1_shape: best checkpoint step 75, last step 100
+Wed 16:17 eval after_nokl_learned_s1_shape_best started
+Wed 16:21 eval after_nokl_learned_s1_shape_best done: overall: 0.880 overall: 0.560 overall: 0.440 
+Wed 16:21 eval after_nokl_learned_s1_shape_best_oracle_full started
+Wed 16:25 eval after_nokl_learned_s1_shape_best_oracle_full done: overall: 1.000 overall: 0.980 overall: 0.990 
+Wed 16:25 eval after_nokl_learned_s1_shape_last started
+Wed 16:33 eval after_nokl_learned_s1_shape_last done: overall: 0.880 overall: 0.750 overall: 0.000 
 Wed 16:33 analysis updated in gpu_results/analysis
-Wed 17:16 RL rl2_full_s0 finished
+Wed 17:16 RL nokl_full_s0 finished
 Wed 17:16 all RL slots done
-Wed 17:17 rl2_full_s0: best checkpoint step 100, last step 100
-Wed 17:17 eval after_rl2_full_s0_best started
-Wed 17:20 eval after_rl2_full_s0_best done: overall: 1.000 overall: 0.970 overall: 1.000 
+Wed 17:17 nokl_full_s0: best checkpoint step 100, last step 100
+Wed 17:17 eval after_nokl_full_s0_best started
+Wed 17:20 eval after_nokl_full_s0_best done: overall: 1.000 overall: 0.970 overall: 1.000 
 Wed 17:20 analysis updated in gpu_results/analysis
 Wed 17:21 analysis updated in gpu_results/analysis
 Wed 17:21 ===== ALL DONE. Results: gpu_results/analysis
