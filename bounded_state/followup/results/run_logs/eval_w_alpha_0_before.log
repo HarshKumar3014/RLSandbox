@@ -1,0 +1,253 @@
+
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+
+===== mode=learned m=25 N=8 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.970      1.000  1.000      0.860    0.595        23.3       nan
+    1    50     0.780      1.000    nan        nan      nan         nan     0.800
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   1 resets: 0.800  (n=50)
+overall: 0.800
+
+outcome breakdown (first reset that went wrong):
+  correct                  40  80%
+  bad_state                 8  16%
+  good_state_bad_resume     2  4%
+  other                     0  0%
+speed: 8338 tokens in 10 s = 829 tokens/s (gen_batch=64)
+
+===== mode=learned m=25 N=16 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.957      1.000  1.000      0.873    0.685        22.1       nan
+    1    50     0.703      1.000  1.000      0.780    0.618        22.6     0.620
+    2    50     0.683      1.000  1.000      0.750    0.763        20.8     0.700
+    3    24     0.750      1.000    nan        nan      nan         nan     0.750
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   2 resets: 0.731  (n=26)
+   3 resets: 0.750  (n=24)
+overall: 0.740
+
+outcome breakdown (first reset that went wrong):
+  correct                  37  74%
+  bad_state                 9  18%
+  good_state_bad_resume     4  8%
+  other                     0  0%
+speed: 16848 tokens in 23 s = 742 tokens/s (gen_batch=64)
+
+===== mode=learned m=25 N=32 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.962      1.000  1.000      0.777    0.649        23.0       nan
+    1    50     0.733      1.000  1.000      0.727    0.591        23.3     0.760
+    2    50     0.627      1.000  1.000      0.650    0.542        23.3     0.600
+    3    50     0.533      1.000  1.000      0.545    0.487        23.3     0.560
+    4    50     0.448      1.000  1.000      0.395    0.419        23.3     0.400
+    5    50     0.435      1.000  1.000      0.407    0.399        23.3     0.400
+    6    50     0.320      1.000  1.000      0.625    0.594        20.6     0.340
+    7     8     0.562      1.000    nan        nan      nan         nan     0.500
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   6 resets: 0.333  (n=42)
+   7 resets: 0.625  (n=8)
+overall: 0.380
+
+outcome breakdown (first reset that went wrong):
+  correct                  19  38%
+  bad_state                20  40%
+  good_state_bad_resume    11  22%
+  other                     0  0%
+speed: 37624 tokens in 62 s = 609 tokens/s (gen_batch=64)
+
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+
+===== mode=learned m=25 N=8 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.973      1.000  1.000      0.890    0.640        22.8       nan
+    1    50     0.850      1.000    nan        nan      nan         nan     0.860
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   1 resets: 0.840  (n=50)
+overall: 0.840
+
+outcome breakdown (first reset that went wrong):
+  correct                  42  84%
+  bad_state                 5  10%
+  good_state_bad_resume     2  4%
+  other                     1  2%
+speed: 8300 tokens in 9 s = 874 tokens/s (gen_batch=64)
+
+===== mode=learned m=25 N=16 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.967      1.000  1.000      0.720    0.635        23.1       nan
+    1    50     0.775      1.000  1.000      0.620    0.586        23.4     0.840
+    2    50     0.604      1.000  1.000      0.620    0.680        22.4     0.640
+    3    25     0.620      1.000    nan        nan      nan         nan     0.640
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   2 resets: 0.520  (n=25)
+   3 resets: 0.600  (n=25)
+overall: 0.560
+
+outcome breakdown (first reset that went wrong):
+  correct                  28  56%
+  bad_state                20  40%
+  good_state_bad_resume     1  2%
+  other                     1  2%
+speed: 17433 tokens in 22 s = 811 tokens/s (gen_batch=64)
+
+===== mode=learned m=25 N=32 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.947      1.000  1.000      0.793    0.651        22.8       nan
+    1    50     0.791      1.000  1.000      0.648    0.614        23.2     0.760
+    2    50     0.562      1.000  1.000      0.583    0.566        23.2     0.520
+    3    50     0.572      1.000  1.000      0.540    0.537        23.2     0.600
+    4    50     0.469      1.000  1.000      0.510    0.474        23.2     0.440
+    5    50     0.470      1.000  1.000      0.480    0.459        23.2     0.460
+    6    50     0.401      1.000  1.000      1.000    1.000        20.0     0.420
+    7     6     1.000      1.000    nan        nan      nan         nan     1.000
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   6 resets: 0.386  (n=44)
+   7 resets: 1.000  (n=6)
+overall: 0.460
+
+outcome breakdown (first reset that went wrong):
+  correct                  23  46%
+  bad_state                17  34%
+  good_state_bad_resume    10  20%
+  other                     0  0%
+speed: 37783 tokens in 56 s = 673 tokens/s (gen_batch=64)
+
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+
+===== mode=learned m=25 N=8 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.947      1.000  1.000      0.680    0.564        23.4       nan
+    1    50     0.690      1.000    nan        nan      nan         nan     0.660
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   1 resets: 0.640  (n=50)
+overall: 0.640
+
+outcome breakdown (first reset that went wrong):
+  correct                  32  64%
+  bad_state                16  32%
+  good_state_bad_resume     1  2%
+  other                     1  2%
+speed: 8307 tokens in 10 s = 826 tokens/s (gen_batch=64)
+
+===== mode=learned m=25 N=16 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.940      1.000  1.000      0.760    0.640        23.1       nan
+    1    50     0.717      1.000  1.000      0.643    0.573        23.4     0.720
+    2    50     0.636      1.000  1.000      0.540    0.618        22.6     0.680
+    3    25     0.480      1.000    nan        nan      nan         nan     0.480
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   2 resets: 0.680  (n=25)
+   3 resets: 0.480  (n=25)
+overall: 0.580
+
+outcome breakdown (first reset that went wrong):
+  correct                  29  58%
+  bad_state                16  32%
+  good_state_bad_resume     5  10%
+  other                     0  0%
+speed: 17136 tokens in 26 s = 671 tokens/s (gen_batch=64)
+
+===== mode=learned m=25 N=32 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.932      1.000  1.000      0.693    0.552        23.4       nan
+    1    50     0.635      1.000  1.000      0.573    0.497        23.7     0.640
+    2    50     0.572      1.000  1.000      0.553    0.441        23.7     0.580
+    3    50     0.399      1.000  1.000      0.480    0.404        23.7     0.320
+    4    50     0.431      1.000  1.000      0.445    0.385        23.7     0.440
+    5    50     0.370      1.000  1.000      0.316    0.357        23.7     0.380
+    6    49     0.333      1.000  1.000      0.875    0.875        20.0     0.306
+    7     4     0.625      1.000    nan        nan      nan         nan     0.750
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   5 resets: 0.000  (n=1)
+   6 resets: 0.356  (n=45)
+   7 resets: 0.500  (n=4)
+overall: 0.360
+
+outcome breakdown (first reset that went wrong):
+  correct                  18  36%
+  bad_state                21  42%
+  good_state_bad_resume    10  20%
+  other                     1  2%
+speed: 39386 tokens in 49 s = 801 tokens/s (gen_batch=64)
+
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+
+===== mode=learned m=25 N=8 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.953      1.000  1.000      0.810    0.611        23.3       nan
+    1    50     0.720      1.000    nan        nan      nan         nan     0.740
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   1 resets: 0.800  (n=50)
+overall: 0.800
+
+outcome breakdown (first reset that went wrong):
+  correct                  40  80%
+  bad_state                 8  16%
+  good_state_bad_resume     2  4%
+  other                     0  0%
+speed: 8290 tokens in 10 s = 868 tokens/s (gen_batch=64)
+
+===== mode=learned m=25 N=16 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.940      1.000  1.000      0.760    0.682        22.2       nan
+    1    50     0.752      1.000  1.000      0.690    0.629        22.7     0.820
+    2    50     0.643      1.000  1.000      0.808    0.803        21.3     0.560
+    3    26     0.808      1.000    nan        nan      nan         nan     0.808
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   2 resets: 0.417  (n=24)
+   3 resets: 0.808  (n=26)
+overall: 0.620
+
+outcome breakdown (first reset that went wrong):
+  correct                  31  62%
+  bad_state                18  36%
+  good_state_bad_resume     1  2%
+  other                     0  0%
+speed: 16835 tokens in 28 s = 610 tokens/s (gen_batch=64)
+
+===== mode=learned m=25 N=32 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0    50     0.927      1.000  1.000      0.787    0.625        23.0       nan
+    1    50     0.737      1.000  1.000      0.653    0.585        23.3     0.740
+    2    50     0.668      1.000  1.000      0.582    0.554        23.3     0.680
+    3    50     0.544      1.000  1.000      0.450    0.494        23.3     0.560
+    4    50     0.483      1.000  1.000      0.397    0.424        23.3     0.480
+    5    50     0.407      1.000  1.000      0.350    0.395        23.3     0.360
+    6    50     0.347      1.000  1.000      0.833    0.708        21.7     0.340
+    7     3     0.667      1.000    nan        nan      nan         nan     0.667
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   6 resets: 0.277  (n=47)
+   7 resets: 0.667  (n=3)
+overall: 0.300
+
+outcome breakdown (first reset that went wrong):
+  correct                  15  30%
+  bad_state                24  48%
+  good_state_bad_resume    11  22%
+  other                     0  0%
+speed: 37513 tokens in 58 s = 651 tokens/s (gen_batch=64)

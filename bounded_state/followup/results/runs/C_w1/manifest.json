@@ -1,0 +1,44 @@
+{
+ "started": "2026-12-16 00:02:46",
+ "args": {
+  "cmd": "rl",
+  "mode": "learned",
+  "m": 25,
+  "adapter": "ckpt/w_mix_1",
+  "out": "runs/C_w1",
+  "seed": 1,
+  "steps": 200,
+  "batch": 8,
+  "n": 50,
+  "lr": 2e-05,
+  "programs": 8,
+  "group": 8,
+  "n_lo": 16,
+  "n_hi": 32,
+  "oracle": false,
+  "transcripts": null,
+  "shape": 0.0,
+  "resume_step": 0,
+  "eval_every": 25,
+  "eval_n": 50,
+  "kl": 0.02,
+  "learn_batch": 8,
+  "mem_frac": 0.2,
+  "no_guard": false,
+  "gen_bf16": false,
+  "gen_batch": 64,
+  "note_mix": "",
+  "oracle_ideal": false,
+  "save_rollouts": true
+ },
+ "python": "3.12.16",
+ "versions": {
+  "torch": "2.14.1",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "code": {
+  "bounded_state_rl.py": "567635a236bec87c",
+  "note_strategies.py": "76e1163625718549"
+ }
+}

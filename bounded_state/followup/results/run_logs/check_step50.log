@@ -1,0 +1,61 @@
+$ python stage1_gates.py runs/C_w0 runs/C_w1 --window 25
+
+===== runs/C_w0: steps 1-61 =====
+
+--- first 25 steps: 1600 attempts, 968 with 8 or 16 registers, 4200 scored resets ---
+  notes listing every register exactly once: 81.6%   resets without a note: 1.0%
+  notes follow:  alpha 28.5%   recent 47.9%   nextuse 0.0%   other 23.6%   ambiguous 0.0%   short 0.0%
+  needed registers ahead of all others: 11.9% of 3152 resets where something was needed
+  needed values that survive the cut: 41.5%   resets with nothing needed: 24.1%
+  lines per chunk: 4.5   scored resets per attempt: 4.3   lines redone after a reset: 0.04
+  sampled accuracy,  4 registers: 96.2%  (n=632)
+  sampled accuracy,  8 registers: 33.9%  (n=440)
+  sampled accuracy, 16 registers: 27.3%  (n=528)
+  groups (8+ registers): 121   different note orders at the first reset, per group: 3.8
+  groups with mixed outcomes: 46.3%
+  in mixed groups, right attempts had the better notes in 94.4% of 54 groups (mean gap +0.56)
+
+--- last 25 steps: 1600 attempts, 1176 with 8 or 16 registers, 4496 scored resets ---
+  notes listing every register exactly once: 88.6%   resets without a note: 1.3%
+  notes follow:  alpha 28.5%   recent 47.1%   nextuse 0.0%   other 24.3%   ambiguous 0.1%   short 0.0%
+  needed registers ahead of all others: 13.6% of 3270 resets where something was needed
+  needed values that survive the cut: 45.7%   resets with nothing needed: 26.2%
+  lines per chunk: 5.1   scored resets per attempt: 3.8   lines redone after a reset: 0.05
+  sampled accuracy,  4 registers: 98.1%  (n=424)
+  sampled accuracy,  8 registers: 29.9%  (n=528)
+  sampled accuracy, 16 registers: 36.9%  (n=648)
+  groups (8+ registers): 147   different note orders at the first reset, per group: 3.9
+  groups with mixed outcomes: 53.1%
+  in mixed groups, right attempts had the better notes in 94.8% of 77 groups (mean gap +0.54)
+
+===== runs/C_w1: steps 1-52 =====
+
+--- first 25 steps: 1600 attempts, 1080 with 8 or 16 registers, 4606 scored resets ---
+  notes listing every register exactly once: 74.3%   resets without a note: 2.5%
+  notes follow:  alpha 44.8%   recent 32.8%   nextuse 0.0%   other 22.0%   ambiguous 0.3%   short 0.1%
+  needed registers ahead of all others: 14.2% of 3328 resets where something was needed
+  needed values that survive the cut: 39.0%   resets with nothing needed: 25.7%
+  lines per chunk: 4.6   scored resets per attempt: 4.3   lines redone after a reset: 0.11
+  sampled accuracy,  4 registers: 88.7%  (n=520)
+  sampled accuracy,  8 registers: 36.1%  (n=568)
+  sampled accuracy, 16 registers: 33.6%  (n=512)
+  groups (8+ registers): 135   different note orders at the first reset, per group: 3.6
+  groups with mixed outcomes: 49.6%
+  in mixed groups, right attempts had the better notes in 100.0% of 64 groups (mean gap +0.59)
+
+--- last 25 steps: 1600 attempts, 1040 with 8 or 16 registers, 3743 scored resets ---
+  notes listing every register exactly once: 71.4%   resets without a note: 4.7%
+  notes follow:  alpha 43.6%   recent 28.3%   nextuse 0.1%   other 27.8%   ambiguous 0.1%   short 0.1%
+  needed registers ahead of all others: 11.6% of 2756 resets where something was needed
+  needed values that survive the cut: 37.5%   resets with nothing needed: 22.3%
+  lines per chunk: 5.3   scored resets per attempt: 3.6   lines redone after a reset: 0.23
+  sampled accuracy,  4 registers: 96.4%  (n=560)
+  sampled accuracy,  8 registers: 29.7%  (n=488)
+  sampled accuracy, 16 registers: 36.2%  (n=552)
+  groups (8+ registers): 130   different note orders at the first reset, per group: 3.7
+  groups with mixed outcomes: 50.8%
+  in mixed groups, right attempts had the better notes in 93.8% of 64 groups (mean gap +0.54)
+
+$ grep eval logs/C_w0.log | tail -2
+{"step": 25, "eval": {"acc_N8": 1.0, "bad_state_N8": 0.0, "good_state_bad_resume_N8": 0.0, "other_N8": 0.0, "carried_tok_N8": 22.8, "empty_carry_N8": 0.0, "note_share_N8": 0.5, "follows_alpha_N8": 0.04, "follows_recent_N8": 0.84, "follows_nextuse_N8": 0.0, "follows_other_N8": 0.1, "needed_first_N8": 0.306, "acc_N16": 0.74, "bad_state_N16": 0.26, "good_state_bad_resume_N16": 0.0, "other_N16": 0.0, "carried_tok_N16": 22.8, "empty_carry_N16": 0.0, "note_share_N16": 0.7311827956989247, "follows_alpha_N16": 0.074, "follows_recent_N16": 0.706, "follows_nextuse_N16": 0.0, "follows_other_N16": 0.184, "needed_first_N16": 0.191, "acc_N32": 0.54, "bad_state_N32": 0.34, "good_state_bad_resume_N32": 0.12, "other_N32": 0.0, "carried_tok_N32": 22.6, "empty_carry_N32": 0.0, "note_share_N32": 0.8567335243553008, "follows_alpha_N32": 0.07, "follows_recent_N32": 0.679, "follows_nextuse_N32": 0.0, "follows_other_N32": 0.204, "needed_first_N32": 0.186}}
+{"step": 50, "eval": {"acc_N8": 1.0, "bad_state_N8": 0.0, "good_state_bad_resume_N8": 0.0, "other_N8": 0.0, "carried_tok_N8": 22.8, "empty_carry_N8": 0.0, "note_share_N8": 0.5, "follows_alpha_N8": 0.04, "follows_recent_N8": 0.9, "follows_nextuse_N8": 0.0, "follows_other_N8": 0.04, "needed_first_N8": 0.333, "acc_N16": 0.82, "bad_state_N16": 0.18, "good_state_bad_resume_N16": 0.0, "other_N16": 0.0, "carried_tok_N16": 22.9, "empty_carry_N16": 0.0, "note_share_N16": 0.6666666666666666, "follows_alpha_N16": 0.1, "follows_recent_N16": 0.68, "follows_nextuse_N16": 0.0, "follows_other_N16": 0.22, "needed_first_N16": 0.162, "acc_N32": 0.5, "bad_state_N32": 0.36, "good_state_bad_resume_N32": 0.14, "other_N32": 0.0, "carried_tok_N32": 22.5, "empty_carry_N32": 0.0, "note_share_N32": 0.8392282958199357, "follows_alpha_N32": 0.069, "follows_recent_N32": 0.69, "follows_nextuse_N32": 0.0, "follows_other_N32": 0.188, "needed_first_N32": 0.214}}

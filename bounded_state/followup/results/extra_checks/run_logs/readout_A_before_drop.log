@@ -1,0 +1,12 @@
+
+--- extra_checks/eval/A_w0_step125_before_drop.jsonl: 600 greedy episodes ---
+   8 steps:  all 81.5% (n=200)   4 reg 100.0% (n=59)   8 reg 77.1% (n=70)   16 reg 70.4% (n=71)   8 or 16 73.8% (n=141)
+  16 steps:  all 70.0% (n=200)   4 reg 98.7% (n=79)   8 reg 48.4% (n=62)   16 reg 54.2% (n=59)   8 or 16 51.2% (n=121)
+  32 steps:  all 50.0% (n=200)   4 reg 100.0% (n=65)   8 reg 30.6% (n=72)   16 reg 20.6% (n=63)   8 or 16 25.9% (n=135)
+  notes follow (8+ registers):  alpha 99.9%   recent 0.0%   nextuse 0.0%   other 0.0%   ambiguous 0.1%   short 0.0%
+
+--- extra_checks/eval/A_w1_step25_before_drop.jsonl: 600 greedy episodes ---
+   8 steps:  all 79.5% (n=200)   4 reg 100.0% (n=59)   8 reg 77.1% (n=70)   16 reg 64.8% (n=71)   8 or 16 70.9% (n=141)
+  16 steps:  all 75.5% (n=200)   4 reg 97.5% (n=79)   8 reg 61.3% (n=62)   16 reg 61.0% (n=59)   8 or 16 61.2% (n=121)
+  32 steps:  all 42.5% (n=200)   4 reg 96.9% (n=65)   8 reg 22.2% (n=72)   16 reg 9.5% (n=63)   8 or 16 16.3% (n=135)
+  notes follow (8+ registers):  alpha 99.9%   recent 0.0%   nextuse 0.0%   other 0.0%   ambiguous 0.1%   short 0.0%
