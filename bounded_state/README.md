@@ -90,7 +90,7 @@ bash status.sh         # RL queue, ETA, latest held-out accuracy, finished evalu
 
 | What | Detail |
 |---|---|
-| RL round 2 (priority order, 2 runs at a time per GPU) | m = 25, programs of 24-32 steps, 100 steps, guardrails on, each without and with the resumption reward (`_shape`, 0.1): learned seed 0, learned seed 1, tail seed 0, then full seed 0. With 2+ GPUs also tail seed 1 and full seed 1. No run is started after `LAST_START` (default Wed 2026-12-16 11:00 New York time). |
+| RL round 2 (priority order, 2 runs at a time per GPU) | m = 25, programs of 24-32 steps, 100 steps, guardrails on, each without and with the resumption reward (`_shape`, 0.1): learned seed 0, tail seed 0, learned seed 1, then full seed 0. With 2+ GPUs also tail seed 1 and full seed 1. No run is started after `LAST_START` (default Wed 2026-12-16 11:00 New York time). |
 | Evals before RL (100 programs per length) | learned-25: own note / correct state cut to 25 tokens / needed registers only / complete state. learned-100: own note / one needed register corrupted / one unneeded register corrupted. State budget: tail and learned at m = 25, 50, 100, tail-200, full. 64-step programs (20 chunks): full, learned-100, learned-25, tail-100. |
 | Evals after RL (as each run finishes) | best and last checkpoint with its own memory; best with a complete correct state |
 | Analysis (redone after every run) | `gpu_results/analysis/`: `table_conditions.csv` (95% bootstrap intervals), `table_by_k.csv`, `table_rl.csv`, figures 1-7 |

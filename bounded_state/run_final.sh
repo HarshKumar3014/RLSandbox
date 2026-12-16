@@ -9,8 +9,8 @@
 #   RL slots (RL_SLOTS per GPU, default 2) take RL runs from this queue, most important first. Round 2: m = 25,
 #   programs of 24-32 steps, 100 steps, guardrails on. "_shape" = with the small resumption reward (0.1).
 #       1-2  learned  seed 0  without / with shaping
-#       3-4  learned  seed 1  without / with shaping        (second seed)
-#       5-6  tail     seed 0  without / with shaping        (tail vs learned after RL)
+#       3-4  tail     seed 0  without / with shaping        (tail vs learned after RL)
+#       5-6  learned  seed 1  without / with shaping        (second seed)
 #       7    full     seed 0                                (budget-matched control on the same programs)
 #       8-10 tail seed 1 x2, full seed 1                    (only with 2+ GPUs)
 #   No RL run is STARTED after LAST_START (default Wed 2026-12-16 11:00 New York time), so everything is finished, evaluated
@@ -52,10 +52,10 @@ to_epoch() { "$PY" -c "import datetime, sys; print(int(datetime.datetime.fromiso
 JOBS=(  # name:mode:seed:shape, in priority order
   rl2_learned_s0:learned:0:0
   rl2_learned_s0_shape:learned:0:0.1
-  rl2_learned_s1:learned:1:0
-  rl2_learned_s1_shape:learned:1:0.1
   rl2_tail_s0:tail:0:0
   rl2_tail_s0_shape:tail:0:0.1
+  rl2_learned_s1:learned:1:0
+  rl2_learned_s1_shape:learned:1:0.1
   rl2_full_s0:full:0:0
 )
 MORE_JOBS=(rl2_tail_s1:tail:1:0 rl2_tail_s1_shape:tail:1:0.1 rl2_full_s1:full:1:0)
