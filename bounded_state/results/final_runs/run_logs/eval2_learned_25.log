@@ -1,0 +1,77 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+
+===== mode=learned m=25 N=8 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0   100     0.997      1.000  1.000      0.890    0.637        23.0       nan
+    1   100     0.850      1.000    nan        nan      nan         nan     0.860
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   1 resets: 0.870  (n=100)
+overall: 0.870
+
+outcome breakdown (first reset that went wrong):
+  correct                  87  87%
+  bad_state                12  12%
+  good_state_bad_resume     1  1%
+  other                     0  0%
+speed: 16482 tokens in 35 s = 471 tokens/s (gen_batch=64)
+
+===== mode=learned m=25 N=16 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0   100     0.997      1.000  1.000      0.760    0.613        23.4       nan
+    1   100     0.788      1.000  0.990      0.627    0.572        23.4     0.810
+    2   100     0.632      0.990  1.000      0.727    0.710        21.8     0.646
+    3    11     0.636      1.000  0.000      1.000    0.000         0.0     0.636
+    4     1     1.000      0.000  1.000      1.000    0.312        25.0       nan
+    5     1     1.000      1.000  0.000      1.000    0.000         0.0     1.000
+    6     1     1.000      0.000  1.000      1.000    0.312        25.0       nan
+    7     1     1.000      1.000  0.000      1.000    0.000         0.0     1.000
+    8     1     1.000      0.000  1.000      1.000    0.312        25.0       nan
+    9     1     1.000      1.000  0.000      1.000    0.000         0.0     1.000
+   10     1     1.000      0.000  1.000      1.000    0.312        25.0       nan
+   11     1     1.000      1.000  0.000      1.000    0.000         0.0     1.000
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   2 resets: 0.562  (n=89)
+   3 resets: 0.700  (n=10)
+  11 resets: 0.000  (n=1)
+overall: 0.570
+
+outcome breakdown (first reset that went wrong):
+  correct                  57  57%
+  bad_state                38  38%
+  good_state_bad_resume     5  5%
+  other                     0  0%
+speed: 35321 tokens in 159 s = 222 tokens/s (gen_batch=64)
+
+===== mode=learned m=25 N=32 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0   100     0.982      1.000  0.990      0.793    0.596        23.0       nan
+    1   100     0.755      0.990  0.990      0.620    0.556        23.3     0.747
+    2   100     0.640      0.990  0.990      0.573    0.514        23.3     0.586
+    3   100     0.545      0.990  0.980      0.511    0.483        23.1     0.545
+    4   100     0.491      0.980  0.980      0.512    0.458        23.1     0.469
+    5   100     0.465      0.980  0.990      0.460    0.424        23.3     0.469
+    6   100     0.422      0.990  0.857      0.571    0.527        19.3     0.414
+    7     7     0.607      0.857  0.333      0.000    0.062         8.3     0.500
+    8     3     0.733      0.333  0.667      0.333    0.167        16.7     1.000
+    9     3     0.533      0.667  0.333      0.333    0.083         8.3     0.500
+   10     3     0.833      0.333  0.667      0.333    0.167        16.7     0.000
+   11     3     0.533      0.667  0.333      0.000    0.083         8.3     0.500
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   6 resets: 0.441  (n=93)
+   7 resets: 0.750  (n=4)
+  11 resets: 0.000  (n=3)
+overall: 0.440
+
+outcome breakdown (first reset that went wrong):
+  correct                  44  44%
+  bad_state                43  43%
+  good_state_bad_resume    13  13%
+  other                     0  0%
+speed: 81660 tokens in 353 s = 232 tokens/s (gen_batch=64)
