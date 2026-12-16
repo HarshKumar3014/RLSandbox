@@ -100,6 +100,38 @@ What happened:
 
 **Conclusion.** Training on long programs with a KL penalty and guardrails stops RL from gaming the wipes. With a 0.5B model and 200 steps it keeps the note-writing skill stable but does not improve it; a larger model or a longer budget would be needed to test whether RL can.
 
+## Final runs (round 2, state-budget sweep, 64-step programs, correct-state and corruption tests)
+
+One command on a GPU box (1x A100 80GB; inside `bounded_state/`, with the shared warm-up in `ckpt/shared`):
+
+```bash
+bash run_final.sh      # ~10 min of checks in the foreground, then everything runs in the background
+bash status.sh         # RL queue, ETA, latest held-out accuracy, finished evaluations
+```
+
+| What | Detail |
+|---|---|
+| RL round 2 (priority order, 2 runs at a time per GPU) | m = 25, programs of 24-32 steps, 100 steps, guardrails on, each without and with the resumption reward (`_shape`, 0.1): learned seed 0, tail seed 0, learned seed 1, then full seed 0. With 2+ GPUs also tail seed 1 and full seed 1. No run is started after `LAST_START` (default Wed 2026-12-16 11:00 New York time). |
+| Evals before RL (100 programs per length) | learned-25: own note / correct state cut to 25 tokens / needed registers only / complete state. learned-100: own note / one needed register corrupted / one unneeded register corrupted. State budget: tail and learned at m = 25, 50, 100, tail-200, full. 64-step programs (20 chunks): full, learned-100, learned-25, tail-100. |
+| Evals after RL (as each run finishes) | best and last checkpoint with its own memory; best with a complete correct state |
+| Analysis (redone after every run) | `gpu_results/analysis/`: `table_conditions.csv` (95% bootstrap intervals), `table_by_k.csv`, `table_rl.csv`, figures 1-7 |
+
+Settings: `STEPS=75`, `RL_SLOTS=1` (if memory is tight), `LAST_START=2026-12-16T09:00-05:00`, `SKIP_SMOKE=1`.
+Restart-safe: running it again continues every RL run from its last 25-step checkpoint and skips finished evaluations.
+
+Oracles: `--oracle full` hands over the complete correct state (not cut to m), so it is the clean "given a correct
+state, can it resume?" test. `--oracle needed` hands over pc and only the registers still needed later, cut to m.
+The old `--oracle` (now `--oracle budget`) cuts the correct state by the same rule and budget as the mode, which at
+m = 25 is not a complete state for k = 8 or 16.
+
+Corruption: `--corrupt needed` changes one still-needed register in the carried note at the first reset, to a value
+that provably changes the answer (a model that uses its note perfectly scores 0%). `--corrupt unneeded` changes a
+register that can no longer affect the answer (accuracy should not drop).
+
+Not run, and why: learned-200 (a complete note is at most ~78 tokens, so it equals learned-100); RL at m = 50/100/200
+(about 6 GPU-hours per run; m = 100 is already at 90-98% before RL); the hidden-state probe (a probe on the final
+answer needs the remaining steps executed, not only the state, so it would not measure what the state keeps).
+
 ## Figures
 
 | File | Shows |

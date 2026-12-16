@@ -7,3 +7,5 @@ logs/
 .DS_Store
 results/grpo/
 results/eval/
+bounded_state/ckpt/
+bounded_state/gpu_results/

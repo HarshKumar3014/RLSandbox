@@ -1,0 +1,64 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+trainable params: 8,798,208 || all params: 502,830,976 || trainable%: 1.7497
+
+===== mode=learned m=25 N=8 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0   100     0.995      1.000  1.000      0.889    0.640        22.9       nan
+    1    99     0.864      1.000    nan        nan      nan         nan     0.889
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   0 resets: 1.000  (n=1)
+   1 resets: 0.879  (n=99)
+overall: 0.880
+
+outcome breakdown (first reset that went wrong):
+  correct                  88  88%
+  bad_state                12  12%
+  good_state_bad_resume     0  0%
+  other                     0  0%
+speed: 16388 tokens in 36 s = 450 tokens/s (gen_batch=64)
+
+===== mode=learned m=25 N=16 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0   100     0.997      1.000  1.000      0.760    0.613        23.4       nan
+    1   100     0.775      1.000    nan        nan      nan         nan     0.810
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+   1 resets: 0.760  (n=100)
+overall: 0.760
+
+outcome breakdown (first reset that went wrong):
+  correct                  76  76%
+  bad_state                23  23%
+  good_state_bad_resume     0  0%
+  other                     1  1%
+speed: 28078 tokens in 60 s = 470 tokens/s (gen_batch=64)
+
+===== mode=learned m=25 N=32 =====
+chunk     n  line_acc progressed  pc_ok fid_needed  fid_all carried_tok resume_ok
+    0   100     1.000      1.000  1.000      0.798    0.609        23.3       nan
+    1   100     0.794      1.000  0.610      0.541    0.453        13.8     0.790
+    2   100     0.818      0.610  0.390      0.285    0.122         9.8     0.742
+    3   100     0.882      0.390  0.610      0.613    0.487        13.5     0.292
+    4   100     0.912      0.610  1.000      0.726    0.575        23.6     0.823
+    5   100     0.700      1.000  0.000      0.100    0.000         0.0     0.740
+    6   100     1.000      0.000  1.000      0.798    0.609        23.3     0.000
+    7   100     0.794      1.000  0.610      0.541    0.453        13.8     0.790
+    8   100     0.818      0.610  0.390      0.285    0.122         9.8     0.742
+    9   100     0.882      0.390  0.610      0.613    0.487        13.5     0.292
+   10   100     0.912      0.610  1.000      0.726    0.575        23.6     0.823
+   11   100     0.700      1.000  0.000      0.100    0.000         0.0     0.740
+  (carried-state columns describe the reset AFTER the chunk; resume_ok describes the reset BEFORE it)
+
+final-answer accuracy by number of resets survived:
+  11 resets: 0.000  (n=100)
+overall: 0.000
+
+outcome breakdown (first reset that went wrong):
+  correct                   0  0%
+  bad_state                89  89%
+  good_state_bad_resume    11  11%
+  other                     0  0%
+speed: 195570 tokens in 473 s = 414 tokens/s (gen_batch=64)

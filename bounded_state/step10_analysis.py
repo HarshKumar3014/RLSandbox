@@ -15,6 +15,9 @@ What it writes:
   fig3_rl_training_reward.png reward during RL training
   fig4_rl_heldout.png         held-out accuracy during RL, per program length
   fig5_outcomes_rl.png        outcome breakdown before and after RL
+  table_by_k.csv              accuracy (95% CI) per stage, program length and k
+  fig6_oracle_corruption.png  correct-state oracles at m=25 and the corruption test at m=100
+  fig7_state_budget.png       accuracy vs state budget m (25/50/100/200), before RL
 Figures 3-5 are skipped until step 9 logs exist.
 """
 import csv
@@ -74,22 +77,136 @@ def end_labels(ax, items, x, dx=6):
 # ----------------------------------------------------------------------------------------------------------
 # Part A: before RL. Every evaluated episode, grouped by (stage, mode, m, oracle, N).
 # ----------------------------------------------------------------------------------------------------------
-cells = defaultdict(list)
+import random
+
+
+def ci95(xs, n_boot=1000, seed=0):
+    """95% percentile bootstrap interval of the mean (example-level uncertainty, not across training seeds)."""
+    if not xs:
+        return float("nan"), float("nan")
+    rng = random.Random(seed)
+    ms = sorted(sum(rng.choices(xs, k=len(xs))) / len(xs) for _ in range(n_boot))
+    return ms[int(0.025 * n_boot)], ms[int(0.975 * n_boot) - 1]
+
+
+def oracle_label(r):
+    o = r.get("oracle")
+    return "budget" if o is True else (o or "no")       # older transcripts store True for the budget oracle
+
+
+def k_of(r):
+    return r.get("k") or len(r["program"].split("\n")[0].split()) - 1   # "init: a=.. b=.." -> k
+
+
+cells, by_k = defaultdict(list), defaultdict(list)
 for path in sorted(glob.glob(os.path.join(LOGS, "transcripts_*.jsonl"))):
     stage = os.path.basename(path)[len("transcripts_"):-len(".jsonl")]
     for line in open(path, encoding="utf-8"):
         r = json.loads(line)
-        cells[(stage, r["mode"], r["m"] if r["mode"] != "full" else "-", bool(r["oracle"]), r["N"])].append(r)
+        key = (stage, r["mode"], r["m"] if r["mode"] != "full" else "-", oracle_label(r), r.get("corrupt") or "-")
+        cells[key + (r["N"],)].append(r)
+        by_k[key + (r["N"], k_of(r))].append(r)
+        by_k[key + ("all", k_of(r))].append(r)
 
 rows = []
-for (stage, mode, m, oracle, N), eps in sorted(cells.items(), key=lambda kv: tuple(map(str, kv[0][:4])) + (kv[0][4],)):
+for (stage, mode, m, oracle, corrupt, N), eps in sorted(cells.items(), key=lambda kv: tuple(map(str, kv[0][:5])) + (kv[0][5],)):
     share = {k: sum(e["failure"] == k for e in eps) / len(eps) for k in KINDS}
-    rows.append([stage, mode, m, "yes" if oracle else "no", N, len(eps), f"{mean([e['reward'] for e in eps]):.3f}"]
-                + [f"{share[k]:.3f}" for k in KINDS[1:]])
-write_csv("table_conditions.csv", ["stage", "mode", "carried_tokens", "correct_state_given", "program_length", "episodes",
-                                   "accuracy", "state_lost", "state_fine_resumed_wrong", "other"], rows)
+    acc = [e["reward"] for e in eps]
+    lo, hi = ci95(acc)
+    hit = [e["reward"] for e in eps if e.get("corrupted")]
+    rows.append([stage, mode, m, oracle, corrupt, N, len(eps), f"{mean(acc):.3f}", f"{lo:.3f}", f"{hi:.3f}"]
+                + [f"{share[k]:.3f}" for k in KINDS[1:]]
+                + ([f"{len(hit) / len(eps):.3f}", f"{mean(hit):.3f}"] if corrupt != "-" else ["", ""]))
+write_csv("table_conditions.csv", ["stage", "mode", "carried_tokens", "correct_state_given", "corruption", "program_length",
+                                   "episodes", "accuracy", "ci95_low", "ci95_high", "state_lost", "state_fine_resumed_wrong",
+                                   "other", "share_corrupted", "accuracy_on_corrupted"], rows)
 
-shared = {k: v for k, v in cells.items() if k[0].startswith("eval_") and not k[3]}     # shared warm-up, model's own memory
+rows = []
+for (stage, mode, m, oracle, corrupt, N, k), eps in sorted(by_k.items(), key=lambda kv: tuple(map(str, kv[0]))):
+    acc = [e["reward"] for e in eps]
+    lo, hi = ci95(acc)
+    rows.append([stage, mode, m, oracle, corrupt, N, k, len(eps), f"{mean(acc):.3f}", f"{lo:.3f}", f"{hi:.3f}",
+                 f"{sum(e['failure'] == 'bad_state' for e in eps) / len(eps):.3f}"])
+write_csv("table_by_k.csv", ["stage", "mode", "carried_tokens", "correct_state_given", "corruption", "program_length", "k",
+                             "episodes", "accuracy", "ci95_low", "ci95_high", "state_lost"], rows)
+
+# fig 6: what a correct state is worth, and whether the model uses its state (shared warm-up, before RL).
+# Left: learned-25 with its own note vs correct states (budget-cut / needed registers only / complete).
+# Right: learned-100 own note vs one register corrupted at the first reset (accuracy on the corrupted episodes).
+def acc_ci(stage, N, corrupted_only=False):
+    eps = [e for key, v in cells.items() if key[0] == stage and key[5] == N for e in v]
+    if corrupted_only:
+        eps = [e for e in eps if e.get("corrupted")]
+    xs = [e["reward"] for e in eps]
+    return (mean(xs), *ci95(xs)) if xs else None
+
+panels = [("learned note, 25 tokens: own note vs correct states",
+           [("own\nnote", "eval2_learned_25", False), ("correct state,\ncut to 25 tokens", "eval2_learned_25_oracle_budget", False),
+            ("needed registers\nonly", "eval2_learned_25_oracle_needed", False), ("complete\nstate", "eval2_learned_25_oracle_full", False)]),
+          ("learned note, 100 tokens: does the model use its note?",
+           [("own\nnote", "eval2_learned_100", False), ("unneeded register\ncorrupted", "eval2_learned_100_corrupt_unneeded", True),
+            ("needed register\ncorrupted", "eval2_learned_100_corrupt_needed", True)])]
+if any(acc_ci(st, N) for _, bars in panels for _, st, _ in bars for N in (16, 32)):
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4), sharey=True, gridspec_kw={"width_ratios": [4, 3]})
+    shades = ["#bcd4f6", "#257de0"]
+    for ax, (title, bars) in zip(axes, panels):
+        for i, (label, st, only) in enumerate(bars):
+            for j, N in enumerate((16, 32)):
+                v = acc_ci(st, N, only)
+                if v:
+                    x = i + (j - 0.5) * 0.38
+                    ax.bar(x, v[0], width=0.36, color=shades[j], label=f"{N}-step programs" if i == 0 else None)
+                    ax.errorbar(x, v[0], yerr=[[v[0] - v[1]], [v[2] - v[0]]], color=INK2, capsize=2, lw=1)
+                    ax.text(x, v[2] + 0.02, f"{v[0]:.0%}", ha="center", fontsize=8)
+        ax.set_xticks(range(len(bars)), [b[0] for b in bars], fontsize=8)
+        ax.set_ylim(0, 1.12)
+        ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0%}")
+        ax.set_title(title, loc="left", fontsize=10)
+        ax.grid(axis="x", visible=False)
+    axes[0].set_ylabel("final-answer accuracy")
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="upper right", ncol=2, fontsize=9)
+    fig.suptitle("Before RL (shared warm-up): correct states and corrupted states\n"
+                 "corrupted: accuracy on the episodes where a register could be corrupted; error bars: 95% bootstrap intervals",
+                 x=0.06, ha="left", fontsize=10)
+    fig.subplots_adjust(wspace=0.1, top=0.78)
+    save(fig, "fig6_oracle_corruption.png")
+
+own = [(k, v) for k, v in cells.items() if k[3] == "no" and k[4] == "-" and k[5] != 64]  # own memory, no corruption
+prefix = "eval_" if any(k[0].startswith("eval_") for k, _ in own) else "eval2_"
+shared = {(k[0], k[1], k[2], k[3], k[5]): v for k, v in own if k[0].startswith(prefix)}  # shared warm-up, before RL
+
+# fig 7: accuracy vs the state budget m (shared warm-up, before RL, own memory). Full context as a reference line.
+# learned at m = 200 equals m = 100 (a complete note is at most ~78 tokens), so it is not evaluated separately.
+sweep = defaultdict(dict)
+for (stage, md, mm, orc, cor, N), eps in cells.items():
+    if stage.startswith("eval2_") and "N64" not in stage and orc == "no" and cor == "-":
+        sweep[(md, N)][mm] = eps
+if len({mm for (md, _), d in sweep.items() if md != "full" for mm in d}) >= 3:
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
+    for ax, N in zip(axes, (16, 32)):
+        for md in ("tail", "learned"):
+            pts = sorted((mm, [e["reward"] for e in eps]) for mm, eps in sweep.get((md, N), {}).items())
+            if pts:
+                xs = [p[0] for p in pts]
+                ys = [mean(p[1]) for p in pts]
+                cis = [ci95(p[1]) for p in pts]
+                ax.errorbar(xs, ys, yerr=[[y - c[0] for y, c in zip(ys, cis)], [c[1] - y for y, c in zip(ys, cis)]],
+                            color=COND[md], lw=2, marker="o", ms=5, capsize=2, label=COND_NAME[md])
+        full = sweep.get(("full", N), {}).get("-")
+        if full:
+            ax.axhline(mean([e["reward"] for e in full]), color=COND["full"], lw=1.5, ls="--", label="full context")
+        ax.set_xscale("log", base=2)
+        ax.set_xticks([25, 50, 100, 200], ["25", "50", "100", "200"])
+        ax.set_ylim(0, 1.05)
+        ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0%}")
+        ax.set_xlabel("tokens carried across a reset (m)")
+        ax.set_title(f"{N}-step programs", loc="left", fontsize=10)
+    axes[0].set_ylabel("final-answer accuracy")
+    axes[0].legend(loc="lower right", fontsize=8)
+    fig.suptitle("Before RL (shared warm-up): accuracy vs state budget. Minimal state: 20 / 40 / 72 tokens for "
+                 "k = 4 / 8 / 16", x=0.06, ha="left", fontsize=10)
+    fig.subplots_adjust(top=0.82)
+    save(fig, "fig7_state_budget.png")
 if shared:
     # fig 1: accuracy vs program length. Full context has no token limit, so it appears in both panels as the reference.
     fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.6), sharey=True)

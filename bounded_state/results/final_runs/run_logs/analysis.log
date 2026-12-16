@@ -1,0 +1,16 @@
+wrote gpu_results/analysis/table_conditions.csv
+wrote gpu_results/analysis/table_by_k.csv
+wrote gpu_results/analysis/fig6_oracle_corruption.png
+wrote gpu_results/analysis/fig7_state_budget.png
+wrote gpu_results/analysis/fig1_conditions.png
+wrote gpu_results/analysis/fig2_outcomes_before_rl.png
+wrote gpu_results/analysis/table_rl.csv
+wrote gpu_results/analysis/fig3_rl_training_reward.png
+wrote gpu_results/analysis/fig4_rl_heldout.png
+wrote gpu_results/analysis/fig5_outcomes_rl.png
+wrote gpu_results/analysis/fig3_rl_training_reward_rl2.png
+wrote gpu_results/analysis/fig4_rl_heldout_rl2.png
+wrote gpu_results/analysis/fig5_outcomes_rl_rl2.png
+wrote gpu_results/analysis/fig3_rl_training_reward_rl2_shaped.png
+wrote gpu_results/analysis/fig4_rl_heldout_rl2_shaped.png
+wrote gpu_results/analysis/fig5_outcomes_rl_rl2_shaped.png

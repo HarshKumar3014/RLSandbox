@@ -1,6 +1,6 @@
 """bounded_state_rl.py - single-file teaching reference for the bounded-state RL project.
 
-Every piece of the pipeline in ~400 lines, in the order you should build it:
+Every piece of the pipeline in one file, in the order you should build it:
   1 task  2 memory rules  3 per-reset metrics  4 chunked rollout
   5 frozen base + LoRA  6 supervised fine-tuning  7 evaluation  8 RL loop with weight-update measurements
 
@@ -15,12 +15,16 @@ Matched comparison (one warm-up checkpoint and one chunk-ending rule for all thr
     python bounded_state_rl.py eval --mode tail --m 100 --adapter ckpt/full --oracle    # resume from CORRECT states
     python bounded_state_rl.py rl   --mode learned --m 25 --adapter ckpt/shared --shape 0.1   # small resumption reward
 
-Speed (step 8): episodes are generated in batches (--gen_batch, default 32; 1 = one at a time).
+Correct-state and corruption tests (eval):
+    --oracle budget|full|needed    carry a correct state instead of the model's own (see oracle_carry)
+    --corrupt needed|unneeded      change one register in the carried note at the first reset (see corrupt_carry)
+
+Speed (step 8): episodes are generated in batches (--gen_batch, default 64; 1 = one at a time).
     python bounded_state_rl.py bench --mode learned --m 25 --adapter ckpt/shared      # tokens/s, batched vs not
 
 It is written for reading: Hugging Face generate instead of vLLM, the gradient step one chunk at a time.
-`selftest` passes. Real runs so far (2026-12-14, one seed): both warm-ups, all evaluations, and a 10-step RL
-smoke test. No full RL run has been done with this file yet.
+`selftest` passes. Real runs (2026-12-14): both warm-ups, all evaluations, and six 200-step RL runs (round 1).
+Round 2 and the oracle/corruption evaluations: `bash run_final.sh` (see README).
 """
 from __future__ import annotations
 
@@ -72,23 +76,40 @@ def sample_program(rng, N, k):
     return Program(init, ops, rng.choice(late))
 
 
+def apply_op(i, op, s):
+    """Step i of a program applied to registers s (not modified). Returns (result, trace line)."""
+    dst, a, sym, b = op
+    if sym is None:
+        res = s[a]
+        return res, f"{i}: {dst}={a}={res:02d}."
+    vb = s[b] if isinstance(b, str) else b
+    res = {"+": s[a] + vb, "-": s[a] - vb, "*": s[a] * vb}[sym] % 100
+    vb_txt = f"{vb:02d}" if isinstance(b, str) else str(vb)
+    return res, f"{i}: {dst}={a}{sym}{b}={s[a]:02d}{sym}{vb_txt}={res:02d}."
+
+
 def execute(p):
     """Ground truth. states[t] = registers after t steps (states[0] = init); lines[t-1] = trace line t."""
     s = dict(p.init)
     states, lines = [dict(s)], []
-    for i, (dst, a, sym, b) in enumerate(p.ops, 1):
-        if sym is None:
-            res = s[a]
-            line = f"{i}: {dst}={a}={res:02d}."
-        else:
-            vb = s[b] if isinstance(b, str) else b
-            res = {"+": s[a] + vb, "-": s[a] - vb, "*": s[a] * vb}[sym] % 100
-            vb_txt = f"{vb:02d}" if isinstance(b, str) else str(vb)
-            line = f"{i}: {dst}={a}{sym}{b}={s[a]:02d}{sym}{vb_txt}={res:02d}."
-        s[dst] = res
+    for i, op in enumerate(p.ops, 1):
+        res, line = apply_op(i, op, s)
+        s[op[0]] = res
         states.append(dict(s))
         lines.append(line)
     return states, lines
+
+
+def live_after(p, t):
+    """Registers whose value after step t can still affect the answer (backward liveness from the query)."""
+    live = {p.query}
+    for dst, a, sym, b in reversed(p.ops[t:]):
+        if dst in live:
+            live.discard(dst)
+            live.add(a)
+            if isinstance(b, str):
+                live.add(b)
+    return live
 
 
 def needed_after(p, t):
@@ -98,15 +119,8 @@ def needed_after(p, t):
       AND that were modified at some step <= t (unmodified ones can be re-read from the program text).
     This is the real minimal state. "All k registers" is only an upper bound on it.
     """
-    live = {p.query}
-    for dst, a, sym, b in reversed(p.ops[t:]):
-        if dst in live:
-            live.discard(dst)
-            live.add(a)
-            if isinstance(b, str):
-                live.add(b)
     dirty = {op[0] for op in p.ops[:t]}
-    return live & dirty
+    return live_after(p, t) & dirty
 
 
 def dump(state, pc):
@@ -139,15 +153,67 @@ def carry(mode, tok, gen_ids, m):
     raise ValueError(mode)
 
 
-def oracle_carry(mode, tok, states, gold, t, m, with_note):
+ORACLES = ("budget", "full", "needed")
+
+
+def oracle_carry(mode, tok, states, gold, t, m, with_note, kind="budget", p=None):
     """The carried text a PERFECT memory would produce after step t. Used by `eval --oracle` to ask:
-    given a correct state, can the model pick up where it left off? (No memory mechanism is tested.)"""
+    given a correct state, can the model pick up where it left off? (No memory mechanism is tested.)
+
+      budget - the correct state cut by the SAME rule and budget m as the mode (learned: first m tokens of the full
+               dump; tail: last m tokens of the gold trace + dump). At m=25 this is NOT a complete state for k=8/16.
+      full   - the complete correct state, never truncated (ignores m). The clean "correct state, can it resume?" test.
+      needed - pc plus only the registers still needed later (`needed_after`), cut to the first m tokens.
+               Tests whether the MINIMAL state fits in m tokens and is enough to finish.
+    """
     enc = lambda s: tok.encode(s, add_special_tokens=False)
-    note = dump(states[t], t + 1)
+    if kind == "needed":
+        need = needed_after(p, t)
+        note = f"pc={t + 1};" + ";".join(f"{r}={states[t][r]:02d}" for r in sorted(need))
+        note = note.rstrip(";")
+    else:
+        note = dump(states[t], t + 1)
+    if kind == "full":
+        return note if mode == "learned" else f"<mem>{note}</mem>"
     if mode == "learned":
         return tok.decode(enc(note)[:m])
+    if kind == "needed":
+        return tok.decode(enc(f"<mem>{note}</mem>")[-m:]) if m > 0 else ""
     text = "".join(line + "\n" for line in gold[:t]) + (f"<mem>{note}</mem>" if with_note else "")
     return tok.decode(enc(text)[-m:]) if m > 0 else ""
+
+
+CORRUPTIONS = ("needed", "unneeded")
+
+
+def corrupt_carry(carried, p, states, t, kind):
+    """State-corruption test: change the value of ONE register in the carried note `x=NN` pairs.
+      needed   - a register that is still needed later (live and modified): if the model really uses its state,
+                 the answer should now usually be wrong.
+      unneeded - a register whose value can no longer affect the answer (dead): accuracy should NOT drop.
+    Only registers that the carried text states with their CORRECT value are candidates, so the corruption is the
+    only error introduced. For `needed` the new value is chosen so that the true answer, computed from the corrupted
+    state, really changes (mod-100 arithmetic can absorb a change, e.g. x*2 maps v and v+50 to the same value): a model
+    that uses its state perfectly then scores 0%. Deterministic per (program, step). Returns (new text, register or None)."""
+    pairs = {mt.group(1): mt for mt in re.finditer(r"(?:^|;)([a-p])=(\d\d)(?=;|$)", carried)}
+    live = live_after(p, t)
+    pool = needed_after(p, t) if kind == "needed" else set(p.init) - live
+    cands = sorted(r for r in pool if r in pairs and int(pairs[r].group(2)) == states[t][r])
+    rng = random.Random(f"{render_program(p)}|{t}|{kind}")
+    rng.shuffle(cands)
+    truth = states[-1][p.query]
+    for reg in cands:
+        for d in rng.sample(range(1, 100), 99):
+            new = (states[t][reg] + d) % 100
+            if kind == "needed":                                   # keep only a value that changes the answer
+                s = dict(states[t], **{reg: new})
+                for i, op in enumerate(p.ops[t:], t + 1):
+                    s[op[0]] = apply_op(i, op, s)[0]
+                if s[p.query] == truth:
+                    continue
+            mt = pairs[reg]
+            return carried[:mt.start(2)] + f"{new:02d}" + carried[mt.end(2):], reg
+    return carried, None
 
 
 # =============================================================================
@@ -186,18 +252,25 @@ def boundary_metrics(p, states, carried, t):
 #    (one list per prompt, EOS included if emitted)
 # =============================================================================
 
-def episode(tok, p, mode, m=100, C=192, max_chunks=12, oracle=False):
+def episode(tok, p, mode, m=100, C=192, max_chunks=12, oracle=False, corrupt=None):
     """One episode. A chunk ends the same way in every mode: at `</mem>`, at end-of-text, or after C tokens.
     The modes differ ONLY in what is carried into the next chunk (see `carry`).
+    oracle: False, or one of ORACLES (True = "budget"): replace the carried text with a correct state.
+    corrupt: None, or one of CORRUPTIONS: at the FIRST reset where it is possible, change one register in the carried
+    text (see `corrupt_carry`). Later resets are left alone, so the error has to travel through the model's own notes.
 
     This is a GENERATOR: at `yield` it hands out the next prompt and pauses until somebody sends back the
     tokens the model generated for it. That lets `rollouts` below pause many episodes at the same point and
     ask the model for all their next chunks in ONE batched call (step 8: this is where the speed comes from)."""
+    if oracle is True:
+        oracle = "budget"
+    assert oracle in (False, None) + ORACLES and corrupt in (None,) + CORRUPTIONS, (oracle, corrupt)
     states, gold = execute(p)
     special = set(tok.all_special_ids)
     base = tok.encode(render_prompt(p), add_special_tokens=False)
     chunks, texts, log = [], [], []
     carried, pred, t, expect, cut_in_line = "", None, 0, None, False
+    corrupted = None                                # (reset index, register) once a corruption has been applied
     for j in range(max_chunks):
         if mode == "full":   # no reset: everything written so far stays in context
             prompt_ids = base + [x for _, g in chunks for x in g if x not in special]
@@ -235,12 +308,17 @@ def episode(tok, p, mode, m=100, C=192, max_chunks=12, oracle=False):
         cut_in_line = bool(re.sub(r"<mem>.*?</mem>", "", rest, flags=re.S).strip())
         if mode != "full" and not finished:
             if oracle:
-                carried = oracle_carry(mode, tok, states, gold, t, m, "<mem>" in text)
+                carried = oracle_carry(mode, tok, states, gold, t, m, "<mem>" in text, oracle, p)
                 expect, cut_in_line = t + 1, False                          # the oracle state ends on a line boundary
             else:
                 carried = carry(mode, tok, gen, m)
                 # a chunk cut in the middle of line t+1 is finished by the next chunk, whose first COMPLETE line is t+2
                 expect = None if cut_in_note else t + (2 if cut_in_line else 1)
+            if corrupt and corrupted is None and t < len(gold):
+                carried, reg = corrupt_carry(carried, p, states, t, corrupt)
+                if reg is not None:
+                    corrupted = (j, reg)
+                    rec["corrupted"] = reg
             rec.update(boundary_metrics(p, states, carried, t))
             rec["carried_tokens"] = len(tok.encode(carried, add_special_tokens=False))
         log.append(rec)
@@ -250,15 +328,16 @@ def episode(tok, p, mode, m=100, C=192, max_chunks=12, oracle=False):
     resumes = [x["resume_ok"] for x in log if "resume_ok" in x]
     out = {"chunks": chunks, "texts": texts, "log": log, "pred": pred, "reward": reward,
            "resume_score": sum(resumes) / len(resumes) if resumes else 0.0,
-           "resets": len(chunks) - 1, "N": len(gold), "k": len(p.init)}
+           "resets": len(chunks) - 1, "N": len(gold), "k": len(p.init), "corrupted": corrupted}
     out["failure"] = classify_failure(out)
     return out
 
 
-def rollouts(gen_batch, tok, programs, mode, m=100, C=192, max_chunks=12, sample=False, oracle=False, batch=32):
+def rollouts(gen_batch, tok, programs, mode, m=100, C=192, max_chunks=12, sample=False, oracle=False, batch=32,
+             corrupt=None):
     """Run one episode per program, generating the next chunk of up to `batch` episodes per model call.
     Returns the results in the same order as `programs`. Episodes that finish drop out of later rounds."""
-    eps = [episode(tok, p, mode, m, C, max_chunks, oracle) for p in programs]
+    eps = [episode(tok, p, mode, m, C, max_chunks, oracle, corrupt) for p in programs]
     prompts = [next(e) for e in eps]                      # each episode's first prompt
     results = [None] * len(eps)
     live = list(range(len(eps)))
@@ -276,10 +355,10 @@ def rollouts(gen_batch, tok, programs, mode, m=100, C=192, max_chunks=12, sample
     return results
 
 
-def rollout(gen_fn, tok, p, mode, m=100, C=192, max_chunks=12, sample=False, oracle=False):
+def rollout(gen_fn, tok, p, mode, m=100, C=192, max_chunks=12, sample=False, oracle=False, corrupt=None):
     """A single episode with a one-prompt-at-a-time gen_fn (used by selftest)."""
     one = lambda prompts, C_, s, stop: [gen_fn(q, C_, s, stop) for q in prompts]
-    return rollouts(one, tok, [p], mode, m, C, max_chunks, sample, oracle)[0]
+    return rollouts(one, tok, [p], mode, m, C, max_chunks, sample, oracle, corrupt=corrupt)[0]
 
 
 def trim_generation(tok, row, stop, eos_ids):
@@ -524,18 +603,26 @@ def run_eval(args):
     model.eval()
     gen_batch = lambda prompts, C, s, stop: hf_generate(model, tok, prompts, C, s, stop)
     rng = random.Random(10_000 + args.seed)                           # different seed from training = held-out
-    for N in (8, 16, 32):
+    for N in [int(x) for x in args.Ns.split(",")]:
         progs = [sample_program(rng, N, rng.choice([4, 8, 16])) for _ in range(args.n)]
-        print(f"\n===== mode={args.mode} m={args.m} N={N}{' ORACLE STATE' if args.oracle else ''} =====", flush=True)
+        tags = (f" ORACLE STATE ({args.oracle})" if args.oracle else "") + (f" CORRUPT {args.corrupt}" if args.corrupt else "")
+        print(f"\n===== mode={args.mode} m={args.m} N={N}{tags} =====", flush=True)
         t0 = time.perf_counter()
-        ros = rollouts(gen_batch, tok, progs, args.mode, args.m, oracle=args.oracle, batch=args.gen_batch)
+        ros = rollouts(gen_batch, tok, progs, args.mode, args.m, oracle=args.oracle, batch=args.gen_batch,
+                       corrupt=args.corrupt, max_chunks=args.max_chunks)
         n_tok, dt = sum(len(g) for r in ros for _, g in r["chunks"]), time.perf_counter() - t0
         reset_report(ros)
+        if args.corrupt:
+            hit = [r for r in ros if r["corrupted"]]
+            print(f"corrupted episodes: {len(hit)}/{len(ros)}; accuracy on them: "
+                  f"{sum(r['reward'] for r in hit) / len(hit) if hit else float('nan'):.3f}", flush=True)
         print(f"speed: {n_tok} tokens in {dt:.0f} s = {n_tok / dt:.0f} tokens/s (gen_batch={args.gen_batch})", flush=True)
         if args.transcripts:                                          # read these: numbers alone hide the cause
             with open(args.transcripts, "a", encoding="utf-8") as f:
                 for p, r in zip(progs, ros):
-                    f.write(json.dumps({"mode": args.mode, "m": args.m, "N": N, "oracle": args.oracle,
+                    f.write(json.dumps({"mode": args.mode, "m": args.m, "N": N, "k": len(p.init),
+                                        "oracle": args.oracle or False, "corrupt": args.corrupt,
+                                        "corrupted": r["corrupted"], "adapter": args.adapter,
                                         "program": render_program(p), "gold_answer": execute(p)[0][-1][p.query],
                                         "texts": r["texts"], "pred": r["pred"], "reward": r["reward"],
                                         "failure": r["failure"], "log": r["log"]}) + "\n")
@@ -853,6 +940,51 @@ def selftest():
         for t in range(len(gold) + 1):                         # needed set is a subset of all registers; empty at the end unless query is dirty
             assert needed_after(p, t) <= set(p.init)
         assert needed_after(p, len(gold)) == {p.query}
+    # Oracle kinds and the corruption test, with a policy that really COMPUTES from the registers in State (so a
+    # corrupted register changes its answer). Registers missing from State are read from the program's init line.
+    def state_policy_for(p):
+        states, gold = execute(p)
+
+        def policy(prompt_ids, C, sample, stop):
+            prompt = tok.decode(prompt_ids)
+            mt = re.search(r"\nState: (pc=[^\n]*)\nTrace:\n$", prompt)
+            s, pc = dict(p.init), 1
+            if mt:
+                pc = int(re.match(r"pc=(\d+)", mt.group(1)).group(1))
+                s.update({r: int(v) for r, v in re.findall(r"(?:^|;)([a-p])=(\d\d)(?=;|$)", mt.group(1))})
+            j = min(len(gold), pc - 1 + 4)
+            lines = []
+            for i in range(pc, j + 1):
+                res, line = apply_op(i, p.ops[i - 1], s)
+                s[p.ops[i - 1][0]] = res
+                lines.append(line)
+            body = "".join(ln + "\n" for ln in lines)
+            if j == len(gold):
+                return tok.encode(body + f"Answer: {s[p.query]:02d}") + [0]
+            return tok.encode(body + f"<mem>{dump(s, j + 1)}</mem>")
+        return policy
+
+    n_corr = {"needed": [0, 0], "unneeded": [0, 0]}                # [corrupted episodes, of which still correct]
+    for _ in range(300):
+        p = sample_program(rng, rng.randint(12, 32), rng.choice([4, 8, 16]))
+        states, gold = execute(p)
+        pol = state_policy_for(p)
+        assert rollout(pol, tok, p, "learned", m=400)["reward"] == 1.0                     # the policy itself is right
+        r = rollout(pol, tok, p, "learned", m=12, oracle="full")    # full oracle ignores the budget m
+        assert r["reward"] == 1.0 and all(x.get("fid_all", 1.0) == 1.0 for x in r["log"]), r["log"]
+        r = rollout(pol, tok, p, "learned", m=400, oracle="needed")  # pc + needed registers only is enough
+        assert r["reward"] == 1.0 and all(x.get("fid_needed", 1.0) == 1.0 for x in r["log"]), r["log"]
+        for kind in CORRUPTIONS:
+            r = rollout(pol, tok, p, "learned", m=400, corrupt=kind)
+            if r["corrupted"]:
+                n_corr[kind][0] += 1
+                n_corr[kind][1] += r["reward"]
+                if kind == "unneeded":                                # a dead register cannot change the answer
+                    assert r["reward"] == 1.0 and r["failure"] == "correct", r["log"]
+                else:
+                    assert r["failure"] in ("correct", "bad_state"), r["failure"]
+    assert all(n > 50 for n, _ in n_corr.values()), n_corr
+    assert n_corr["needed"][1] == 0, n_corr                      # the corrupted value always changes the answer
     e = tok.encode                                             # batched rows are cut back to where they really ended
     assert trim_generation(tok, e("1: a.\n<mem>pc=2</mem>") + [0, 0, 0], ["</mem>"], {0}) == e("1: a.\n<mem>pc=2</mem>")
     assert trim_generation(tok, e("Answer: 05") + [0, 0, 0], ["</mem>"], {0}) == e("Answer: 05") + [0]
@@ -879,7 +1011,11 @@ def main():
     ap.add_argument("--group", type=int, default=8)        # rl: rollouts per program
     ap.add_argument("--n_lo", type=int, default=8)
     ap.add_argument("--n_hi", type=int, default=16)
-    ap.add_argument("--oracle", action="store_true")       # eval: replace the carried text with the correct state
+    # eval: replace the carried text with a correct state. Bare --oracle = "budget" (as before); see oracle_carry
+    ap.add_argument("--oracle", nargs="?", const="budget", default=False, choices=ORACLES)
+    ap.add_argument("--corrupt", default=None, choices=CORRUPTIONS)  # eval: state-corruption test (see corrupt_carry)
+    ap.add_argument("--Ns", default="8,16,32")             # eval: program lengths
+    ap.add_argument("--max_chunks", type=int, default=12)  # eval: chunk budget per episode
     ap.add_argument("--transcripts")                       # eval: append every episode to this .jsonl file
     ap.add_argument("--shape", type=float, default=0.0)    # rl: weight of the small resumption reward (0 = off)
     ap.add_argument("--resume_step", type=int, default=0)  # rl: continue from OUT/step<K> (a multiple of 25)
