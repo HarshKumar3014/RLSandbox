@@ -1,0 +1,24 @@
+
+--- eval/w_alpha_0_m100.jsonl: 150 greedy episodes ---
+   8 steps:  all 94.0% (n=50)   4 reg 100.0% (n=14)   8 reg 82.4% (n=17)   16 reg 100.0% (n=19)   8 or 16 91.7% (n=36)
+  16 steps:  all 92.0% (n=50)   4 reg 87.5% (n=24)   8 reg 90.0% (n=10)   16 reg 100.0% (n=16)   8 or 16 96.2% (n=26)
+  32 steps:  all 76.0% (n=50)   4 reg 76.5% (n=17)   8 reg 75.0% (n=20)   16 reg 76.9% (n=13)   8 or 16 75.8% (n=33)
+  notes follow (8+ registers):  alpha 99.7%   recent 0.0%   nextuse 0.0%   other 0.0%   ambiguous 0.3%   short 0.0%
+
+--- eval/w_mix_0_m100.jsonl: 150 greedy episodes ---
+   8 steps:  all 98.0% (n=50)   4 reg 100.0% (n=14)   8 reg 94.1% (n=17)   16 reg 100.0% (n=19)   8 or 16 97.2% (n=36)
+  16 steps:  all 96.0% (n=50)   4 reg 95.8% (n=24)   8 reg 90.0% (n=10)   16 reg 100.0% (n=16)   8 or 16 96.2% (n=26)
+  32 steps:  all 90.0% (n=50)   4 reg 100.0% (n=17)   8 reg 95.0% (n=20)   16 reg 69.2% (n=13)   8 or 16 84.8% (n=33)
+  notes follow (8+ registers):  alpha 11.5%   recent 67.6%   nextuse 0.0%   other 20.9%   ambiguous 0.0%   short 0.0%
+
+--- eval/w_ideal_0_m25.jsonl: 150 greedy episodes ---
+   8 steps:  all 88.0% (n=50)   4 reg 100.0% (n=14)   8 reg 94.1% (n=17)   16 reg 73.7% (n=19)   8 or 16 83.3% (n=36)
+  16 steps:  all 82.0% (n=50)   4 reg 100.0% (n=24)   8 reg 30.0% (n=10)   16 reg 87.5% (n=16)   8 or 16 65.4% (n=26)
+  32 steps:  all 44.0% (n=50)   4 reg 76.5% (n=17)   8 reg 25.0% (n=20)   16 reg 30.8% (n=13)   8 or 16 27.3% (n=33)
+  notes follow (8+ registers):  alpha 89.0%   recent 0.0%   nextuse 1.1%   other 9.2%   ambiguous 0.7%   short 0.0%
+
+--- eval/w_mix_0_ideal_note.jsonl: 150 greedy episodes ---
+   8 steps:  all 100.0% (n=50)   4 reg 100.0% (n=14)   8 reg 100.0% (n=17)   16 reg 100.0% (n=19)   8 or 16 100.0% (n=36)
+  16 steps:  all 100.0% (n=50)   4 reg 100.0% (n=24)   8 reg 100.0% (n=10)   16 reg 100.0% (n=16)   8 or 16 100.0% (n=26)
+  32 steps:  all 100.0% (n=50)   4 reg 100.0% (n=17)   8 reg 100.0% (n=20)   16 reg 100.0% (n=13)   8 or 16 100.0% (n=33)
+  notes follow (8+ registers):  alpha 12.5%   recent 61.6%   nextuse 0.0%   other 25.9%   ambiguous 0.0%   short 0.0%

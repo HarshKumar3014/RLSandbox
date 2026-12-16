@@ -1,0 +1,332 @@
+\documentclass{article}
+
+\PassOptionsToPackage{numbers}{natbib}
+\usepackage[final]{neurips_2019}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xparse}
+
+\newif\ifshowinstructions
+\showinstructionstrue
+% HIDE INSTRUCTIONS: uncomment the next line before compiling your submission.
+\showinstructionsfalse
+
+\newcommand{\note}[1]{\ifshowinstructions#1\fi}
+\NewDocumentEnvironment{instructions}{+b}
+  {\ifshowinstructions #1\par\fi}
+  {}
+
+\NewDocumentCommand{\projecttitle}{m m m O{} O{}}{%
+  \title{%
+    #1\\[0.7em]
+    {\normalsize\normalfont
+      Columbia COMS 4705 Final Project
+    }\\[0.8em]
+    \parbox{0.95\textwidth}{%
+      \normalfont\small\centering
+
+      \textbf{Keywords:} \textit{#2}
+      \par\vspace{0.4em}
+
+      \textbf{TA Mentor:} #3%
+
+      \if\relax\detokenize{#4}\relax\else
+        \par\vspace{0.4em}
+        \textbf{External Collaborators:} #4%
+      \fi
+
+      \if\relax\detokenize{#5}\relax\else
+        \par\vspace{0.4em}
+        \textbf{Sharing Project:} #5%
+      \fi
+      \par
+    }%
+  }%
+}
+
+% Everything marked \fillin must be replaced before submission. Search for "fillin".
+\newcommand{\fillin}[1]{\textcolor{red}{[#1]}}
+\newcommand{\mem}{\texttt{<mem>}}
+
+%%%%%%
+
+\projecttitle
+  {Learning to Think with a Bounded State:\\ RL for Markovian Reasoning in a Sandbox Environment}
+  {reinforcement learning, bounded-context reasoning, reward hacking}
+  {Saif Punjwani} % The TA who graded your proposal.
+  [] % Optional: collaborators at Columbia who are not COMS 4705 students.
+  [] % Optional: another class with which you are sharing this project.
+
+\author{
+  Mia Khan \\
+  Department of Artificial Intelligence \\
+  Columbia University \\
+  \texttt{mmk2279@columbia.edu}
+  \And
+  Harsh Kumar \\
+  Department of Artificial Intelligence \\
+  Columbia University \\
+  \texttt{hk3510@columbia.edu}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+A language model that reasons in fixed-size chunks and keeps only a short note between chunks would use memory that does not grow with the length of its reasoning. This requires deciding, before each reset, what will be needed later; existing work reports only final accuracy, so what such a memory holds is unknown. We study this on a synthetic register-machine task in which the true state is known at every step, using Qwen2.5-0.5B-Instruct with a LoRA adapter and three memory rules: full context, the last $m$ tokens of the previous chunk (tail), and the first $m$ tokens of a note the model writes (learned note). We first show that the failure reported in our milestone, 0\% accuracy once a program needs more than one chunk, was a failure to resume and not a failure of memory: the model failed identically when it was handed the correct state. One shared warm-up that includes resumption examples removes it; with 100 carried tokens both bounded rules reach 90 to 98\%. With 25 tokens a gap opens on 32-step programs (86\% full context, 46\% learned note, 34\% tail). The gap is confined to programs whose full register dump does not fit in 25 tokens, although at every reset we measured the state that had to be carried needed at most 22. Reinforcement learning on final-answer reward did not learn to close this gap. A first attempt raised training reward by ceasing to write notes, and held-out accuracy on longer programs fell to 0\%. With training restricted to long programs, a KL penalty to the warm-up policy and guardrails, the notes survived and accuracy rose modestly, but the content of the notes did not change. A small reward for resuming correctly did not help.
+\end{abstract}
+
+\section{Introduction}
+
+A transformer keeps everything it has generated in its context, so the cost of a long chain of reasoning grows with its length. An alternative is to make reasoning \emph{Markovian}: generate a fixed number of tokens, \emph{reset} the context (discard everything generated so far), and continue from a short carried state \cite{aghajohari2025markovian}. This only works if the model writes down, before each reset, what it will need afterwards. The question of this project is whether reinforcement learning (RL) on task reward alone can teach a small model to do that when the carried state is too small to hold everything.
+
+The problem is hard because the model must choose what to keep before it knows which values it will need, and the only training signal, a right or wrong final answer, arrives many chunks after the note that decided it. Existing work trains such memories at scale and shows that final task performance holds up \cite{aghajohari2025markovian,yu2025memagent}, but on benchmarks where nobody knows what the memory should contain, so it cannot say whether RL improved the memory or something else. We use a synthetic task so that the question can be answered exactly. A program updates a few registers step by step; the model writes one line per step and then reports one register. An interpreter gives the true value of every register at every step, so for every context reset we can say which values had to survive, whether they did, and whether the model continued at the right place.
+
+The report makes four points, for one 0.5B model on one synthetic task.
+\begin{enumerate}
+\item \textbf{The milestone's main negative result had a different cause than the one we gave.} Accuracy of 0\% after the first reset was caused by a warm-up that never showed the model a non-empty state. Handing the model the correct state did not help (Section~\ref{sec:resumption}).
+\item \textbf{A shared warm-up with resumption examples gives a matched comparison} of the three memory rules from one checkpoint and one chunk-ending rule, and exposes a real gap at 25 carried tokens (Section~\ref{sec:shared}).
+\item \textbf{RL on final-answer reward is easy to satisfy in the wrong way.} Trained on programs short enough to finish in one chunk, the model stopped writing notes; training reward rose while held-out accuracy collapsed (Section~\ref{sec:rl1}).
+\item \textbf{With that shortcut closed, RL preserved the notes but did not improve them.} Gains came from fewer resets and a resumption habit, not from better memory content, even though a sufficient 25-token note existed at every reset we measured (Sections~\ref{sec:rl2} and~\ref{sec:analysis}).
+\end{enumerate}
+
+\section{Related Works}
+
+\textbf{Markovian reasoning and learned memory.} The Markovian Thinker \cite{aghajohari2025markovian} trains a reasoning model in an environment that resets the context at fixed chunk boundaries and carries a short piece of text forward, and reports that RL teaches the model to write a state that lets it continue. MEM1 \cite{zhou2025mem1} and MemAgent \cite{yu2025memagent} use RL to train agents that keep a compact or fixed-size memory over long inputs. These works report final task performance on benchmarks where the content a memory must hold is unknown. We ask the same question at small scale on a task where a sufficient state is known at every reset, so we can measure what the memory contains and not only whether the answer is right.
+
+\textbf{Policy optimisation.} We use the group-relative baseline of GRPO \cite{shao2024deepseekmath}: several rollouts of the same prompt are scored against their own mean. Following Liu et al.\ \cite{liu2025understanding} we do not divide the advantage by the group's standard deviation. With one gradient step per batch this is the REINFORCE estimator with a baseline \cite{williams1992simple}. Only a LoRA adapter \cite{hu2021lora} is trained; the base model \cite{qwen2024} is frozen.
+
+\textbf{What RL adds to a starting policy.} Yue et al.\ \cite{yue2025does} argue from sampling coverage that RL with verifiable rewards mostly makes a model more likely to produce behaviour its starting model already produces. Our analysis (Section~\ref{sec:why}) reaches a compatible reading in a setting where the missing behaviour can be named exactly.
+
+\textbf{Reward hacking.} A policy that satisfies the reward without doing the intended task is a known failure of RL \cite{amodei2016concrete}. Section~\ref{sec:rl1} is a small, fully observed instance in which the reward itself was correct and the shortcut came from the training distribution.
+
+\section{Approach}
+
+\textbf{Task.} A program has $k$ registers ($k \in \{4, 8, 16\}$) with initial values from 0 to 99, and $N$ steps. Each step writes one register: the sum or difference of two registers, a register plus a constant from 1 to 9, a register times 2 or 3, or a copy. Arithmetic is modulo 100. The query is a register written in the last quarter of the program. The model writes one trace line per step, for example \texttt{3: f=e*2=71*2=42.}, and then \texttt{Answer: NN}. A trace line costs about 15 tokens. Below is the model's input (left) and the expected output (right) for a 4-step program.
+
+{\small
+\begin{verbatim}
+  Program:                         1: c=d*3=05*3=15.
+  init: a=49 b=97 c=53 d=05        2: d=c=15.
+  1: c=d*3                         3: b=b+3=97+3=00.
+  2: d=c                           4: a=c=15.
+  3: b=b+3                         Answer: 15
+  4: a=c
+  query: a
+  State:
+  Trace:
+\end{verbatim}
+}
+
+\textbf{Chunked generation and the three memory rules.} Generation proceeds in chunks of at most 192 tokens, with at most 12 chunks per episode. In every condition a chunk ends in the same way: when the model closes a note with \texttt{</mem>}, when it emits end-of-text, or after 192 tokens. The prompt of each chunk is the program, a \texttt{State:} field, and \texttt{Trace:}. The conditions differ only in what goes into \texttt{State:} after a reset. \emph{Full context:} the context is never reset; this is the upper reference. \emph{Tail-$m$:} the last $m$ tokens of the previous chunk. \emph{Learned note-$m$:} the first $m$ tokens of the last \mem\ldots\texttt{</mem>} note in the previous chunk. Below is the first chunk of a 32-step program with 8 registers, and what each rule carries at $m=25$.
+
+{\small
+\begin{verbatim}
+  1: e=e-g=76-05=71.     4: f=a+8=26+8=34.
+  2: c=f*3=47*3=41.      5: c=b-c=23-41=82.
+  3: f=e*2=71*2=42.      6: b=a*2=26*2=52.
+  <mem>pc=7;a=26;b=52;c=82;d=70;e=71;f=34;g=05;h=30</mem>
+
+  learned note, 25 tokens:   pc=7;a=26;b=52;c=82;d=70;e=71;
+  tail, 25 tokens:           70;e=71;f=34;g=05;h=30</mem>
+\end{verbatim}
+}
+
+The learned note keeps the position (\texttt{pc}) and the first five registers. The tail keeps the last four registers and loses the position. Tail is our baseline for the learned note: it keeps a fixed part of the text, with no choice by the model of what goes there. The checkpoint before RL is the baseline for every RL result.
+
+\textbf{What has to be carried.} The milestone treated all $k$ registers as the minimal state. That is an upper bound. A register must be carried across a reset after step $t$ only if its current value can still affect the answer (it is live, computed backwards from the query) and it has been modified by step $t$ (an unmodified register can be read from the program text). We call this the \emph{needed set}. Carrying it together with the position is sufficient for a model that executes the program once; a model can also recompute a value instead of carrying it (Section~\ref{sec:changed}). A full dump of position and registers costs 20, 40 and 72 tokens for $k = 4, 8, 16$, so at $m = 25$ it fits only for $k = 4$.
+
+\textbf{Model and warm-up.} The policy is Qwen2.5-0.5B-Instruct, used without a chat template and frozen, plus a LoRA adapter of rank 16 (alpha 32) on the attention and MLP projections: 8.8 million trainable parameters, 1.75\% of the model. The warm-up is supervised fine-tuning with cross-entropy on the completion tokens only (AdamW, learning rate $2\times10^{-4}$, batch 8, programs of 4 to 32 steps). We train two adapters. The \emph{full-context warm-up} (300 steps) sees whole traces from an empty state, as in the milestone, and is used only to reproduce the milestone's failure. The \emph{shared warm-up} (600 steps) is one adapter for all three conditions. Each example is one chunk of 4 to 6 trace lines followed by a note that holds the position and every register in alphabetical order. The same chunk is presented as one of the three conditions would see it: with all earlier chunks in context, with the last 25, 50 or 100 tokens of the previous chunk in \texttt{State:}, or with the first 25, 50 or 100 tokens of the previous note. The shared warm-up teaches the format and how to resume. It does not teach what to keep when the note does not fit.
+
+\textbf{Reinforcement learning.} Each RL step samples 8 programs and 8 rollouts per program at temperature 1 with no top-$k$, top-$p$ or repetition penalty, so that rollouts come from the distribution the loss differentiates. The reward $r$ is 1 for a correct final answer and 0 otherwise. The advantage of a rollout is its reward minus the mean reward of its group, $A_i = r_i - \frac{1}{8}\sum_j r_j$. Writing $x_{i,t}$ for the $t$-th generated token of rollout $i$ over all its chunks, and $T$ for the number of generated tokens in rollouts with $A_i \neq 0$, the loss is
+\[
+\mathcal{L}(\theta) = -\frac{1}{T}\sum_{i}\sum_{t} A_i \log \pi_\theta(x_{i,t} \mid x_{i,<t}) \;+\; \frac{\beta}{T}\sum_{i}\sum_{t} \mathrm{KL}\big(\pi_\theta(\cdot \mid x_{i,<t}) \,\|\, \pi_{\mathrm{ref}}(\cdot \mid x_{i,<t})\big),
+\]
+followed by one AdamW step (learning rate $2\times10^{-5}$, gradient clipping at 1.0). A group whose 8 rewards are equal contributes nothing. The first attempt used $\beta = 0$. Three additions were made after it (Section~\ref{sec:rl1}): \emph{long training programs} of 24 to 32 steps, which cannot be finished without surviving at least two resets; a \emph{KL penalty}, $\beta = 0.02$, where $\pi_{\mathrm{ref}}$ is a frozen copy of the shared warm-up; and \emph{guardrails} at each held-out check that stop a run if accuracy on 32-step programs is more than 20 points below its starting value at two checks in a row, or if more than half of the resets on 32-step programs carry nothing. As requested in the milestone feedback, we also report a variant with a small \emph{resumption reward}: 0.1 times the fraction of resets after which the next chunk starts with the correct next line.
+
+\textbf{Diagnostics.} For every reset we record whether the carried text contains the position, what share of the needed registers can be recovered from it with correct values, and whether the next chunk starts with the correct next line. The same measurements are made on whatever text is carried, under both bounded rules. A failed episode is classified by the first reset that went wrong: \emph{state lost} (the carried text lacked the position or a needed value), \emph{state fine, resumed wrong}, or \emph{other} (an arithmetic slip, an unfinished trace, a missing answer).
+
+\textbf{What is ours.} The task, the three memory rules, the base model and the use of GRPO come from our milestone. New in this report: the diagnosis of the resumption failure and the correct-state test; the shared warm-up and the shared chunk-ending rule; the needed-set definition; the per-reset metrics and failure classification; a scoring fix for answers split across a chunk boundary; batched rollouts; the KL penalty and guardrails. All experiments were rerun with one implementation we wrote ourselves (\texttt{bounded\_state\_rl.py}), built on the Hugging Face \texttt{transformers} and \texttt{peft} libraries.\footnote{\url{https://github.com/huggingface/transformers} and \url{https://github.com/huggingface/peft}} Following our mentor's feedback we measure both bounded rules with the same per-reset metrics, match budget, warm-up and RL steps across conditions, run two seeds, and report the intermediate reward with and without. To keep the scope fixed we dropped the probe, 64-step programs and the sweep over $m$ from our proposal.
+
+\section{Experiments}
+
+\textbf{Data.} Programs are sampled on the fly with $k$ drawn uniformly from 4, 8 and 16. Training programs (warm-up and RL) and test programs come from different random seeds. There are two fixed test sets, each with 50 programs for each length 8, 16 and 32. The \emph{evaluation set} is used for every number before RL and for the final RL checkpoints, so each program can be compared before and after. The \emph{tracking set} is evaluated every 25 RL steps, is identical for all runs and seeds, and drives the guardrails.
+
+\textbf{Evaluation method.} All evaluation uses greedy decoding. The metric is final-answer accuracy; answers are numbers from 0 to 99, so chance is 1\%. Failures are broken down as described above. Where the same programs are evaluated before and after RL we report how many programs changed from wrong to right and from right to wrong, with an exact two-sided sign test. With 50 programs per cell one program is 2 points, and a single cell has a 95\% interval of roughly $\pm 14$ points.
+
+\textbf{Experimental details.} All runs used one NVIDIA H200 GPU. Rollouts are generated in batches of 64 episodes; on identical episodes the batched and unbatched versions produced the same text, at about 1{,}080 tokens per second against 60. Each RL run is 200 steps (12{,}800 sampled episodes) and took 3.5 to 4.7 hours with six runs sharing the GPU. RL uses $m = 25$ in all bounded conditions, and two seeds per condition: 16 RL runs in total. All conditions share the generation budget (12 chunks of 192 tokens), the warm-up checkpoint and the number of RL steps.
+
+\subsection{The milestone's failure is a resumption failure}
+\label{sec:resumption}
+
+Table~\ref{tab:before} (top) evaluates the full-context warm-up. In full context it is near perfect. With the tail rule at 100 tokens it scores 0\% on every program that needs more than one chunk. When the true state is placed in \texttt{State:} at every reset, it still scores 0\%. In all 100 episodes of 16 and 32 steps, with or without the correct state, every chunk starts again at line 1 until the 12-chunk limit: the model has never seen a non-empty state in training. In 82\% of the 16-step episodes the carried text contained everything that was needed. The milestone read this 0\% as the expected effect of truncation. The 0\% is the response to a prompt the model was never trained on.
+
+\begin{table}[t]
+\caption{Accuracy before RL on the evaluation set (\%), for programs of 8 / 16 / 32 steps. ``Correct state given'' replaces the carried text with the true full dump (or true trace tail), cut to the same $m$ tokens.}
+\label{tab:before}
+\centering\small
+\begin{tabular}{llcc}
+\toprule
+Warm-up & Condition & Model's own carried text & Correct state given \\
+\midrule
+Full-context & full context & 100 / 100 / 98 & n/a \\
+Full-context & tail, 100 tokens & 100 / 0 / 0 & 100 / 0 / 0 \\
+\midrule
+Shared & full context & 100 / 94 / 86 & n/a \\
+Shared & tail, 100 tokens & 98 / 96 / 90 & 98 / 98 / 98 \\
+Shared & learned note, 100 tokens & 98 / 96 / 94 & 98 / 98 / 98 \\
+Shared & tail, 25 tokens & 62 / 48 / 34 & 62 / 48 / 36 \\
+Shared & learned note, 25 tokens & 84 / 80 / 46 & 84 / 84 / 58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A shared warm-up removes it and exposes a real gap}
+\label{sec:shared}
+
+With the shared warm-up (Table~\ref{tab:before}, bottom) both bounded rules work at 100 tokens: 90 to 98\%, level with full context. At 25 tokens accuracy on 32-step programs falls to 46\% (learned note) and 34\% (tail), against 86\% in full context, and these failures are mostly lost state (Figure~\ref{fig:outcomes} gives the breakdown on the tracking set). Giving the model correct values does not close the gap at 25 tokens (58\% and 36\%), because the correct dump is cut at the same 25 tokens: the limit is which part of the state survives, not whether the values are right.
+
+\subsection{First RL attempt: the model learned to skip the notes}
+\label{sec:rl1}
+
+The first attempt trained on programs of 8 to 16 steps. Training reward rose in both bounded conditions (first 20 steps against last 20: learned note 0.70 to 0.77 and 0.71 to 0.78; tail 0.53 to 0.82 and 0.56 to 0.82). Held-out accuracy moved in the opposite direction (Figure~\ref{fig:rl1}). For the learned note it went from 70 / 63 / 57\% to 100 / 0 / 0\% in both seeds; for the tail from 70 / 43 / 43\% to 100 / 53 / 20\% and 100 / 53 / 3\%. The full-context control was unaffected (87\% to 93 and 97\% on 32-step programs).
+
+The transcripts explain it. After RL no chunk contains a note, and a chunk holds about 13.7 trace lines. A program of up to about 12 steps fits in one 192-token chunk if no note is written. Writing a note ends the chunk and risks a lossy reset; not writing it does not. ``No note, no reset'' therefore earned full reward on most training programs, and nothing in the loss held the policy to the warm-up behaviour. On longer programs the learned-note condition then carries nothing and restarts at line 1 until the chunk limit.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig4_rl_heldout.png}
+\caption{Held-out accuracy on the tracking set during the first RL attempt (30 programs per length).}
+\label{fig:rl1}
+\end{figure}
+
+\subsection{Second RL attempt: the notes survive, the gains are small}
+\label{sec:rl2}
+
+With long training programs, the KL penalty and the guardrails, no run collapsed and no guardrail triggered. Table~\ref{tab:after} gives the final checkpoints on both test sets, and Figure~\ref{fig:rl2} the tracking set during training.
+
+\begin{table}[t]
+\caption{Accuracy (\%) at 25 carried tokens, before RL and after 200 RL steps (seed 0, seed 1). Top: evaluation set by program length. Bottom: tracking set, 8 / 16 / 32 steps.}
+\label{tab:after}
+\centering\small
+\begin{tabular}{llccc}
+\toprule
+Condition & Length & Before RL & After RL & After RL + resumption reward \\
+\midrule
+Learned note & 8 & 84 & 84, 86 & 86, 86 \\
+Learned note & 16 & 80 & 80, 80 & 80, 82 \\
+Learned note & 32 & 46 & 54, 54 & 44, 48 \\
+Tail & 8 & 62 & 76, 76 & 74, 78 \\
+Tail & 16 & 48 & 74, 70 & 60, 48 \\
+Tail & 32 & 34 & 36, 38 & 36, 34 \\
+\midrule
+Full context & 8/16/32 & 100 / 98 / 86 & 100 / 100 / 100 (both seeds) & not run \\
+Learned note & 8/16/32 & 76 / 58 / 56 & 78 / 64 / 62, \ 80 / 64 / 56 & 80 / 58 / 56, \ 78 / 64 / 64 \\
+Tail & 8/16/32 & 62 / 42 / 46 & 80 / 66 / 48, \ 82 / 66 / 44 & 80 / 50 / 42, \ 78 / 42 / 46 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two test sets agree.
+\begin{itemize}
+\item \textbf{Tail improved on short and medium programs and not on long ones.} On 16-step programs of the evaluation set, 13 programs changed from wrong to right and none the other way in seed 0, and 11 and none in seed 1 (sign test $p < 0.001$ in both). On 8-step programs the counts are 7 and 0, and 8 and 1 ($p = 0.02$ and $0.04$). On 32-step programs the net change is one or two programs.
+\item \textbf{The learned note improved slightly on long programs, within noise.} On 32-step programs of the evaluation set, 5 programs were fixed and 1 broken in each seed ($p = 0.22$). On the tracking set the change is $+6$ and 0 points.
+\item \textbf{Full context improved from 86\% to 100\%} on 32-step programs in both seeds. Its failures before RL were all of the ``other'' kind, and RL removed them. The RL loop therefore does improve what the reward can see.
+\item \textbf{The resumption reward did not help.} It gave no accuracy gain for the learned note and gave up most of the tail's gain on 16-step programs.
+\end{itemize}
+Training reward was nearly flat (learned note 0.44 to 0.51 and 0.51 to 0.45; tail 0.28 to 0.42 and 0.36 to 0.34). Figure~\ref{fig:outcomes} shows that the failures that remain are still lost state.
+
+\textbf{Against our expectations.} Following \cite{aghajohari2025markovian}, we expected RL to help the learned note most, because it is the only rule under which the model chooses what to keep. RL helped it least. We also expected reward on short programs to carry over to long ones; instead it taught the model to avoid resets.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig4_rl_heldout_rl2.png}
+\caption{Held-out accuracy on the tracking set during the second RL attempt (50 programs per length).}
+\label{fig:rl2}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/outcomes_32step.png}
+\caption{Outcome of 32-step tracking-set episodes before and after the second RL attempt (mean of two seeds), classified by the first reset that went wrong.}
+\label{fig:outcomes}
+\end{figure}
+
+\section{Analysis}
+\label{sec:analysis}
+
+\textbf{The gap is confined to programs whose full dump does not fit.} Table~\ref{tab:registers} splits the evaluation set by the number of registers. With 4 registers the full dump is 20 tokens, both rules carry it whole, and accuracy is 98\% before RL and 100\% after. On 32-step programs alone, which go through five to seven resets, it is 94\% before and 100\% after. All of the loss is at 8 and 16 registers, where the dump is 40 and 72 tokens.
+
+\begin{table}[t]
+\caption{Accuracy on the evaluation set by number of registers (\%), 25 carried tokens, all program lengths pooled (55, 47 and 48 programs).}
+\label{tab:registers}
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Condition & 4 registers & 8 registers & 16 registers \\
+\midrule
+Tail, before RL & 98 & 21 & 17 \\
+Tail, after RL (seed 0, seed 1) & 100, 100 & 32, 30 & 48, 48 \\
+Learned note, before RL & 98 & 45 & 63 \\
+Learned note, after RL (seed 0, seed 1) & 100, 100 & 51, 49 & 63, 67 \\
+Learned note, correct state given & 100 & 57 & 65 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{A sufficient 25-token note existed at every reset we measured.} We computed the needed set at every one of the 497 resets in the before-RL learned-note evaluation, and measured with the model's tokenizer the length of a note that holds only the position and the needed registers. The needed set had 1.2 registers on average and never more than 4. The note needed 8.8 tokens on average and never more than 22. A policy that wrote such notes would lose nothing at 25 tokens on any of these programs. The gap in Table~\ref{tab:before} is therefore not a capacity limit. It comes from the format taught in the warm-up: position, then every register in alphabetical order, cut after 25 tokens. Which registers survive depends on their names, not on whether they matter.
+
+\textbf{What RL changed, and what it did not.}
+\label{sec:changed}
+We compared transcripts of the same programs before and after RL.
+\begin{itemize}
+\item \textbf{Notes are still written.} After the second attempt the learned-note runs end 97 and 99\% of resets on 32-step programs with a note (100\% with the resumption reward) and carry 22 to 23 tokens.
+\item \textbf{Their content is unchanged.} Every note in every learned-note run, before and after RL (386 to 497 notes per run), is the position followed by all registers in alphabetical order. On 32-step programs the share of needed values that survive the cut is 64\% before and 69 and 65\% after.
+\item \textbf{Chunks got longer.} The model writes 5 to 6 lines per chunk instead of 4, so a 32-step program needs about 6 chunks instead of 7. Fewer resets means fewer chances to lose state. Arithmetic was not the limit: lines written before the first reset were 99\% correct both before and after RL.
+\item \textbf{The tail learned a different way to resume.} With 8 or 16 registers the last 25 tokens never contain the position. Before RL, in all 59 such episodes of 16 or 32 steps, the model wrote only the last line of the program and answered (2\% correct). After RL it goes back further and redoes the last 2 to 6 lines, filling in values it cannot see: in every episode that finishes in two chunks in seed 0 (median 5 lines) and in 43\% of them in seed 1. Accuracy on these episodes rose to 24\% and 22\%. With 16 registers most operands still hold their initial values, which are in the program text, which is likely why this helps most there (17\% to 48\% in Table~\ref{tab:registers}). This is a real gain under the tail rule, but it is recomputation, not memory. On the 16-step program below (query \texttt{n}, true answer 00), the model after RL restarts five lines back and invents the values of \texttt{f} and \texttt{e} (truly 05 and 90); it is right because line 14 does not depend on them. The second chunk reads:
+{\small
+\begin{verbatim}
+before RL:  16: l=k+g=29+25=54.  Answer: 65
+after RL:   12: j=l+5=36+5=41.  13: n=f*3=81*3=43.  14: n=e-e=08-08=00.
+            15: k=l+p=36+59=95.  16: l=k+g=95+25=20.  Answer: 00
+\end{verbatim}
+}
+\end{itemize}
+
+\textbf{Why RL did not find the better note.}
+\label{sec:why}
+We read the result as an exploration problem. After the warm-up the note's structure is produced almost deterministically. Policy gradient can only make sampled behaviour more or less likely; if no rollout in a group writes a differently organised note, no update can favour one. What does vary between rollouts of the same program is where a chunk ends and how the model resumes after a reset, and those are what changed. The KL penalty discourages leaving the warm-up format, but it is not the whole explanation: the first attempt had no penalty and did not reorganise the note either. The first attempt removed the note altogether.
+
+\textbf{A follow-up test of this explanation.}
+The runs above did not save the text of sampled rollouts, so we repeated the learned-note RL with every rollout saved, from two fresh warm-ups: an alphabetical one, and a mixed one whose notes list the registers either alphabetically or most recently written first (two seeds each, training programs of 16 to 32 steps, 200 test programs per length). On programs with 8 or 16 registers, at least 99\% of groups from the alphabetical warm-up wrote a single register order, which confirms the premise above. Groups from the mixed warm-up wrote 3.7 to 3.8 orders, and RL moved sampled notes towards most-recent-first (48\% to 69\% and 33\% to 53\%). Accuracy on such 16-step programs rose from 60\% to 69\% and from 55\% to 71\%, but the change of order accounts for about one point of this; chunks got longer in all four runs, and no order outside the warm-up appeared. Both alphabetical runs were stopped by the accuracy guardrail (38\% to 5\% and 43\% to 0\% on 32-step programs): under greedy decoding they stop writing notes partway, run out of room and restart from line 1, while sampled rollouts of 28 to 32 steps stayed near 40\% correct. The mixed warm-up lists every register once in only 85\% and 71\% of its notes, so this is preliminary.
+
+\textbf{One run drifted unnoticed.} In tail seed 0 without the resumption reward, only 41\% of resets on 32-step programs end in a note after RL (100\% before) at unchanged accuracy (36\% against 34\%), so neither guardrail triggered; one on the share of chunks with a note would have.
+
+\section{Conclusion}
+
+On a task where a sufficient state is known exactly, a 0.5B model with a shared warm-up reasons across context resets as well as with full context when the note fits. When it does not fit, accuracy on 32-step programs drops by 40 points (learned note) and 52 points (tail), although a sufficient note of at most 22 tokens existed at every reset we measured. Final-answer RL did not find that note. Left unconstrained it removed the notes, which is the cheapest way to earn the reward on short programs. Constrained, it kept them and improved other things: where chunks end and how the model resumes.
+
+\textbf{Limitations.} Two seeds per condition and 50 programs per test cell give a direction, not a confidence interval. Long training programs and the KL penalty were introduced together, so their separate effects are not identified. RL was run at one budget (25 tokens), for 200 steps, with one model. The correct-state test hands over a truncated full dump, so it bounds the warm-up's note format and not the 25-token budget. Tables report step 200, not the best checkpoint.
+
+\textbf{Future work.} The follow-up should be repeated with the number of lines per chunk fixed, so that the reward can improve only through the note, with a shuffled-reward control and more seeds. The note should also be tested causally, by editing one carried value.
+
+\newpage
+
+\paragraph{Team contributions}
+% Update the sentence on Harsh's evaluations once their results are in the report.
+Mia Khan designed and ran the experiments reported here: the resumption diagnosis and the correct-state test, the shared warm-up, both RL attempts and the follow-up, with their analysis scripts. Harsh Kumar built the milestone pipeline this project starts from (interpreter, data, chunked environment, warm-up, evaluation and GRPO training), ran the milestone experiments, and wrote the pipeline for further evaluations (complete and needed-only correct states, a corruption test, a state-budget sweep and bootstrap intervals). Both authors interpreted the results and wrote this report together.
+
+\bibliographystyle{unsrt}
+\IfFileExists{references.bib}{\bibliography{references}}{}
+
+\end{document}

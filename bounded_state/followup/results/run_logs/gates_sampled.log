@@ -1,0 +1,69 @@
+
+===== runs/g_w_mix_0: steps 1-6 =====
+
+--- all steps: 384 attempts, 264 with 8 or 16 registers, 1215 scored resets ---
+  notes listing every register exactly once: 84.5%   resets without a note: 1.0%
+  notes follow:  alpha 31.7%   recent 46.1%   nextuse 0.0%   other 21.5%   ambiguous 0.6%   short 0.2%
+  needed registers ahead of all others: 13.0% of 846 resets where something was needed
+  needed values that survive the cut: 42.9%   resets with nothing needed: 29.4%
+  lines per chunk: 4.4   scored resets per attempt: 4.6   lines redone after a reset: 0.04
+  sampled accuracy,  4 registers: 95.8%  (n=120)
+  sampled accuracy,  8 registers: 35.2%  (n=128)
+  sampled accuracy, 16 registers: 22.1%  (n=136)
+  groups (8+ registers): 33   different note orders at the first reset, per group: 3.8
+  groups with mixed outcomes: 48.5%
+  in mixed groups, right attempts had the better notes in 100.0% of 14 groups (mean gap +0.44)
+
+  checks for a mixed warm-up (ignore for an alphabetical one):
+    FAIL  G1 notes valid in at least 99% of cases
+    FAIL  G1 at least 90% of notes follow one of the three strategies
+    FAIL  G1 each strategy has at least a 20% share
+    PASS  G2 attempts in a group differ in note order
+    PASS  G2 at least 25% of groups have mixed outcomes
+    PASS  G2 right attempts have the better notes in most mixed groups
+
+===== runs/g_w_mix_1: steps 1-6 =====
+
+--- all steps: 384 attempts, 264 with 8 or 16 registers, 1179 scored resets ---
+  notes listing every register exactly once: 71.2%   resets without a note: 1.1%
+  notes follow:  alpha 40.8%   recent 30.7%   nextuse 0.0%   other 28.0%   ambiguous 0.3%   short 0.2%
+  needed registers ahead of all others: 13.8% of 836 resets where something was needed
+  needed values that survive the cut: 39.4%   resets with nothing needed: 28.3%
+  lines per chunk: 4.5   scored resets per attempt: 4.5   lines redone after a reset: 0.07
+  sampled accuracy,  4 registers: 80.0%  (n=120)
+  sampled accuracy,  8 registers: 37.5%  (n=128)
+  sampled accuracy, 16 registers: 24.3%  (n=136)
+  groups (8+ registers): 33   different note orders at the first reset, per group: 3.7
+  groups with mixed outcomes: 51.5%
+  in mixed groups, right attempts had the better notes in 93.3% of 15 groups (mean gap +0.56)
+
+  checks for a mixed warm-up (ignore for an alphabetical one):
+    FAIL  G1 notes valid in at least 99% of cases
+    FAIL  G1 at least 90% of notes follow one of the three strategies
+    FAIL  G1 each strategy has at least a 20% share
+    PASS  G2 attempts in a group differ in note order
+    PASS  G2 at least 25% of groups have mixed outcomes
+    PASS  G2 right attempts have the better notes in most mixed groups
+
+===== runs/g_w_alpha_0: steps 1-6 =====
+
+--- all steps: 384 attempts, 264 with 8 or 16 registers, 1177 scored resets ---
+  notes listing every register exactly once: 99.7%   resets without a note: 0.3%
+  notes follow:  alpha 99.5%   recent 0.0%   nextuse 0.0%   other 0.0%   ambiguous 0.5%   short 0.0%
+  needed registers ahead of all others: 6.3% of 822 resets where something was needed
+  needed values that survive the cut: 30.3%   resets with nothing needed: 29.8%
+  lines per chunk: 4.5   scored resets per attempt: 4.5   lines redone after a reset: 0.02
+  sampled accuracy,  4 registers: 54.2%  (n=120)
+  sampled accuracy,  8 registers: 34.4%  (n=128)
+  sampled accuracy, 16 registers: 20.6%  (n=136)
+  groups (8+ registers): 33   different note orders at the first reset, per group: 1.0
+  groups with mixed outcomes: 24.2%
+  in mixed groups, right attempts had the better notes in 75.0% of 4 groups (mean gap +0.62)
+
+  checks for a mixed warm-up (ignore for an alphabetical one):
+    PASS  G1 notes valid in at least 99% of cases
+    PASS  G1 at least 90% of notes follow one of the three strategies
+    FAIL  G1 each strategy has at least a 20% share
+    FAIL  G2 attempts in a group differ in note order
+    FAIL  G2 at least 25% of groups have mixed outcomes
+    PASS  G2 right attempts have the better notes in most mixed groups

@@ -1,0 +1,160 @@
+
+===== runs/A_w0: steps 1-175 =====
+
+--- first 25 steps: 1600 attempts, 968 with 8 or 16 registers, 4030 scored resets ---
+  notes listing every register exactly once: 99.7%   resets without a note: 0.9%
+  notes follow:  alpha 99.8%   recent 0.0%   nextuse 0.0%   other 0.0%   ambiguous 0.2%   short 0.0%
+  needed registers ahead of all others: 5.5% of 3025 resets where something was needed
+  needed values that survive the cut: 29.0%   resets with nothing needed: 24.2%
+  lines per chunk: 4.6   scored resets per attempt: 4.2   lines redone after a reset: 0.04
+  sampled accuracy,  4 registers: 83.4%  (n=632)
+  sampled accuracy,  8 registers: 28.9%  (n=440)
+  sampled accuracy, 16 registers: 22.3%  (n=528)
+  groups (8+ registers): 121   different note orders at the first reset, per group: 1.0
+  groups with mixed outcomes: 28.9%
+  in mixed groups, right attempts had the better notes in 83.3% of 30 groups (mean gap +0.45)
+
+--- last 25 steps: 1600 attempts, 1088 with 8 or 16 registers, 3401 scored resets ---
+  notes listing every register exactly once: 99.7%   resets without a note: 6.2%
+  notes follow:  alpha 99.9%   recent 0.0%   nextuse 0.0%   other 0.0%   ambiguous 0.1%   short 0.0%
+  needed registers ahead of all others: 6.6% of 2408 resets where something was needed
+  needed values that survive the cut: 35.4%   resets with nothing needed: 23.3%
+  lines per chunk: 5.9   scored resets per attempt: 3.1   lines redone after a reset: 0.28
+  sampled accuracy,  4 registers: 98.4%  (n=512)
+  sampled accuracy,  8 registers: 34.1%  (n=472)
+  sampled accuracy, 16 registers: 29.1%  (n=616)
+  groups (8+ registers): 136   different note orders at the first reset, per group: 1.0
+  groups with mixed outcomes: 29.4%
+  in mixed groups, right attempts had the better notes in 83.3% of 30 groups (mean gap +0.34)
+
+===== runs/A_w1: steps 1-75 =====
+
+--- first 25 steps: 1600 attempts, 1080 with 8 or 16 registers, 4211 scored resets ---
+  notes listing every register exactly once: 99.7%   resets without a note: 1.8%
+  notes follow:  alpha 99.3%   recent 0.0%   nextuse 0.0%   other 0.0%   ambiguous 0.7%   short 0.0%
+  needed registers ahead of all others: 10.9% of 3055 resets where something was needed
+  needed values that survive the cut: 34.3%   resets with nothing needed: 26.1%
+  lines per chunk: 4.9   scored resets per attempt: 3.9   lines redone after a reset: 0.08
+  sampled accuracy,  4 registers: 90.8%  (n=520)
+  sampled accuracy,  8 registers: 34.0%  (n=568)
+  sampled accuracy, 16 registers: 26.0%  (n=512)
+  groups (8+ registers): 135   different note orders at the first reset, per group: 1.0
+  groups with mixed outcomes: 31.1%
+  in mixed groups, right attempts had the better notes in 84.4% of 32 groups (mean gap +0.43)
+
+--- last 25 steps: 1600 attempts, 1200 with 8 or 16 registers, 3639 scored resets ---
+  notes listing every register exactly once: 99.7%   resets without a note: 18.5%
+  notes follow:  alpha 99.8%   recent 0.0%   nextuse 0.0%   other 0.0%   ambiguous 0.2%   short 0.0%
+  needed registers ahead of all others: 7.2% of 2149 resets where something was needed
+  needed values that survive the cut: 28.6%   resets with nothing needed: 25.2%
+  lines per chunk: 6.4   scored resets per attempt: 3.0   lines redone after a reset: 0.81
+  sampled accuracy,  4 registers: 96.5%  (n=400)
+  sampled accuracy,  8 registers: 32.7%  (n=560)
+  sampled accuracy, 16 registers: 24.2%  (n=640)
+  groups (8+ registers): 150   different note orders at the first reset, per group: 1.0
+  groups with mixed outcomes: 36.0%
+  in mixed groups, right attempts had the better notes in 77.3% of 44 groups (mean gap +0.32)
+
+===== runs/C_w0: steps 1-200 =====
+
+--- first 25 steps: 1600 attempts, 968 with 8 or 16 registers, 4200 scored resets ---
+  notes listing every register exactly once: 81.6%   resets without a note: 1.0%
+  notes follow:  alpha 28.5%   recent 47.9%   nextuse 0.0%   other 23.6%   ambiguous 0.0%   short 0.0%
+  needed registers ahead of all others: 11.9% of 3152 resets where something was needed
+  needed values that survive the cut: 41.5%   resets with nothing needed: 24.1%
+  lines per chunk: 4.5   scored resets per attempt: 4.3   lines redone after a reset: 0.04
+  sampled accuracy,  4 registers: 96.2%  (n=632)
+  sampled accuracy,  8 registers: 33.9%  (n=440)
+  sampled accuracy, 16 registers: 27.3%  (n=528)
+  groups (8+ registers): 121   different note orders at the first reset, per group: 3.8
+  groups with mixed outcomes: 46.3%
+  in mixed groups, right attempts had the better notes in 94.4% of 54 groups (mean gap +0.56)
+
+--- last 25 steps: 1600 attempts, 992 with 8 or 16 registers, 3455 scored resets ---
+  notes listing every register exactly once: 74.3%   resets without a note: 4.6%
+  notes follow:  alpha 11.7%   recent 68.8%   nextuse 0.0%   other 19.1%   ambiguous 0.4%   short 0.1%
+  needed registers ahead of all others: 16.0% of 2397 resets where something was needed
+  needed values that survive the cut: 52.2%   resets with nothing needed: 26.8%
+  lines per chunk: 5.4   scored resets per attempt: 3.5   lines redone after a reset: 0.20
+  sampled accuracy,  4 registers: 98.7%  (n=608)
+  sampled accuracy,  8 registers: 41.1%  (n=504)
+  sampled accuracy, 16 registers: 44.3%  (n=488)
+  groups (8+ registers): 124   different note orders at the first reset, per group: 3.7
+  groups with mixed outcomes: 51.6%
+  in mixed groups, right attempts had the better notes in 90.5% of 63 groups (mean gap +0.50)
+
+===== runs/C_w1: steps 1-200 =====
+
+--- first 25 steps: 1600 attempts, 1080 with 8 or 16 registers, 4606 scored resets ---
+  notes listing every register exactly once: 74.3%   resets without a note: 2.5%
+  notes follow:  alpha 44.8%   recent 32.8%   nextuse 0.0%   other 22.0%   ambiguous 0.3%   short 0.1%
+  needed registers ahead of all others: 14.2% of 3328 resets where something was needed
+  needed values that survive the cut: 39.0%   resets with nothing needed: 25.7%
+  lines per chunk: 4.6   scored resets per attempt: 4.3   lines redone after a reset: 0.11
+  sampled accuracy,  4 registers: 88.7%  (n=520)
+  sampled accuracy,  8 registers: 36.1%  (n=568)
+  sampled accuracy, 16 registers: 33.6%  (n=512)
+  groups (8+ registers): 135   different note orders at the first reset, per group: 3.6
+  groups with mixed outcomes: 49.6%
+  in mixed groups, right attempts had the better notes in 100.0% of 64 groups (mean gap +0.59)
+
+--- last 25 steps: 1600 attempts, 1192 with 8 or 16 registers, 4472 scored resets ---
+  notes listing every register exactly once: 65.5%   resets without a note: 5.0%
+  notes follow:  alpha 22.0%   recent 52.5%   nextuse 0.0%   other 25.2%   ambiguous 0.1%   short 0.1%
+  needed registers ahead of all others: 15.2% of 3279 resets where something was needed
+  needed values that survive the cut: 46.2%   resets with nothing needed: 22.3%
+  lines per chunk: 5.2   scored resets per attempt: 3.8   lines redone after a reset: 0.20
+  sampled accuracy,  4 registers: 98.5%  (n=408)
+  sampled accuracy,  8 registers: 27.7%  (n=592)
+  sampled accuracy, 16 registers: 36.8%  (n=600)
+  groups (8+ registers): 149   different note orders at the first reset, per group: 3.6
+  groups with mixed outcomes: 54.4%
+  in mixed groups, right attempts had the better notes in 97.5% of 79 groups (mean gap +0.55)
+
+--- eval/w_alpha_0_before.jsonl: 600 greedy episodes ---
+   8 steps:  all 77.0% (n=200)   4 reg 94.9% (n=59)   8 reg 71.4% (n=70)   16 reg 67.6% (n=71)   8 or 16 69.5% (n=141)
+  16 steps:  all 62.5% (n=200)   4 reg 87.3% (n=79)   8 reg 40.3% (n=62)   16 reg 52.5% (n=59)   8 or 16 46.3% (n=121)
+  32 steps:  all 37.5% (n=200)   4 reg 80.0% (n=65)   8 reg 18.1% (n=72)   16 reg 15.9% (n=63)   8 or 16 17.0% (n=135)
+  notes follow (8+ registers):  alpha 99.7%   recent 0.0%   nextuse 0.0%   other 0.0%   ambiguous 0.3%   short 0.0%
+
+--- eval/w_alpha_1_before.jsonl: 600 greedy episodes ---
+   8 steps:  all 80.0% (n=200)   4 reg 100.0% (n=59)   8 reg 75.7% (n=70)   16 reg 67.6% (n=71)   8 or 16 71.6% (n=141)
+  16 steps:  all 67.0% (n=200)   4 reg 94.9% (n=79)   8 reg 45.2% (n=62)   16 reg 52.5% (n=59)   8 or 16 48.8% (n=121)
+  32 steps:  all 42.5% (n=200)   4 reg 90.8% (n=65)   8 reg 20.8% (n=72)   16 reg 17.5% (n=63)   8 or 16 19.3% (n=135)
+  notes follow (8+ registers):  alpha 99.7%   recent 0.0%   nextuse 0.0%   other 0.0%   ambiguous 0.3%   short 0.0%
+
+--- eval/w_mix_0_before.jsonl: 600 greedy episodes ---
+   8 steps:  all 96.5% (n=200)   4 reg 100.0% (n=59)   8 reg 94.3% (n=70)   16 reg 95.8% (n=71)   8 or 16 95.0% (n=141)
+  16 steps:  all 75.0% (n=200)   4 reg 98.7% (n=79)   8 reg 56.5% (n=62)   16 reg 62.7% (n=59)   8 or 16 59.5% (n=121)
+  32 steps:  all 38.5% (n=200)   4 reg 95.4% (n=65)   8 reg 16.7% (n=72)   16 reg 4.8% (n=63)   8 or 16 11.1% (n=135)
+  notes follow (8+ registers):  alpha 10.4%   recent 68.1%   nextuse 0.1%   other 21.4%   ambiguous 0.0%   short 0.1%
+
+--- eval/w_mix_1_before.jsonl: 600 greedy episodes ---
+   8 steps:  all 92.5% (n=200)   4 reg 100.0% (n=59)   8 reg 91.4% (n=70)   16 reg 87.3% (n=71)   8 or 16 89.4% (n=141)
+  16 steps:  all 72.0% (n=200)   4 reg 97.5% (n=79)   8 reg 48.4% (n=62)   16 reg 62.7% (n=59)   8 or 16 55.4% (n=121)
+  32 steps:  all 38.5% (n=200)   4 reg 95.4% (n=65)   8 reg 12.5% (n=72)   16 reg 9.5% (n=63)   8 or 16 11.1% (n=135)
+  notes follow (8+ registers):  alpha 37.8%   recent 43.4%   nextuse 0.0%   other 18.5%   ambiguous 0.2%   short 0.0%
+
+--- eval/A_w0_step175.jsonl: 600 greedy episodes ---
+   8 steps:  all 82.5% (n=200)   4 reg 100.0% (n=59)   8 reg 80.0% (n=70)   16 reg 70.4% (n=71)   8 or 16 75.2% (n=141)
+  16 steps:  all 81.5% (n=200)   4 reg 100.0% (n=79)   8 reg 66.1% (n=62)   16 reg 72.9% (n=59)   8 or 16 69.4% (n=121)
+  32 steps:  all 5.0% (n=200)   4 reg 3.1% (n=65)   8 reg 5.6% (n=72)   16 reg 6.3% (n=63)   8 or 16 5.9% (n=135)
+  notes follow (8+ registers):  alpha 99.8%   recent 0.0%   nextuse 0.0%   other 0.0%   ambiguous 0.2%   short 0.0%
+
+--- eval/A_w1_step75.jsonl: 600 greedy episodes ---
+   8 steps:  all 82.0% (n=200)   4 reg 100.0% (n=59)   8 reg 77.1% (n=70)   16 reg 71.8% (n=71)   8 or 16 74.5% (n=141)
+  16 steps:  all 80.0% (n=200)   4 reg 98.7% (n=79)   8 reg 67.7% (n=62)   16 reg 67.8% (n=59)   8 or 16 67.8% (n=121)
+  32 steps:  all 0.0% (n=200)   4 reg 0.0% (n=65)   8 reg 0.0% (n=72)   16 reg 0.0% (n=63)   8 or 16 0.0% (n=135)
+  notes follow (8+ registers):  alpha 99.7%   recent 0.0%   nextuse 0.0%   other 0.0%   ambiguous 0.3%   short 0.0%
+
+--- eval/C_w0_step200.jsonl: 600 greedy episodes ---
+   8 steps:  all 97.5% (n=200)   4 reg 100.0% (n=59)   8 reg 94.3% (n=70)   16 reg 98.6% (n=71)   8 or 16 96.5% (n=141)
+  16 steps:  all 81.5% (n=200)   4 reg 100.0% (n=79)   8 reg 67.7% (n=62)   16 reg 71.2% (n=59)   8 or 16 69.4% (n=121)
+  32 steps:  all 44.5% (n=200)   4 reg 100.0% (n=65)   8 reg 20.8% (n=72)   16 reg 14.3% (n=63)   8 or 16 17.8% (n=135)
+  notes follow (8+ registers):  alpha 3.0%   recent 83.6%   nextuse 0.0%   other 13.3%   ambiguous 0.1%   short 0.0%
+
+--- eval/C_w1_step200.jsonl: 600 greedy episodes ---
+   8 steps:  all 97.5% (n=200)   4 reg 100.0% (n=59)   8 reg 95.7% (n=70)   16 reg 97.2% (n=71)   8 or 16 96.5% (n=141)
+  16 steps:  all 82.0% (n=200)   4 reg 98.7% (n=79)   8 reg 64.5% (n=62)   16 reg 78.0% (n=59)   8 or 16 71.1% (n=121)
+  32 steps:  all 43.0% (n=200)   4 reg 100.0% (n=65)   8 reg 18.1% (n=72)   16 reg 12.7% (n=63)   8 or 16 15.6% (n=135)
+  notes follow (8+ registers):  alpha 8.9%   recent 70.6%   nextuse 0.0%   other 20.5%   ambiguous 0.0%   short 0.0%
