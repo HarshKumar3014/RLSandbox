@@ -1,0 +1,305 @@
+runs with saved attempts: C_w0 (12800), S_w0 (12800), N_w0 (12800), R_w0 (12800), C_w1 (12800), S_w1 (12800), N_w1 (12800), R_w1 (12800), C_w2 (12800), S_w2 (12800), A_w0 (11200), AN_w0 (12800), A_w1 (4800), AN_w1 (12800), AS_w1 (6400)
+
+##### 1. Sampled notes and behaviour during training (steps 151-200), arm minus reference, same programs
+  reference = the shuffled-reward run S of the set (for the alphabetical sets: the stage-1 run A).
+  [interval] = 95%, programs resampled; * = the interval excludes zero. n = programs compared.
+
+  mixed w0: C_w0 (to step 200), S_w0 (to step 200), N_w0 (to step 200), R_w0 (to step 200)
+    same program at the same step in every run of the set: yes
+    recent-first notes, share
+      C_w0   steps 1-25   48.0   steps 151-200   63.4   minus S_w0:  +18.1 [+15.9, +20.2]* n=260
+      S_w0   steps 1-25   52.1   steps 151-200   45.4   own change   -6.7
+      N_w0   steps 1-25   49.5   steps 151-200   62.6   minus S_w0:  +17.2 [+15.2, +19.2]* n=260
+      R_w0   steps 1-25   50.9   steps 151-200   32.6   minus S_w0:  -12.8 [-14.2, -11.2]* n=260
+    recency score, -1 to +1
+      C_w0   steps 1-25   0.73   steps 151-200   0.91   minus S_w0:  +0.18 [+0.17, +0.20]* n=260
+      S_w0   steps 1-25   0.76   steps 151-200   0.72   own change  -0.04
+      N_w0   steps 1-25   0.76   steps 151-200   0.90   minus S_w0:  +0.18 [+0.16, +0.19]* n=260
+      R_w0   steps 1-25   0.76   steps 151-200   0.61   minus S_w0:  -0.12 [-0.13, -0.10]* n=260
+    lines per chunk
+      C_w0   steps 1-25   4.74   steps 151-200   5.57   minus S_w0:  +0.87 [+0.84, +0.90]* n=400
+      S_w0   steps 1-25   4.68   steps 151-200   4.70   own change  +0.02
+      N_w0   steps 1-25   4.78   steps 151-200   4.43   minus S_w0:  -0.27 [-0.30, -0.24]* n=400
+      R_w0   steps 1-25   4.54   steps 151-200   5.12   minus S_w0:  +0.42 [+0.40, +0.45]* n=400
+    chunks ending without a note, share (28-32 steps)
+      C_w0   steps 1-25    0.7   steps 151-200    3.4   minus S_w0:   +2.9 [+2.1, +3.7]* n=111
+      S_w0   steps 1-25    1.0   steps 151-200    0.5   own change   -0.4
+      N_w0   steps 1-25    0.7   steps 151-200    0.7   minus S_w0:   +0.2 [-0.3, +0.5]  n=111
+      R_w0   steps 1-25    1.1   steps 151-200    1.0   minus S_w0:   +0.4 [+0.1, +0.8]* n=111
+    sampled accuracy, hard programs
+      C_w0   steps 1-25   30.3   steps 151-200   37.2   minus S_w0:   +9.7 [+7.2, +12.2]* n=260
+      S_w0   steps 1-25   30.9   steps 151-200   27.5   own change   -3.4
+      N_w0   steps 1-25   30.1   steps 151-200   29.8   minus S_w0:   +2.3 [-0.0, +4.7]  n=260
+      R_w0   steps 1-25   31.7   steps 151-200   28.8   minus S_w0:   +1.3 [-0.6, +3.4]  n=260
+
+  mixed w1: C_w1 (to step 200), S_w1 (to step 200), N_w1 (to step 200), R_w1 (to step 200)
+    same program at the same step in every run of the set: yes
+    recent-first notes, share
+      C_w1   steps 1-25   32.9   steps 151-200   52.4   minus S_w1:  +17.1 [+15.7, +18.5]* n=285
+      S_w1   steps 1-25   26.9   steps 151-200   35.3   own change   +8.5
+      N_w1   steps 1-25   31.5   steps 151-200   55.6   minus S_w1:  +20.3 [+18.9, +21.7]* n=285
+      R_w1   steps 1-25   27.0   steps 151-200   18.1   minus S_w1:  -17.2 [-18.7, -15.8]* n=285
+    recency score, -1 to +1
+      C_w1   steps 1-25   0.62   steps 151-200   0.82   minus S_w1:  +0.16 [+0.15, +0.18]* n=285
+      S_w1   steps 1-25   0.62   steps 151-200   0.66   own change  +0.04
+      N_w1   steps 1-25   0.66   steps 151-200   0.83   minus S_w1:  +0.17 [+0.16, +0.19]* n=285
+      R_w1   steps 1-25   0.59   steps 151-200   0.58   minus S_w1:  -0.08 [-0.09, -0.06]* n=285
+    lines per chunk
+      C_w1   steps 1-25   4.89   steps 151-200   5.44   minus S_w1:  +0.96 [+0.93, +0.99]* n=400
+      S_w1   steps 1-25   4.58   steps 151-200   4.48   own change  -0.09
+      N_w1   steps 1-25   4.46   steps 151-200   4.60   minus S_w1:  +0.12 [+0.10, +0.14]* n=400
+      R_w1   steps 1-25   4.79   steps 151-200   5.62   minus S_w1:  +1.14 [+1.11, +1.17]* n=400
+    chunks ending without a note, share (28-32 steps)
+      C_w1   steps 1-25    1.9   steps 151-200    3.6   minus S_w1:   +2.6 [+1.9, +3.3]* n=120
+      S_w1   steps 1-25    1.0   steps 151-200    0.9   own change   -0.0
+      N_w1   steps 1-25    0.9   steps 151-200    1.9   minus S_w1:   +1.0 [+0.5, +1.5]* n=120
+      R_w1   steps 1-25    1.0   steps 151-200    2.7   minus S_w1:   +1.7 [+1.2, +2.3]* n=120
+    sampled accuracy, hard programs
+      C_w1   steps 1-25   34.9   steps 151-200   36.1   minus S_w1:  +10.4 [+8.2, +13.0]* n=285
+      S_w1   steps 1-25   32.5   steps 151-200   25.7   own change   -6.8
+      N_w1   steps 1-25   31.8   steps 151-200   29.7   minus S_w1:   +4.0 [+2.1, +6.0]* n=285
+      R_w1   steps 1-25   33.1   steps 151-200   34.0   minus S_w1:   +8.4 [+6.2, +10.7]* n=285
+
+  mixed w2: C_w2 (to step 200), S_w2 (to step 200)
+    same program at the same step in every run of the set: yes
+    recent-first notes, share
+      C_w2   steps 1-25   52.1   steps 151-200   70.4   minus S_w2:  +15.4 [+13.7, +17.2]* n=266
+      S_w2   steps 1-25   42.1   steps 151-200   55.0   own change  +12.9
+    recency score, -1 to +1
+      C_w2   steps 1-25   0.71   steps 151-200   0.87   minus S_w2:  +0.15 [+0.13, +0.16]* n=266
+      S_w2   steps 1-25   0.60   steps 151-200   0.72   own change  +0.11
+    lines per chunk
+      C_w2   steps 1-25   4.97   steps 151-200   5.57   minus S_w2:  +0.96 [+0.91, +1.01]* n=400
+      S_w2   steps 1-25   4.67   steps 151-200   4.61   own change  -0.06
+    chunks ending without a note, share (28-32 steps)
+      C_w2   steps 1-25    1.1   steps 151-200    3.3   minus S_w2:   +3.0 [+2.2, +4.0]* n=121
+      S_w2   steps 1-25    0.3   steps 151-200    0.3   own change   +0.0
+    sampled accuracy, hard programs
+      C_w2   steps 1-25   26.7   steps 151-200   34.2   minus S_w2:   +8.8 [+6.3, +11.4]* n=266
+      S_w2   steps 1-25   24.5   steps 151-200   25.4   own change   +0.8
+
+  alpha w0: A_w0 (to step 175), AN_w0 (to step 200)
+    same program at the same step in every run of the set: yes
+    recent-first notes, share
+      A_w0   steps 1-25    0.0   steps 126-175    0.0   own change   +0.0
+      AN_w0  steps 1-25    0.0   steps 126-175    0.0   minus A_w0:   +0.0 [+0.0, +0.0]  n=266
+    recency score, -1 to +1
+      A_w0   steps 1-25   0.14   steps 126-175   0.20   own change  +0.05
+      AN_w0  steps 1-25   0.13   steps 126-175   0.14   minus A_w0:  -0.05 [-0.06, -0.04]* n=266
+    lines per chunk
+      A_w0   steps 1-25   4.95   steps 126-175   5.85   own change  +0.89
+      AN_w0  steps 1-25   4.76   steps 126-175   4.96   minus A_w0:  -0.88 [-0.94, -0.83]* n=400
+    chunks ending without a note, share (28-32 steps)
+      A_w0   steps 1-25    0.5   steps 126-175    7.5   own change   +7.0
+      AN_w0  steps 1-25    0.1   steps 126-175    0.4   minus A_w0:   -7.1 [-8.6, -5.8]* n=111
+    sampled accuracy, hard programs
+      A_w0   steps 1-25   25.3   steps 126-175   32.9   own change   +7.6
+      AN_w0  steps 1-25   25.2   steps 126-175   22.7   minus A_w0:  -10.3 [-13.2, -7.5]* n=266
+
+  alpha w1: A_w1 (to step 75), AN_w1 (to step 200), AS_w1 (to step 100)
+    same program at the same step in every run of the set: yes
+    recent-first notes, share
+      A_w1   steps 1-25    0.0   steps 26-75    0.0   own change   +0.0
+      AN_w1  steps 1-25    0.0   steps 26-75    0.0   minus A_w1:   +0.0 [+0.0, +0.0]  n=274
+      AS_w1  steps 1-25    0.0   steps 26-75    0.0   minus A_w1:   +0.0 [+0.0, +0.0]  n=274
+    recency score, -1 to +1
+      A_w1   steps 1-25   0.19   steps 26-75   0.23   own change  +0.04
+      AN_w1  steps 1-25   0.18   steps 26-75   0.20   minus A_w1:  -0.03 [-0.04, -0.01]* n=274
+      AS_w1  steps 1-25   0.18   steps 26-75   0.21   minus A_w1:  -0.02 [-0.04, -0.01]* n=274
+    lines per chunk
+      A_w1   steps 1-25   5.29   steps 26-75   6.16   own change  +0.88
+      AN_w1  steps 1-25   5.03   steps 26-75   4.82   minus A_w1:  -1.35 [-1.41, -1.29]* n=400
+      AS_w1  steps 1-25   5.31   steps 26-75   5.21   minus A_w1:  -0.95 [-1.02, -0.89]* n=400
+    chunks ending without a note, share (28-32 steps)
+      A_w1   steps 1-25    1.1   steps 26-75    8.9   own change   +7.8
+      AN_w1  steps 1-25    0.3   steps 26-75    0.3   minus A_w1:   -8.6 [-10.1, -7.1]* n=123
+      AS_w1  steps 1-25    0.9   steps 26-75    0.7   minus A_w1:   -8.2 [-9.7, -6.7]* n=123
+    sampled accuracy, hard programs
+      A_w1   steps 1-25   30.2   steps 26-75   28.0   own change   -2.2
+      AN_w1  steps 1-25   28.7   steps 26-75   22.5   minus A_w1:   -5.4 [-7.3, -3.6]* n=274
+      AS_w1  steps 1-25   30.3   steps 26-75   24.3   minus A_w1:   -3.6 [-5.7, -1.7]* n=274
+
+##### 2. Sampled recent-first share and lines per chunk by block of 25 steps (hard programs for the share)
+  C_w0   recent 48.0 46.3 53.8 64.2 53.9 51.2 58.2 69.2 | lines 4.74 5.21 5.46 5.41 5.80 5.45 5.58 5.56 | no note (28-32) 0.7 1.0 1.5 1.6 7.8 3.0 3.4 3.4
+  S_w0   recent 52.1 50.4 51.1 52.1 52.8 56.4 48.9 41.5 | lines 4.68 4.49 4.51 4.71 4.65 4.63 4.67 4.73 | no note (28-32) 1.0 0.7 0.5 0.2 0.4 0.5 0.3 0.8
+  N_w0   recent 49.5 56.5 55.6 58.3 68.0 72.0 61.0 64.4 | lines 4.78 4.69 4.48 4.51 5.02 5.18 4.45 4.41 | no note (28-32) 0.7 1.0 1.6 1.1 2.0 0.8 0.7 0.7
+  R_w0   recent 50.9 49.5 48.1 45.1 45.5 50.1 36.1 28.8 | lines 4.54 4.59 4.82 4.94 4.87 4.89 5.16 5.09 | no note (28-32) 1.1 1.5 3.0 1.5 0.4 0.8 1.1 0.9
+  C_w1   recent 32.9 28.3 30.9 41.0 44.6 38.4 52.3 52.5 | lines 4.89 5.58 5.32 5.40 5.37 5.51 5.41 5.47 | no note (28-32) 1.9 2.2 2.0 2.2 2.6 2.5 3.1 4.0
+  S_w1   recent 26.9 21.7 24.0 30.0 28.5 29.1 35.6 35.0 | lines 4.58 4.62 4.55 4.84 4.82 4.56 4.45 4.51 | no note (28-32) 1.0 1.1 2.4 1.8 1.3 1.4 0.9 1.0
+  N_w1   recent 31.5 34.5 38.9 46.8 56.1 56.8 57.0 54.3 | lines 4.46 4.46 4.80 5.01 5.11 4.74 4.61 4.59 | no note (28-32) 0.9 1.4 0.8 1.1 1.7 1.4 1.2 2.7
+  R_w1   recent 27.0 26.1 27.8 27.0 29.1 25.6 19.8 16.5 | lines 4.79 4.87 4.97 5.31 5.77 5.95 5.57 5.68 | no note (28-32) 1.0 0.9 0.8 1.4 3.2 3.6 2.1 3.3
+  C_w2   recent 52.1 56.2 56.6 64.5 67.1 71.9 71.7 69.0 | lines 4.97 5.19 5.14 5.17 5.69 6.06 5.77 5.37 | no note (28-32) 1.1 1.2 0.8 1.0 2.9 5.3 5.1 1.5
+  S_w2   recent 42.1 41.9 48.3 49.0 53.6 58.0 52.5 57.4 | lines 4.67 4.69 4.78 4.64 4.47 4.33 4.39 4.82 | no note (28-32) 0.3 0.4 0.5 0.1 0.2 0.0 0.1 0.5
+  A_w0   recent 0.0 0.0 0.0 0.0 0.0 0.0 0.0 | lines 4.95 5.37 5.57 5.59 5.41 6.04 5.65 | no note (28-32) 0.5 1.2 3.1 2.8 2.2 9.5 5.7
+  AN_w0  recent 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 | lines 4.76 4.95 4.90 4.85 5.24 5.15 4.78 4.79 | no note (28-32) 0.1 0.6 0.7 0.1 0.8 0.5 0.2 0.2
+  A_w1   recent 0.0 0.0 0.0 | lines 5.29 5.83 6.50 | no note (28-32) 1.1 4.4 12.7
+  AN_w1  recent 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 | lines 5.03 4.88 4.76 4.59 5.02 5.48 5.45 5.04 | no note (28-32) 0.3 0.3 0.3 0.4 0.6 1.2 1.0 0.5
+  AS_w1  recent 0.0 0.0 0.0 0.0 | lines 5.31 5.39 5.03 5.27 | no note (28-32) 0.9 1.0 0.4 0.5
+
+##### 3. Greedy evaluation, 400 programs per length (hard = 8 or 16 registers), paired by program
+  a = all programs of that length, h = hard ones. p = exact paired test on the same programs.
+
+  mixed w0   (an arm is compared with S_w0 at the steps both were evaluated at; S_w0 ends at step 200)
+    w_mix_0 before RL:   8a 95.8   8h 94.0   16a 73.0   16h 59.8   32a 42.0   32h 13.7
+           outcomes 16 steps: correct 73%, bad_state 25%, good_state_bad_resume 2%, other 0%   32 steps: correct 42%, bad_state 41%, good_state_bad_resume 16%, other 0%
+           32 steps: lines per chunk 4.63, chunks per episode 7.3, chunks without a note 0.2% | notes: recent 69.9%, alphabetical 10.1%, well-formed 86.7%, needed-first 13.8%
+    C_w0   step 200: before -> after   8a 95.8->96.0   8h 94.0->94.3   16a 73.0->76.0   16h 59.8->63.2 (p=0.253)   32a 42.0->47.0 (p=0.000535)   32h 13.7->19.1
+           outcomes 16 steps: correct 76%, bad_state 23%, good_state_bad_resume 1%, other 0%   32 steps: correct 47%, bad_state 42%, good_state_bad_resume 12%, other 0%
+           32 steps: lines per chunk 5.79, chunks per episode 6.0, chunks without a note 0.7%, used all 12 chunks 1.5% | notes: recent 84.7%, alphabetical 2.7%, well-formed 73.5%, needed-first 12.4%
+    S_w0   step 200: before -> after   8a 95.8->95.2   8h 94.0->93.3   16a 73.0->69.8   16h 59.8->54.4 (p=0.098)   32a 42.0->43.2 (p=0.473)   32h 13.7->13.7
+           outcomes 16 steps: correct 70%, bad_state 26%, good_state_bad_resume 4%, other 0%   32 steps: correct 43%, bad_state 42%, good_state_bad_resume 15%, other 0%
+           32 steps: lines per chunk 4.44, chunks per episode 7.8, chunks without a note 0.8%, used all 12 chunks 1.8% | notes: recent 66.6%, alphabetical 16.3%, well-formed 87.0%, needed-first 14.7%
+    N_w0   step 200: before -> after   8a 95.8->99.0   8h 94.0->98.6   16a 73.0->71.2   16h 59.8->56.7 (p=0.332)   32a 42.0->43.5 (p=0.418)   32h 13.7->14.5
+           outcomes 16 steps: correct 71%, bad_state 26%, good_state_bad_resume 3%, other 0%   32 steps: correct 44%, bad_state 40%, good_state_bad_resume 17%, other 0%
+           32 steps: lines per chunk 4.75, chunks per episode 7.1, chunks without a note 2.0%, used all 12 chunks 2.8% | notes: recent 77.7%, alphabetical 4.8%, well-formed 95.8%, needed-first 17.5%
+    R_w0   step 200: before -> after   8a 95.8->91.8   8h 94.0->88.7   16a 73.0->71.2   16h 59.8->55.9 (p=0.245)   32a 42.0->43.8 (p=0.281)   32h 13.7->14.5
+           outcomes 16 steps: correct 71%, bad_state 26%, good_state_bad_resume 3%, other 0%   32 steps: correct 44%, bad_state 43%, good_state_bad_resume 13%, other 0%
+           32 steps: lines per chunk 5.17, chunks per episode 6.5, chunks without a note 0.4%, used all 12 chunks 1.0% | notes: recent 41.1%, alphabetical 39.9%, well-formed 90.8%, needed-first 12.4%
+    accuracy at step 200, arm minus S_w0, same programs (the 8h column was added after the runs):
+      C_w0   8h   +1.1 [-1.4, +3.5]  n=282 p=0.549   16h   +8.8 [+3.1, +14.6]* n=261 p=0.00444   16a   +6.2 [+2.5, +10.0]* n=400 p=0.00223   32h   +5.3 [+1.1, +9.5]* n=262 p=0.0201   32a   +3.8 [+1.0, +6.5]* n=400 p=0.0135
+      N_w0   8h   +5.3 [+2.5, +8.5]* n=282 p=0.000729   16h   +2.3 [-3.1, +7.3]  n=261 p=0.471   16a   +1.5 [-2.0, +5.0]  n=400 p=0.488   32h   +0.8 [-3.1, +4.6]  n=262 p=0.839   32a   +0.2 [-2.2, +2.8]  n=400 p=1
+      R_w0   8h   -4.6 [-7.8, -1.8]* n=282 p=0.0072   16h   +1.5 [-5.0, +7.7]  n=261 p=0.712   16a   +1.5 [-2.5, +5.8]  n=400 p=0.545   32h   +0.8 [-3.4, +5.0]  n=262 p=0.86   32a   +0.5 [-2.5, +3.2]  n=400 p=0.864
+
+  mixed w1   (an arm is compared with S_w1 at the steps both were evaluated at; S_w1 ends at step 200)
+    w_mix_1 before RL:   8a 90.0   8h 86.2   16a 69.2   16h 54.4   32a 40.0   32h 12.6
+           outcomes 16 steps: correct 69%, bad_state 28%, good_state_bad_resume 3%, other 0%   32 steps: correct 40%, bad_state 42%, good_state_bad_resume 18%, other 0%
+           32 steps: lines per chunk 4.77, chunks per episode 7.2, chunks without a note 1.3% | notes: recent 44.5%, alphabetical 37.0%, well-formed 78.8%, needed-first 12.7%
+    C_w1   step 200: before -> after   8a 90.0->96.2   8h 86.2->94.7   16a 69.2->78.5   16h 54.4->67.4 (p=7.56e-05)   32a 40.0->45.8 (p=0.000294)   32h 12.6->17.6
+           outcomes 16 steps: correct 78%, bad_state 21%, good_state_bad_resume 1%, other 0%   32 steps: correct 46%, bad_state 41%, good_state_bad_resume 13%, other 0%
+           32 steps: lines per chunk 5.28, chunks per episode 6.5, chunks without a note 2.2%, used all 12 chunks 4.2% | notes: recent 71.8%, alphabetical 8.2%, well-formed 69.3%, needed-first 14.0%
+    S_w1   step 200: before -> after   8a 90.0->93.0   8h 86.2->90.1   16a 69.2->69.0   16h 54.4->53.3 (p=0.81)   32a 40.0->43.0 (p=0.073)   32h 12.6->15.3
+           outcomes 16 steps: correct 69%, bad_state 27%, good_state_bad_resume 4%, other 0%   32 steps: correct 43%, bad_state 38%, good_state_bad_resume 19%, other 0%
+           32 steps: lines per chunk 4.40, chunks per episode 7.9, chunks without a note 1.0%, used all 12 chunks 2.5% | notes: recent 59.6%, alphabetical 16.4%, well-formed 80.9%, needed-first 14.2%
+    N_w1   step 200: before -> after   8a 90.0->98.5   8h 86.2->98.6   16a 69.2->73.5   16h 54.4->61.3 (p=0.0414)   32a 40.0->43.2 (p=0.0596)   32h 12.6->14.9
+           outcomes 16 steps: correct 74%, bad_state 24%, good_state_bad_resume 2%, other 0%   32 steps: correct 43%, bad_state 40%, good_state_bad_resume 16%, other 0%
+           32 steps: lines per chunk 4.20, chunks per episode 8.1, chunks without a note 0.9%, used all 12 chunks 3.0% | notes: recent 76.3%, alphabetical 5.3%, well-formed 72.7%, needed-first 16.9%
+    R_w1   step 200: before -> after   8a 90.0->87.5   8h 86.2->82.3   16a 69.2->78.0   16h 54.4->67.0 (p=6.74e-05)   32a 40.0->47.0 (p=4.06e-05)   32h 12.6->19.8
+           outcomes 16 steps: correct 78%, bad_state 22%, good_state_bad_resume 0%, other 0%   32 steps: correct 47%, bad_state 39%, good_state_bad_resume 14%, other 0%
+           32 steps: lines per chunk 5.87, chunks per episode 6.1, chunks without a note 1.3%, used all 12 chunks 2.8% | notes: recent 26.9%, alphabetical 46.0%, well-formed 77.6%, needed-first 11.7%
+    accuracy at step 200, arm minus S_w1, same programs (the 8h column was added after the runs):
+      C_w1   8h   +4.6 [+1.4, +8.2]* n=282 p=0.0106   16h  +14.2 [+8.4, +20.3]* n=261 p=3.02e-06   16a   +9.5 [+5.8, +13.2]* n=400 p=1.88e-06   32h   +2.3 [-2.3, +6.9]  n=262 p=0.405   32a   +2.8 [-0.2, +6.0]  n=400 p=0.126
+      N_w1   8h   +8.5 [+5.0, +12.1]* n=282 p=8.05e-07   16h   +8.0 [+2.3, +13.8]* n=261 p=0.00864   16a   +4.5 [+0.8, +8.2]* n=400 p=0.0328   32h   -0.4 [-4.6, +3.8]  n=262 p=1   32a   +0.2 [-2.8, +3.5]  n=400 p=1
+      R_w1   8h   -7.8 [-12.1, -3.9]* n=282 p=0.000313   16h  +13.8 [+6.5, +20.7]* n=261 p=0.000107   16a   +9.0 [+4.8, +13.5]* n=400 p=0.00013   32h   +4.6 [-0.4, +9.9]  n=262 p=0.0961   32a   +4.0 [+0.5, +7.8]* n=400 p=0.0365
+
+  mixed w2   (an arm is compared with S_w2 at the steps both were evaluated at; S_w2 ends at step 200)
+    w_mix_2 before RL:   8a 92.2   8h 89.0   16a 67.0   16h 49.8   32a 44.2   32h 17.2
+           outcomes 16 steps: correct 67%, bad_state 30%, good_state_bad_resume 3%, other 0%   32 steps: correct 44%, bad_state 38%, good_state_bad_resume 17%, other 0%
+           32 steps: lines per chunk 4.90, chunks per episode 6.8, chunks without a note 0.0% | notes: recent 49.4%, alphabetical 45.7%, well-formed 88.8%, needed-first 13.8%
+    C_w2   step 200: before -> after   8a 92.2->95.0   8h 89.0->92.9   16a 67.0->76.0   16h 49.8->63.2 (p=0.000224)   32a 44.2->48.2 (p=0.044)   32h 17.2->21.4
+           outcomes 16 steps: correct 76%, bad_state 23%, good_state_bad_resume 1%, other 0%   32 steps: correct 48%, bad_state 38%, good_state_bad_resume 13%, other 0%
+           32 steps: lines per chunk 5.76, chunks per episode 5.9, chunks without a note 0.8%, used all 12 chunks 1.8% | notes: recent 82.3%, alphabetical 6.1%, well-formed 83.3%, needed-first 13.9%
+    S_w2   step 200: before -> after   8a 92.2->93.8   8h 89.0->91.1   16a 67.0->74.2   16h 49.8->61.3 (p=0.00231)   32a 44.2->44.8 (p=0.896)   32h 17.2->18.7
+           outcomes 16 steps: correct 74%, bad_state 23%, good_state_bad_resume 2%, other 1%   32 steps: correct 45%, bad_state 39%, good_state_bad_resume 14%, other 2%
+           32 steps: lines per chunk 5.20, chunks per episode 6.2, chunks without a note 0.0%, used all 12 chunks 0.0% | notes: recent 81.4%, alphabetical 10.3%, well-formed 77.9%, needed-first 13.2%
+    accuracy at step 200, arm minus S_w2, same programs (the 8h column was added after the runs):
+      C_w2   8h   +1.8 [-1.1, +4.6]  n=282 p=0.302   16h   +1.9 [-3.4, +7.3]  n=261 p=0.576   16a   +1.8 [-1.8, +5.2]  n=400 p=0.41   32h   +2.7 [-1.9, +7.6]  n=262 p=0.337   32a   +3.5 [+0.2, +7.0]* n=400 p=0.0595
+
+  alpha w0   (an arm is compared with A_w0 at the steps both were evaluated at; A_w0 ends at step 175)
+    w_alpha_0 before RL:   8a 74.0   8h 67.0   16a 61.3   16h 46.4   32a 39.8   32h 18.3
+           outcomes 16 steps: correct 61%, bad_state 34%, good_state_bad_resume 5%, other 0%   32 steps: correct 40%, bad_state 40%, good_state_bad_resume 20%, other 0%
+           32 steps: lines per chunk 4.69, chunks per episode 7.1, chunks without a note 0.0% | notes: recent 0.0%, alphabetical 100.0%, well-formed 99.8%, needed-first 9.7%
+    A_w0   step 175: before -> after   8a 74.0->81.5   8h 67.0->73.8   16a 61.3->78.5   16h 46.4->67.4 (p=8.05e-16)   32a 39.8->4.5 (p=1.77e-33)   32h 18.3->5.3
+           outcomes 16 steps: correct 78%, bad_state 21%, good_state_bad_resume 0%, other 0%   32 steps: correct 4%, bad_state 76%, good_state_bad_resume 20%, other 0%
+           32 steps: lines per chunk 7.40, chunks per episode 11.2, chunks without a note 25.8%, used all 12 chunks 90.2% | notes: recent 0.0%, alphabetical 100.0%, well-formed 99.8%, needed-first 10.3%
+    A_w0   step 125: before -> after   8a 74.0->81.2   8h 67.0->73.4   16a 61.3->68.5   16h 46.4->52.5 (p=0.000402)   32a 39.8->49.2 (p=7.56e-07)   32h 18.3->23.3
+           outcomes 16 steps: correct 68%, bad_state 29%, good_state_bad_resume 2%, other 0%   32 steps: correct 49%, bad_state 38%, good_state_bad_resume 13%, other 0%
+           32 steps: lines per chunk 5.84, chunks per episode 6.0, chunks without a note 6.0%, used all 12 chunks 10.2% | notes: recent 0.0%, alphabetical 100.0%, well-formed 99.9%, needed-first 10.5%
+    AN_w0  step 200: before -> after   8a 74.0->74.8   8h 67.0->67.7   16a 61.3->60.8   16h 46.4->47.1 (p=0.832)   32a 39.8->36.0 (p=0.0275)   32h 18.3->16.0
+           outcomes 16 steps: correct 61%, bad_state 32%, good_state_bad_resume 6%, other 2%   32 steps: correct 36%, bad_state 44%, good_state_bad_resume 20%, other 0%
+           32 steps: lines per chunk 4.83, chunks per episode 6.9, chunks without a note 0.0%, used all 12 chunks 0.2% | notes: recent 0.0%, alphabetical 100.0%, well-formed 100.0%, needed-first 9.7%
+    AN_w0  step 175: before -> after   8a 74.0->74.8   8h 67.0->67.4   16a 61.3->63.2   16h 46.4->49.0 (p=0.143)   32a 39.8->36.2 (p=0.0336)   32h 18.3->16.8
+           outcomes 16 steps: correct 63%, bad_state 32%, good_state_bad_resume 4%, other 1%   32 steps: correct 36%, bad_state 44%, good_state_bad_resume 20%, other 0%
+           32 steps: lines per chunk 4.75, chunks per episode 7.1, chunks without a note 0.0%, used all 12 chunks 0.2% | notes: recent 0.0%, alphabetical 100.0%, well-formed 100.0%, needed-first 10.1%
+    AN_w0  step 125: before -> after   8a 74.0->75.2   8h 67.0->67.4   16a 61.3->62.5   16h 46.4->47.9 (p=0.503)   32a 39.8->40.0 (p=1)   32h 18.3->17.9
+           outcomes 16 steps: correct 62%, bad_state 32%, good_state_bad_resume 5%, other 1%   32 steps: correct 40%, bad_state 42%, good_state_bad_resume 18%, other 0%
+           32 steps: lines per chunk 5.41, chunks per episode 6.0, chunks without a note 0.0%, used all 12 chunks 0.0% | notes: recent 0.0%, alphabetical 100.0%, well-formed 100.0%, needed-first 10.4%
+    accuracy at step 175, arm minus A_w0, same programs (the 8h column was added after the runs):
+      AN_w0  8h   -6.4 [-9.6, -3.5]* n=282 p=7.63e-06   16h  -18.4 [-23.4, -13.4]* n=261 p=2.92e-12   16a  -15.2 [-19.0, -11.5]* n=400 p=6.8e-16   32h  +11.5 [+6.1, +16.8]* n=262 p=2.39e-05   32a  +31.8 [+26.5, +37.0]* n=400 p=4.2e-29
+    accuracy at step 125, arm minus A_w0, same programs (the 8h column was added after the runs):
+      AN_w0  8h   -6.0 [-8.9, -3.5]* n=282 p=1.53e-05   16h   -4.6 [-8.0, -1.5]* n=261 p=0.00418   16a   -6.0 [-8.5, -3.8]* n=400 p=3.03e-06   32h   -5.3 [-9.5, -1.1]* n=262 p=0.0161   32a   -9.2 [-13.0, -5.8]* n=400 p=4.34e-07
+
+  alpha w1   (an arm is compared with A_w1 at the steps both were evaluated at; A_w1 ends at step 75)
+    w_alpha_1 before RL:   8a 77.8   8h 69.5   16a 65.5   16h 48.7   32a 43.2   32h 18.3
+           outcomes 16 steps: correct 66%, bad_state 29%, good_state_bad_resume 5%, other 1%   32 steps: correct 43%, bad_state 38%, good_state_bad_resume 18%, other 0%
+           32 steps: lines per chunk 5.22, chunks per episode 6.4, chunks without a note 0.3% | notes: recent 0.0%, alphabetical 100.0%, well-formed 99.9%, needed-first 10.0%
+    A_w1   step 75: before -> after   8a 77.8->79.0   8h 69.5->70.9   16a 65.5->77.5   16h 48.7->65.9 (p=4.36e-12)   32a 43.2->0.0 (p=1.67e-52)   32h 18.3->0.0
+           outcomes 16 steps: correct 78%, bad_state 21%, good_state_bad_resume 0%, other 1%   32 steps: correct 0%, bad_state 88%, good_state_bad_resume 12%, other 0%
+           32 steps: lines per chunk 9.08, chunks per episode 12.0, chunks without a note 50.0%, used all 12 chunks 100.0% | notes: recent 0.0%, alphabetical 100.0%, well-formed 100.0%, needed-first 10.1%
+    A_w1   step 25: before -> after   8a 77.8->77.2   8h 69.5->68.4   16a 65.5->72.0   16h 48.7->58.2 (p=1.09e-05)   32a 43.2->43.8 (p=0.871)   32h 18.3->16.8
+           outcomes 16 steps: correct 72%, bad_state 24%, good_state_bad_resume 2%, other 1%   32 steps: correct 44%, bad_state 43%, good_state_bad_resume 13%, other 0%
+           32 steps: lines per chunk 6.60, chunks per episode 5.9, chunks without a note 14.5%, used all 12 chunks 12.2% | notes: recent 0.0%, alphabetical 100.0%, well-formed 100.0%, needed-first 9.7%
+    AN_w1  step 200: before -> after   8a 77.8->77.5   8h 69.5->69.1   16a 65.5->66.2   16h 48.7->49.4 (p=0.727)   32a 43.2->43.2 (p=1)   32h 18.3->16.8
+           outcomes 16 steps: correct 66%, bad_state 29%, good_state_bad_resume 4%, other 1%   32 steps: correct 43%, bad_state 38%, good_state_bad_resume 18%, other 1%
+           32 steps: lines per chunk 5.19, chunks per episode 6.4, chunks without a note 0.0%, used all 12 chunks 0.0% | notes: recent 0.0%, alphabetical 100.0%, well-formed 100.0%, needed-first 10.1%
+    AN_w1  step 75: before -> after   8a 77.8->77.8   8h 69.5->69.9   16a 65.5->60.5   16h 48.7->42.5 (p=0.0166)   32a 43.2->43.0 (p=1)   32h 18.3->19.5
+           outcomes 16 steps: correct 60%, bad_state 32%, good_state_bad_resume 7%, other 0%   32 steps: correct 43%, bad_state 39%, good_state_bad_resume 18%, other 0%
+           32 steps: lines per chunk 4.50, chunks per episode 7.3, chunks without a note 0.2%, used all 12 chunks 0.2% | notes: recent 0.0%, alphabetical 99.9%, well-formed 99.8%, needed-first 10.5%
+    AN_w1  step 25: before -> after   8a 77.8->76.2   8h 69.5->67.4   16a 65.5->64.0   16h 48.7->46.7 (p=0.125)   32a 43.2->46.5 (p=0.041)   32h 18.3->21.4
+           outcomes 16 steps: correct 64%, bad_state 30%, good_state_bad_resume 5%, other 0%   32 steps: correct 46%, bad_state 38%, good_state_bad_resume 16%, other 0%
+           32 steps: lines per chunk 5.45, chunks per episode 6.0, chunks without a note 0.0%, used all 12 chunks 0.0% | notes: recent 0.0%, alphabetical 100.0%, well-formed 99.9%, needed-first 10.3%
+    AS_w1  step 100: before -> after   8a 77.8->78.2   8h 69.5->69.9   16a 65.5->65.8   16h 48.7->48.3 (p=1)   32a 43.2->46.2 (p=0.0576)   32h 18.3->19.1
+           outcomes 16 steps: correct 66%, bad_state 29%, good_state_bad_resume 5%, other 0%   32 steps: correct 46%, bad_state 38%, good_state_bad_resume 15%, other 0%
+           32 steps: lines per chunk 5.92, chunks per episode 5.8, chunks without a note 0.0%, used all 12 chunks 0.0% | notes: recent 0.0%, alphabetical 100.0%, well-formed 99.9%, needed-first 10.0%
+    AS_w1  step 75: before -> after   8a 77.8->77.8   8h 69.5->69.1   16a 65.5->67.5   16h 48.7->51.0 (p=0.109)   32a 43.2->46.5 (p=0.0294)   32h 18.3->20.2
+           outcomes 16 steps: correct 68%, bad_state 29%, good_state_bad_resume 3%, other 0%   32 steps: correct 46%, bad_state 38%, good_state_bad_resume 15%, other 1%
+           32 steps: lines per chunk 5.22, chunks per episode 6.1, chunks without a note 0.0%, used all 12 chunks 0.0% | notes: recent 0.0%, alphabetical 100.0%, well-formed 99.9%, needed-first 10.4%
+    accuracy at step 75, arm minus A_w1, same programs (the 8h column was added after the runs):
+      AN_w1  8h   -1.1 [-3.9, +1.8]  n=282 p=0.629   16h  -23.4 [-29.1, -18.0]* n=261 p=3.95e-14   16a  -17.0 [-21.2, -12.8]* n=400 p=5.4e-16   32h  +19.5 [+14.9, +24.4]* n=262 p=8.88e-16   32a  +43.0 [+38.2, +47.8]* n=400 p=3.34e-52
+      AS_w1  8h   -1.8 [-3.5, -0.4]* n=282 p=0.0625   16h  -14.9 [-19.5, -10.7]* n=261 p=2.15e-10   16a  -10.0 [-13.2, -7.0]* n=400 p=1.13e-10   32h  +20.2 [+15.3, +25.2]* n=262 p=2.22e-16   32a  +46.5 [+41.5, +51.2]* n=400 p=2.04e-56
+    accuracy at step 25, arm minus A_w1, same programs (the 8h column was added after the runs):
+      AN_w1  8h   -1.1 [-2.8, +0.7]  n=282 p=0.453   16h  -11.5 [-16.1, -7.3]* n=261 p=2.27e-07   16a   -8.0 [-11.0, -5.0]* n=400 p=1.86e-07   32h   +4.6 [+0.0, +9.2]  n=262 p=0.0652   32a   +2.8 [-0.5, +6.0]  n=400 p=0.126
+
+##### 4. Held-out checks during the runs (greedy, 50 programs per length): 32-step accuracy by step,
+       and the stage-1 guardrail condition (more than 20 points below the start at two checks in a row)
+  C_w0   acc_N32 0.54 0.54 0.50 0.52 0.48 0.52 0.54 0.52 0.50 | empty carries 0.01 0.00 0.00 0.00 0.09 0.10 0.00 0.09 0.01 | guardrail condition: never met
+  S_w0   acc_N32 0.54 0.48 0.48 0.48 0.50 0.34 0.36 0.56 0.52 | empty carries 0.01 0.01 0.00 0.00 0.00 0.00 0.00 0.01 0.00 | guardrail condition: never met | corr_note mean +0.023 over 196 steps   corr_rest mean +0.015 over 196 steps
+  N_w0   acc_N32 0.54 0.52 0.50 0.50 0.52 0.48 0.48 0.50 0.50 | empty carries 0.01 0.01 0.02 0.01 0.01 0.03 0.00 0.00 0.01 | guardrail condition: never met | corr_note mean +1.000 over 195 steps   corr_rest mean -0.001 over 195 steps
+  R_w0   acc_N32 0.54 0.50 0.52 0.50 0.48 0.50 0.50 0.48 0.50 | empty carries 0.01 0.00 0.01 0.01 0.03 0.02 0.01 0.01 0.01 | guardrail condition: never met | corr_note mean -0.010 over 198 steps   corr_rest mean +1.000 over 198 steps
+  C_w1   acc_N32 0.50 0.54 0.52 0.54 0.56 0.56 0.52 0.54 0.56 | empty carries 0.00 0.00 0.00 0.00 0.01 0.00 0.00 0.00 0.03 | guardrail condition: never met
+  S_w1   acc_N32 0.50 0.50 0.52 0.48 0.52 0.50 0.48 0.54 0.48 | empty carries 0.00 0.01 0.00 0.02 0.00 0.01 0.01 0.00 0.01 | guardrail condition: never met | corr_note mean +0.003 over 198 steps   corr_rest mean +0.001 over 198 steps
+  N_w1   acc_N32 0.50 0.42 0.52 0.44 0.50 0.46 0.52 0.50 0.50 | empty carries 0.00 0.01 0.00 0.01 0.00 0.00 0.01 0.02 0.01 | guardrail condition: never met | corr_note mean +1.000 over 197 steps   corr_rest mean +0.002 over 197 steps
+  R_w1   acc_N32 0.50 0.52 0.52 0.52 0.56 0.06 0.46 0.58 0.54 | empty carries 0.00 0.01 0.00 0.00 0.00 0.49 0.26 0.00 0.00 | guardrail condition: never met | corr_note mean +0.002 over 199 steps   corr_rest mean +1.000 over 199 steps
+  C_w2   acc_N32 0.50 0.50 0.46 0.50 0.52 0.52 0.42 0.54 0.54 | empty carries 0.00 0.00 0.00 0.00 0.00 0.12 0.32 0.00 0.00 | guardrail condition: never met
+  S_w2   acc_N32 0.50 0.52 0.48 0.48 0.48 0.50 0.52 0.52 0.48 | empty carries 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 | guardrail condition: never met | corr_note mean +0.026 over 200 steps   corr_rest mean +0.031 over 200 steps
+  A_w0   acc_N32 0.44 0.54 0.52 0.52 0.58 0.56 0.02 0.06 | empty carries 0.00 0.00 0.01 0.06 0.06 0.01 0.36 0.25 | guardrail condition: met at step 175
+  AN_w0  acc_N32 0.44 0.40 0.42 0.42 0.52 0.50 0.44 0.36 0.36 | empty carries 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 | guardrail condition: never met | corr_note mean +1.000 over 191 steps   corr_rest mean -0.002 over 191 steps
+  A_w1   acc_N32 0.58 0.56 0.00 0.00 | empty carries 0.00 0.10 0.50 0.50 | guardrail condition: met at step 75
+  AN_w1  acc_N32 0.58 0.56 0.48 0.44 0.50 0.52 0.54 0.54 0.52 | empty carries 0.00 0.00 0.00 0.00 0.00 0.00 0.05 0.00 0.00 | guardrail condition: never met | corr_note mean +1.000 over 180 steps   corr_rest mean +0.028 over 180 steps
+  AS_w1  acc_N32 0.58 0.56 0.54 0.58 0.56 | empty carries 0.00 0.00 0.00 0.00 0.00 | guardrail condition: never met
+
+##### 5. (added after the runs; descriptive) Order of the sampled notes on hard programs, steps 1-25 -> last 50 steps
+  alpha = alphabetical, recent = most recently written first, both = the two orders agree, other = neither, short = under four registers
+  C_w0   alpha 28.5->10.7  recent 47.9->63.2  both 0.0->0.1  other 23.6->25.9  short 0.0->0.1  | well-formed 81.4->79.0  (notes: 4158, 6928; last window ends at step 200)
+  S_w0   alpha 24.6->30.3  recent 52.1->45.4  both 0.0->0.1  other 23.3->24.1  short 0.0->0.1  | well-formed 79.6->86.5  (notes: 4195, 9018; last window ends at step 200)
+  N_w0   alpha 27.2->10.1  recent 48.9->62.1  both 0.0->0.2  other 23.7->27.5  short 0.1->0.0  | well-formed 84.6->85.9  (notes: 4117, 9478; last window ends at step 200)
+  R_w0   alpha 24.6->44.9  recent 50.7->32.6  both 0.0->0.1  other 24.7->22.4  short 0.0->0.1  | well-formed 83.2->86.0  (notes: 4347, 7946; last window ends at step 200)
+  C_w1   alpha 45.1->21.7  recent 32.8->52.1  both 0.0->0.1  other 22.0->26.0  short 0.1->0.1  | well-formed 74.3->67.1  (notes: 4493, 8140; last window ends at step 200)
+  S_w1   alpha 44.3->37.7  recent 26.6->35.3  both 0.0->0.0  other 28.8->26.8  short 0.3->0.2  | well-formed 66.0->75.3  (notes: 4883, 10426; last window ends at step 200)
+  N_w1   alpha 39.4->19.0  recent 31.3->55.4  both 0.0->0.0  other 29.1->25.4  short 0.1->0.2  | well-formed 70.9->54.7  (notes: 5091, 10296; last window ends at step 200)
+  R_w1   alpha 47.1->50.1  recent 26.7->17.8  both 0.0->0.1  other 26.0->32.0  short 0.2->0.1  | well-formed 69.2->73.7  (notes: 4662, 7778; last window ends at step 200)
+  C_w2   alpha 32.5->16.4  recent 51.2->70.0  both 0.0->0.1  other 16.1->13.4  short 0.2->0.1  | well-formed 78.6->72.4  (notes: 4398, 7431; last window ends at step 200)
+  S_w2   alpha 46.1->32.1  recent 41.6->54.7  both 0.0->0.1  other 12.2->12.9  short 0.1->0.1  | well-formed 82.3->76.3  (notes: 4801, 9692; last window ends at step 200)
+  A_w0   alpha 100.0->100.0  recent 0.0->0.0  both 0.0->0.0  other 0.0->0.0  short 0.0->0.0  | well-formed 99.7->99.7  (notes: 3995, 5999; last window ends at step 175)
+  AN_w0  alpha 100.0->99.8  recent 0.0->0.0  both 0.0->0.1  other 0.0->0.1  short 0.0->0.0  | well-formed 99.4->99.6  (notes: 4149, 8881; last window ends at step 200)
+  A_w1   alpha 100.0->99.9  recent 0.0->0.0  both 0.0->0.0  other 0.0->0.1  short 0.0->0.0  | well-formed 99.7->99.6  (notes: 4135, 6045; last window ends at step 75)
+  AN_w1  alpha 99.9->99.9  recent 0.0->0.0  both 0.0->0.1  other 0.1->0.0  short 0.0->0.0  | well-formed 99.5->99.4  (notes: 4425, 8954; last window ends at step 200)
+  AS_w1  alpha 100.0->99.9  recent 0.0->0.0  both 0.0->0.0  other 0.0->0.1  short 0.0->0.0  | well-formed 99.4->99.5  (notes: 4146, 8876; last window ends at step 100)
+
+##### 6. (added after the runs; descriptive) Largest share of empty carries at any held-out check of a run (32-step programs)
+  true reward reaches the tokens outside the note: C, R, A, AS.   It does not: S, N, AN.
+  C_w0   reaches   largest 0.10 at step 125, 32-step accuracy there 0.52; lowest 32-step accuracy 0.48 (start 0.54)
+  S_w0   does not  largest 0.01 at step 25, 32-step accuracy there 0.48; lowest 32-step accuracy 0.34 (start 0.54)
+  N_w0   does not  largest 0.03 at step 125, 32-step accuracy there 0.48; lowest 32-step accuracy 0.48 (start 0.54)
+  R_w0   reaches   largest 0.03 at step 100, 32-step accuracy there 0.48; lowest 32-step accuracy 0.48 (start 0.54)
+  C_w1   reaches   largest 0.03 at step 200, 32-step accuracy there 0.56; lowest 32-step accuracy 0.50 (start 0.50)
+  S_w1   does not  largest 0.02 at step 75, 32-step accuracy there 0.48; lowest 32-step accuracy 0.48 (start 0.50)
+  N_w1   does not  largest 0.02 at step 175, 32-step accuracy there 0.50; lowest 32-step accuracy 0.42 (start 0.50)
+  R_w1   reaches   largest 0.49 at step 125, 32-step accuracy there 0.06; lowest 32-step accuracy 0.06 (start 0.50)
+  C_w2   reaches   largest 0.32 at step 150, 32-step accuracy there 0.42; lowest 32-step accuracy 0.42 (start 0.50)
+  S_w2   does not  largest 0.00 at step 0, 32-step accuracy there 0.50; lowest 32-step accuracy 0.48 (start 0.50)
+  A_w0   reaches   largest 0.36 at step 150, 32-step accuracy there 0.02; lowest 32-step accuracy 0.02 (start 0.44)
+  AN_w0  does not  largest 0.00 at step 0, 32-step accuracy there 0.44; lowest 32-step accuracy 0.36 (start 0.44)
+  A_w1   reaches   largest 0.50 at step 50, 32-step accuracy there 0.00; lowest 32-step accuracy 0.00 (start 0.58)
+  AN_w1  does not  largest 0.05 at step 150, 32-step accuracy there 0.54; lowest 32-step accuracy 0.44 (start 0.58)
+  AS_w1  reaches   largest 0.00 at step 0, 32-step accuracy there 0.58; lowest 32-step accuracy 0.54 (start 0.58)
+=== ANALYSIS DONE in 38 s
