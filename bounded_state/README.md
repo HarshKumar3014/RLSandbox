@@ -20,6 +20,7 @@
 |---|---|
 | `bounded_state_rl.py` | Task, memory rules, SFT, evaluation, RL (GRPO) |
 | `step10_analysis.py` | Builds the tables and figures from the logs |
+| `fig_rl_summary.py` | Figure 1 of the report, from `results/run_logs` |
 | `results/tables/table_conditions.csv` | Accuracy and failure breakdown for every condition before RL |
 | `results/tables/table_rl.csv` | Every RL run: held-out accuracy at start and end, update health |
 | `results/figures/` | Figures 1-5 (listed below) |

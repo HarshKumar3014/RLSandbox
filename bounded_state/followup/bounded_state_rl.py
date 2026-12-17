@@ -26,6 +26,10 @@ Stage 1 of the follow-up (2026-12-15) adds, all off by default so earlier result
     eval --oracle_ideal                          # resume from the ideal note (position + needed registers)
     rl   --save_rollouts                         # keep every sampled attempt in OUT/rollouts.jsonl.gz
 The ordering rules live in note_strategies.py.
+
+Stage 1b (2026-12-16, STAGE1B_PLAN.md) adds one switch, off by default:
+    rl   --reward_scope all|note|rest|none       # which tokens get the attempt's true advantage; the others get a
+                                                 # shuffled one (the advantage of a random attempt of the same group)
 """
 from __future__ import annotations
 
@@ -620,7 +624,50 @@ def lora_products(params):
             for n, a in params.items() if ".lora_A." in n}
 
 
-def grpo_step(model, tok, opt, programs, mode, m, G=8, shape=0.0, gen_batch=64, ref=None, kl=0.0, learn_batch=8, sink=None):
+# ---- stage 1b (rl --reward_scope): which tokens does the reward reach? ----
+_PIECE = {}                                  # (tokenizer, token id) -> its text, so each token is decoded once
+_MASK_SHOWN = []                             # filled once the run has logged its one example of the note mask
+
+
+def note_mask(tok, gen):
+    """One flag per generated token: True if the token lies AFTER the opening <mem> tag of the chunk's note.
+    The tag's own tokens are False: choosing "<" at the end of a line IS the decision to stop and write a note, and
+    that belongs to the rest of the behaviour, not to what the note says. A chunk without a note is all False.
+    (A chunk stops at the first </mem>, so the first <mem> is the note that `carry` reads.)"""
+    pieces = []
+    for x in gen:
+        key = (id(tok), x)
+        if key not in _PIECE:
+            _PIECE[key] = tok.decode([x])
+        pieces.append(_PIECE[key])
+    k = "".join(pieces).find("<mem>")
+    if k < 0:
+        return [False] * len(gen)
+    end, pos, out = k + len("<mem>"), 0, []
+    for s in pieces:
+        out.append(pos >= end)
+        pos += len(s)
+    return out
+
+
+def shuffled(adv, rng):
+    """adv: [groups, G] advantages. Returns the same numbers with every row in a uniformly random order, so each
+    attempt gets the advantage of a randomly chosen attempt of its own group (possibly its own: a forced swap would
+    make the two negatively related). Every row keeps its values, so the size of the update is unchanged; a row sums
+    to zero, so the expected product of an attempt's true and shuffled advantage is exactly zero."""
+    return torch.stack([row[torch.tensor(rng.sample(range(len(row)), len(row)))] for row in adv])
+
+
+def token_advantages(a_true, a_shuf, in_note, scope):
+    """The advantage each generated token is trained with: the attempt's true advantage where the reward is allowed
+    to reach, the shuffled one everywhere else. scope 'note' = true inside the note, 'rest' = true outside it,
+    'none' = shuffled everywhere."""
+    true_here = in_note if scope == "note" else ~in_note if scope == "rest" else torch.zeros_like(in_note)
+    return torch.where(true_here, a_true, a_shuf)
+
+
+def grpo_step(model, tok, opt, programs, mode, m, G=8, shape=0.0, gen_batch=64, ref=None, kl=0.0, learn_batch=8, sink=None,
+              scope="all", shuffle_rng=None):
     # ---- (a) act: G sampled rollouts per program, no gradients ----
     model.eval()
     t0 = time.perf_counter()
@@ -639,6 +686,16 @@ def grpo_step(model, tok, opt, programs, mode, m, G=8, shape=0.0, gen_batch=64, 
     final = torch.tensor([[ro["reward"] for ro in g] for g in groups])
     R = final + shape * torch.tensor([[ro["resume_score"] for ro in g] for g in groups])
     adv = R - R.mean(1, keepdim=True)        # no division by std (Dr. GRPO); a group of identical rewards gives 0
+    extra = None                             # scope 'all' (every run before stage 1b): nothing below changes
+    if scope != "all":                       # stage 1b: per chunk, the attempt's SHUFFLED advantage and its note mask
+        extra = {id(gi): (s.item(), note_mask(tok, gi)) for g, row in zip(groups, shuffled(adv, shuffle_rng))
+                 for ro, s in zip(g, row) for _, gi in ro["chunks"] if gi}
+        if not _MASK_SHOWN:                  # once per run, in the log: the end of one sampled chunk, token by token,
+            _MASK_SHOWN.append(True)         # with 1 where the token counts as "note" (checked on the real token ids)
+            ex = next((gi for g in groups for ro in g for _, gi in ro["chunks"] if gi and any(extra[id(gi)][1])), None)
+            if ex is not None:
+                print(json.dumps({"mask_example": [[tok.decode([x]), int(f)] for x, f in zip(ex, extra[id(ex)][1])][-36:]}), flush=True)
+    tally = []                               # stage 1b: (true advantage, advantage used, inside a note) per token
     stats = {"reward": final.mean().item(), "shaped_reward": R.mean().item(),
              "resume_score": sum(ro["resume_score"] for g in groups for ro in g) / R.numel(),
              "groups_with_signal": (R.std(1) > 0).float().mean().item(),
@@ -665,6 +722,12 @@ def grpo_step(model, tok, opt, programs, mode, m, G=8, shape=0.0, gen_batch=64, 
         logp = torch.log_softmax(logits, -1)
         lp = logp.gather(-1, target[:, None]).squeeze(-1)                      # log pi(token) for every generated token
         adv_tok = torch.tensor([a for _, _, a in part], device=lp.device)[owner]
+        if extra is not None:                # stage 1b: true advantage inside the scope, shuffled outside it
+            sh_tok = torch.tensor([extra[id(gi)][0] for _, gi, _ in part], device=lp.device)[owner]
+            in_note = torch.tensor([f for _, gi, _ in part for f in extra[id(gi)][1]], dtype=torch.bool, device=lp.device)
+            used = token_advantages(adv_tok, sh_tok, in_note, scope)
+            tally.append((adv_tok.cpu(), used.cpu(), in_note.cpu()))
+            adv_tok = used
         loss = -(adv_tok * lp).sum() / n_tok
         if ref is not None:
             with torch.no_grad():
@@ -683,6 +746,13 @@ def grpo_step(model, tok, opt, programs, mode, m, G=8, shape=0.0, gen_batch=64, 
             old_lp[a0 + b] = lp[owner == b].detach()
     if bad:
         stats["nonfinite_batches"] = bad
+    if tally:                                # stage 1b: proof, in every step's log line, of what the update used
+        t_, u_, n_ = (torch.cat(v) for v in zip(*tally))
+        corr = lambda x, y: (float(torch.corrcoef(torch.stack([x, y]))[0, 1])
+                             if len(x) > 1 and x.std() > 0 and y.std() > 0 else float("nan"))
+        stats.update({"scope": scope, "note_tokens": int(n_.sum()), "rest_tokens": int((~n_).sum()),
+                      "corr_note": corr(t_[n_], u_[n_]),     # 1 where the reward reaches, about 0 where it is shuffled
+                      "corr_rest": corr(t_[~n_], u_[~n_])})
     train = [x for x, o in zip(train, old_lp) if o is not None]
     old_lp = [o for o in old_lp if o is not None]
     grad_norm = torch.nn.utils.clip_grad_norm_(trainable(model), 1.0).item()   # norm BEFORE clipping
@@ -763,8 +833,12 @@ def run_rl(args):
     opt = torch.optim.AdamW(trainable(model), lr=args.lr, weight_decay=0.0)
     rng = random.Random(args.seed)
     torch.manual_seed(args.seed + args.resume_step)    # the sampling inside generate
+    # stage 1b: the shuffle has its own stream, so the programs and the sampled attempts are those of scope 'all'
+    shuffle_rng = random.Random(7_000_003 * (args.seed + 1)) if args.reward_scope != "all" else None
     for _ in range(args.resume_step * args.programs):
         sample_program(rng, rng.randint(args.n_lo, args.n_hi), rng.choice([4, 8, 16]))
+        if shuffle_rng:
+            shuffle_rng.sample(range(args.group), args.group)
     if args.mem_frac and torch.cuda.is_available():
         # Several runs share one GPU. PyTorch keeps freed memory for reuse, and with batches of ever-changing size
         # one process can end up holding the whole card (seen 2026-12-14: 150 GB). Cap this process's share.
@@ -818,7 +892,8 @@ def run_rl(args):
         progs = [sample_program(rng, rng.randint(args.n_lo, args.n_hi), rng.choice([4, 8, 16])) for _ in range(args.programs)]
         now["step"] = step
         stats = grpo_step(model, tok, opt, progs, args.mode, args.m, G=args.group, shape=args.shape, gen_batch=args.gen_batch,
-                          ref=ref, kl=args.kl, learn_batch=args.learn_batch, sink=save_rollouts if args.save_rollouts else None)
+                          ref=ref, kl=args.kl, learn_batch=args.learn_batch, sink=save_rollouts if args.save_rollouts else None,
+                          scope=args.reward_scope, shuffle_rng=shuffle_rng)
         if torch.cuda.is_available():
             torch.cuda.empty_cache()                   # hand cached memory back so the other runs can use it
         print(json.dumps({"step": step, **{k: (round(v, 6) if isinstance(v, float) else v) for k, v in stats.items()}}), flush=True)
@@ -978,6 +1053,7 @@ def main():
     ap.add_argument("--note_mix", default="")              # sft --mode shared: e.g. alpha:1,recent:1,nextuse:1 (empty = alphabetical)
     ap.add_argument("--oracle_ideal", action="store_true") # eval: like --oracle, but the carried note lists the needed registers first
     ap.add_argument("--save_rollouts", action="store_true")  # rl: append every sampled attempt to OUT/rollouts.jsonl.gz
+    ap.add_argument("--reward_scope", default="all", choices=["all", "note", "rest", "none"])  # rl, stage 1b: tokens that get the true advantage
     args = ap.parse_args()
     global GEN_BF16
     GEN_BF16 = args.gen_bf16
