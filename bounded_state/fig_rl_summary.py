@@ -36,15 +36,15 @@ def checks(name):
 plt.rcParams.update({"font.family": "STIXGeneral", "mathtext.fontset": "stix", "font.size": 7.5,
                      "axes.edgecolor": MUTED, "axes.linewidth": 0.6, "xtick.color": MUTED, "ytick.color": MUTED,
                      "xtick.labelcolor": INK, "ytick.labelcolor": INK, "axes.labelcolor": INK})
-fig = plt.figure(figsize=(5.5, 1.38), dpi=300)
-gs_lines = fig.add_gridspec(1, 2, left=0.105, right=0.49, top=0.80, bottom=0.245, wspace=0.13)
-gs_bars = fig.add_gridspec(1, 1, left=0.712, right=0.972, top=0.80, bottom=0.245)
+fig = plt.figure(figsize=(5.5, 1.32), dpi=300)
+gs_lines = fig.add_gridspec(1, 2, left=0.105, right=0.49, top=0.795, bottom=0.255, wspace=0.13)
+gs_bars = fig.add_gridspec(1, 1, left=0.712, right=0.972, top=0.795, bottom=0.255)
 ax_a, ax_b = fig.add_subplot(gs_lines[0]), fig.add_subplot(gs_lines[1])
 ax_c = fig.add_subplot(gs_bars[0])
 
 # where each line's name goes: (x, y, horizontal alignment, vertical alignment)
 NAMES = {"a": {"full": (200, 81, "right", "top"), "tail": (200, 26, "right", "bottom"), "learned": (60, 40, "left", "bottom")},
-         "b": {"full": (200, 91, "right", "top"), "tail": (200, 38, "right", "top"), "learned": (200, 64, "right", "bottom")}}
+         "b": {"full": (200, 90, "right", "top"), "tail": (200, 38, "right", "top"), "learned": (12, 65, "left", "bottom")}}
 for ax, prefix, key, title in ((ax_a, "rl", "a", "(a) First attempt"), (ax_b, "rl2", "b", "(b) Second attempt")):
     for mode, label, colour in MODES:
         runs = [checks(f"{prefix}_{mode}_s{seed}") for seed in (0, 1)]
@@ -81,10 +81,10 @@ for i, (name, shares) in enumerate(rows):
     for (key, label, colour, ink), share in zip(OUTCOMES, shares):
         if share <= 0:
             continue
-        ax_c.barh(y, share, left=left, height=0.66, color=colour, edgecolor="white", linewidth=0.8,
+        ax_c.barh(y, share, left=left, height=0.8, color=colour, edgecolor="white", linewidth=0.8,
                   label=label if i == len(rows) - 1 else None, zorder=2)
         if share >= 11:
-            ax_c.text(left + share / 2, y, f"{share:.0f}%", ha="center", va="center", color=ink, fontsize=6.5, zorder=3)
+            ax_c.text(left + share / 2, y, f"{share:.0f}%", ha="center", va="center_baseline", color=ink, fontsize=6, zorder=3)
         left += share
     print(f"{name:14s}", " ".join(f"{label} {share:5.1f}" for (_, label, *_), share in zip(OUTCOMES, shares)))
 ax_c.set_yticks(range(len(rows)))
